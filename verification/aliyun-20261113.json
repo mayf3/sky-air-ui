@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-13",
+  "visualVersion": "0.1.0",
+  "publicSites": {
+    "learn": {
+      "title": "Interactive Learning Lab · 交互式课程学习平台",
+      "url": "https://learn.mayf3.com/",
+      "theme": true,
+      "cssStatus": 200,
+      "cssSha256": "c2edea1db23b1591285b6dc2ac16b12d774ef6de36d34c7b88cecd6784c3228d",
+      "ink": "#27302e",
+      "font": "\"Noto Sans SC\", \"PingFang SC\", system-ui, sans-serif",
+      "background": true,
+      "overflow": 0
+    },
+    "diy": {
+      "title": "把每一次 DIY，都做成下一次更容易的起点 · Maker Lab",
+      "url": "https://diy-lab.mayf3.com/",
+      "theme": true,
+      "cssStatus": 200,
+      "cssSha256": "c2edea1db23b1591285b6dc2ac16b12d774ef6de36d34c7b88cecd6784c3228d",
+      "ink": "#27302e",
+      "font": "\"Noto Sans SC\", \"PingFang SC\", system-ui, sans-serif",
+      "background": true,
+      "overflow": 0
+    },
+    "map": {
+      "title": "用AI搞学术 · 播客知识地图",
+      "url": "https://map.mayf3.com/",
+      "theme": true,
+      "cssStatus": 200,
+      "cssSha256": "c2edea1db23b1591285b6dc2ac16b12d774ef6de36d34c7b88cecd6784c3228d",
+      "ink": "#27302e",
+      "font": "\"Noto Sans SC\", \"PingFang SC\", system-ui, sans-serif",
+      "background": true,
+      "overflow": 0
+    }
+  },
+  "mapDeployment": {
+    "commit": "537ac1fa75dc39683e6c009071ff9358d05a57a4",
+    "release": "/var/www/podcast-map-releases/visual-537ac1-20261113T232637",
+    "rollbackPath": "/var/www/podcast-map.previous-20261113T232637",
+    "packageSha256": "ea3e6c78cda3ff219c7d54e4e63ecee4e9c4775ac9123a735687638437083923",
+    "fileCount": 105,
+    "deployedAt": "20261113T232637",
+    "domain": "map.mayf3.com",
+    "result": "PASS",
+    "httpsChecks": {
+      "/": "14b0dfae89d8295ff807ed37a76ed462fe6c7fccb27b5f3f633b7a9c21f1b804",
+      "/node/agent-basics": "4a466735bfa86ad5ee783a3e67f7cfddc102025202915ee87050ded4aa97f31f",
+      "/vendor/mayf3-visual/0.1.0/seaside.css": "c2edea1db23b1591285b6dc2ac16b12d774ef6de36d34c7b88cecd6784c3228d",
+      "/vendor/mayf3-visual/0.1.0/seaside-hero.jpg": "75ca4bd35319790d97cee5463265b8930501372d7dc5622e513d625c2e3a6616"
+    }
+  },
+  "learnAndDiy": "Concurrent deployments already contained the shared theme; retained newer application features and verified served CSS/background bytes",
+  "workbench": {
+    "sourceCommit": "1da49f9b49474a95662988d4af8e20975f0468ab",
+    "codePushed": true,
+    "cloudRuntimeStarted": false,
+    "candidateSha256": "9da791c928167249bf7f913ef5ce336e9606224c9ceb5b25aa4b4ed30b268694",
+    "pending": "User choice of SSH-only access or separate authenticated domain"
+  }
+}
