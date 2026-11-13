@@ -2,6 +2,8 @@
 
 以 Learn 当前海景与纸面画风为基准的跨项目视觉仓库。网站代码继续分散维护；背景、视觉变量、基础样式和 agent 使用规范在此统一版本化。
 
+私有源仓库：[mayf3/mayf3-visual-system](https://github.com/mayf3/mayf3-visual-system)。
+
 - `src/`：可编辑的视觉变量与基础 CSS。
 - `assets/seaside-hero.jpg`：沿用 Learn 原图，保留其原有使用范围。
 - `skills/mayf3-visual-style/SKILL.md`：未来修改这些页面时使用的规范。
