@@ -1,0 +1,13 @@
+{
+  "visualVersion": "0.1.0",
+  "reference": "Learn existing seaside style",
+  "backgroundSha256": "75ca4bd35319790d97cee5463265b8930501372d7dc5622e513d625c2e3a6616",
+  "scope": "Local source and browser previews; no website deployment",
+  "sharedChecks": ["release rebuild byte-identical", "consumer package byte integrity", "modified consumer rejected", "same-version source change rejected", "skill frontmatter valid", "project-local relative skill links verified"],
+  "consumers": {
+    "interactive-learning-lab": {"build": "PASS", "prerenderedRoutes": 46, "browser": ["home 1440/390", "knowledge practice lab 1440/390", "lab condition updates graph and summary"]},
+    "ai-academic-podcast-map": {"build": "PASS", "pages": 96, "staticValidation": "PASS", "browser": ["home 1440/390", "agent-basics node", "search and node navigation"]},
+    "diy-lab": {"contentCheck": "PASS", "build": "PASS", "generatedHtmlPages": 54, "localReferences": 1928, "browser": ["home 1440/390", "project detail 1440/390", "mobile navigation", "search and Escape close"], "correctedDuringQA": "long content links overflow on 390px"},
+    "podcast-workbench-v2": {"existingUiTests": "109 passed", "knowledgeMapBoundaryTest": "1 passed", "browser": ["editor 1440/390", "theme received by both existing local servers"], "correctedDuringQA": "remaining large radii on navigation and status containers", "backendOrMediaChanged": false}
+  }
+}
