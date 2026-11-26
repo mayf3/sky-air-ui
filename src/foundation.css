@@ -1,37 +1,50 @@
-/* Learn seaside foundation. Product layouts and data visualizations stay local. */
+/* Mayf3 visual foundation. Product layouts and data visualizations stay local. */
+:root {
+  color-scheme: light;
+  --mf-density-gap: var(--mf-space-4);
+  --mf-density-control-height: var(--mf-control-height-md);
+  --mf-content-measure: 72ch;
+  --mf-focus-ring: 0 0 0 2px var(--mf-color-surface-default), 0 0 0 4px var(--mf-color-accent-default);
+}
+
 body.mf-theme-seaside {
   margin: 0;
-  background-color: var(--mf-paper);
+  background-color: var(--mf-color-surface-canvas);
   background-image: linear-gradient(rgba(238, 246, 246, 0.60), rgba(238, 246, 246, 0.75)), url("./seaside-hero.jpg");
   background-size: auto, cover;
   background-position: 0 0, left bottom;
   background-attachment: fixed, fixed;
-  color: var(--mf-ink);
+  color: var(--mf-color-text-primary);
   font-family: var(--mf-font-body);
-  line-height: 1.7;
+  line-height: var(--mf-line-height-relaxed);
   -webkit-font-smoothing: antialiased;
   color-scheme: light;
 }
 
+.mf-theme-seaside,
+.mf-theme-seaside * {
+  box-sizing: border-box;
+}
+
 .mf-theme-seaside .mf-heading {
-  color: var(--mf-ink);
+  color: var(--mf-color-text-primary);
   font-family: var(--mf-font-heading);
   font-weight: 600;
   letter-spacing: 0.02em;
-  line-height: 1.35;
+  line-height: var(--mf-line-height-tight);
 }
 
 .mf-theme-seaside .mf-meta {
-  color: var(--mf-ink-muted);
+  color: var(--mf-color-text-secondary);
   font-family: var(--mf-font-mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
+  font-size: var(--mf-font-size-xs);
+  letter-spacing: 0.04em;
 }
 
 .mf-theme-seaside .mf-paper,
 .mf-theme-seaside .mf-card {
-  background: var(--mf-surface-page);
-  border: 1px solid var(--mf-border);
+  background: var(--mf-color-surface-default);
+  border: 1px solid var(--mf-color-border-subtle);
   border-radius: var(--mf-radius);
   box-shadow: none;
 }
@@ -41,29 +54,106 @@ body.mf-theme-seaside {
 }
 
 .mf-theme-seaside .mf-button {
-  background: var(--mf-moss);
-  border: 1px solid var(--mf-moss);
+  min-height: var(--mf-density-control-height);
+  padding: var(--mf-space-2) var(--mf-space-4);
+  background: var(--mf-color-accent-default);
+  border: 1px solid var(--mf-color-accent-default);
   border-radius: var(--mf-radius);
-  color: var(--mf-card);
+  color: var(--mf-color-text-inverse);
   font: inherit;
-  padding: 8px 16px;
   cursor: pointer;
+  transition: background-color var(--mf-duration-fast) var(--mf-ease), border-color var(--mf-duration-fast) var(--mf-ease);
 }
 
-.mf-theme-seaside .mf-button:hover { background: #556349; }
-.mf-theme-seaside .mf-button:disabled { opacity: 0.55; cursor: not-allowed; }
-.mf-theme-seaside :focus-visible { outline: 2px solid var(--mf-moss); outline-offset: 3px; }
-.mf-theme-seaside input[type="range"],
-.mf-theme-seaside input[type="checkbox"],
-.mf-theme-seaside input[type="radio"] { accent-color: var(--mf-moss); }
+.mf-theme-seaside .mf-button:hover:not(:disabled) {
+  background: var(--mf-color-accent-hover);
+  border-color: var(--mf-color-accent-hover);
+}
+
+.mf-theme-seaside :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow: var(--mf-focus-ring);
+}
+
+.mf-theme-seaside :where(button, input, select, textarea):disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.mf-theme-seaside :where(input, select, textarea) {
+  color: var(--mf-color-text-primary);
+  background: var(--mf-color-surface-default);
+  border-color: var(--mf-color-border-default);
+  border-radius: var(--mf-radius);
+  font: inherit;
+}
+
+.mf-theme-seaside :where(input[type="checkbox"], input[type="radio"], input[type="range"]) {
+  accent-color: var(--mf-color-accent-default);
+}
+
+.mf-theme-seaside .mf-status-success { color: var(--mf-color-status-success); }
+.mf-theme-seaside .mf-status-warning { color: var(--mf-color-status-warning); }
+.mf-theme-seaside .mf-status-danger { color: var(--mf-color-status-danger); }
+.mf-theme-seaside .mf-status-info { color: var(--mf-color-status-info); }
+
+/* Density is a theme axis, not a per-component styling escape hatch. */
+.mf-theme-seaside[data-density="compact"] {
+  --mf-density-gap: var(--mf-space-2);
+  --mf-density-control-height: var(--mf-control-height-sm);
+}
+.mf-theme-seaside[data-density="comfortable"] {
+  --mf-density-gap: var(--mf-space-4);
+  --mf-density-control-height: var(--mf-control-height-md);
+}
+.mf-theme-seaside[data-density="spacious"] {
+  --mf-density-gap: var(--mf-space-6);
+  --mf-density-control-height: var(--mf-control-height-lg);
+}
+
+/* Dark mode overrides semantic roles only; primitives remain stable. */
+.mf-theme-seaside[data-theme="dark"] {
+  color-scheme: dark;
+  --mf-color-surface-canvas: #171d1c;
+  --mf-color-surface-default: #202927;
+  --mf-color-surface-raised: #293330;
+  --mf-color-surface-sunken: #121817;
+  --mf-color-text-primary: #e8eeeb;
+  --mf-color-text-secondary: #b1beb7;
+  --mf-color-text-muted: #8d9a93;
+  --mf-color-text-inverse: #14201a;
+  --mf-color-border-subtle: rgba(220, 235, 226, 0.12);
+  --mf-color-border-default: rgba(220, 235, 226, 0.24);
+  --mf-color-accent-default: #9aaf8b;
+  --mf-color-accent-hover: #b0c49f;
+  --mf-color-accent-soft: #2b392f;
+  --mf-color-status-success: #8fca9f;
+  --mf-color-status-warning: #e5b66e;
+  --mf-color-status-danger: #e69a91;
+  --mf-color-status-info: #91bdcf;
+  background-image: linear-gradient(rgba(20, 29, 27, 0.76), rgba(20, 29, 27, 0.88)), url("./seaside-hero.jpg");
+}
+
+/* Expression can vary by product while keeping the same semantic contract. */
+.mf-theme-seaside[data-expression="quiet"] { --mf-radius: var(--mf-radius-sm); }
+.mf-theme-seaside[data-expression="neutral"] { --mf-radius: var(--mf-radius-md); }
+.mf-theme-seaside[data-expression="expressive"] { --mf-radius: var(--mf-radius-lg); }
 
 @media (max-width: 720px) {
   body.mf-theme-seaside {
     background-image: linear-gradient(rgba(238, 246, 246, 0.72), rgba(238, 246, 246, 0.85)), url("./seaside-hero.jpg");
     background-attachment: scroll, scroll;
   }
+  .mf-theme-seaside { --mf-content-measure: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mf-theme-seaside .mf-button { transition: none; }
+  .mf-theme-seaside *,
+  .mf-theme-seaside *::before,
+  .mf-theme-seaside *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
