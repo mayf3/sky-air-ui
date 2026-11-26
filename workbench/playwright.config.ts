@@ -1,0 +1,30 @@
+import { defineConfig } from "@playwright/test";
+
+export default defineConfig({
+  testDir: "./e2e",
+  // Serial execution keeps screenshot timing deterministic on this machine.
+  fullyParallel: false,
+  workers: 1,
+  retries: 0,
+  timeout: 60_000,
+  use: {
+    baseURL: "http://127.0.0.1:4173",
+    caret: "hide",
+    screenshot: "off",
+    trace: "retain-on-failure",
+  },
+  expect: {
+    toHaveScreenshot: {
+      maxDiffPixels: 32,
+      threshold: 0.06,
+      animations: "disabled",
+      caret: "hide",
+    },
+  },
+  webServer: {
+    command: "npx http-server storybook-static -p 4173 --silent",
+    url: "http://127.0.0.1:4173/iframe.html",
+    reuseExistingServer: true,
+    timeout: 60_000,
+  },
+});
