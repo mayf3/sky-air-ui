@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "mayf3-ui-registry-v1",
+  "status": "foundation-contract",
+  "note": "Entries describe intended reusable contracts. Do not treat an entry as implemented until its status is stable and it has a tested implementation.",
+  "components": [
+    {"name":"Button","category":"action","status":"theme-css-only","api":{"intent":["primary","secondary","quiet","danger"],"size":["sm","md","lg"],"disabled":"boolean","loading":"boolean"},"a11y":["native button semantics","visible keyboard focus","disabled state"]},
+    {"name":"TextField","category":"form","status":"planned","api":{"size":["sm","md","lg"],"state":["default","invalid","disabled"]},"a11y":["associated label","description and error relationship","keyboard focus"]},
+    {"name":"Select","category":"form","status":"planned","api":{"size":["sm","md","lg"]},"behavior":"approved accessible primitive adapter required"},
+    {"name":"Dialog","category":"overlay","status":"planned","behavior":"approved accessible primitive adapter required"},
+    {"name":"Popover","category":"overlay","status":"planned","behavior":"approved accessible primitive adapter required"},
+    {"name":"Tooltip","category":"overlay","status":"planned","behavior":"approved accessible primitive adapter required"},
+    {"name":"Tabs","category":"navigation","status":"planned","behavior":"approved accessible primitive adapter required"},
+    {"name":"Toast","category":"feedback","status":"planned","api":{"intent":["success","warning","danger","info"]}}
+  ],
+  "patterns": [
+    {"name":"AppShell","status":"planned","purpose":"product-level navigation and workspace frame"},
+    {"name":"PageHeader","status":"planned","purpose":"title, context, primary action and metadata hierarchy"},
+    {"name":"FilterBar","status":"planned","purpose":"search and structured filtering"},
+    {"name":"DataTable","status":"planned","purpose":"dense, accessible data presentation"},
+    {"name":"EmptyState","status":"planned","purpose":"explain absence and provide a next action"},
+    {"name":"SettingsSection","status":"planned","purpose":"group related preferences with clear save behavior"}
+  ]
+}
