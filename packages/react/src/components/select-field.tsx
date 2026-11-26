@@ -1,5 +1,4 @@
-import * as React from "react";
-import { Select as AriaSelect, Label, Button as AriaButton, SelectValue, Popover, ListBox, ListBoxItem, type Key } from "react-aria-components";
+import { Select as AriaSelect, Label, Button as AriaButton, SelectValue, Popover, ListBox, ListBoxItem } from "react-aria-components";
 
 export interface SelectOption { id: string; name: string; }
 export interface SelectFieldProps {
@@ -19,7 +18,7 @@ export function SelectField({ label, items, value, defaultValue, placeholder = "
     <AriaSelect
       selectedKey={controlled ? value : undefined}
       defaultSelectedKey={defaultValue}
-      onSelectionChange={(key: Key | null) => { if (key !== null) onChange?.(String(key)); }}
+      onSelectionChange={key => { if (key !== null) onChange?.(String(key)); }}
       isDisabled={isDisabled}
       className={["mf-field", "mf-select", className].filter(Boolean).join(" ")}
     >
