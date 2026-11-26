@@ -5,6 +5,8 @@
   --mf-density-control-height: var(--mf-control-height-md);
   --mf-content-measure: 72ch;
   --mf-focus-ring: 0 0 0 2px var(--mf-color-surface-default), 0 0 0 4px var(--mf-color-accent-default);
+  --mf-panel-radius: var(--mf-radius-lg);
+  --mf-shadow-card: none;
 }
 
 body.mf-theme-seaside {
@@ -118,10 +120,13 @@ body.mf-theme-seaside {
   --mf-color-surface-default: #202927;
   --mf-color-surface-raised: #293330;
   --mf-color-surface-sunken: #121817;
+  --mf-color-surface-soft: #242e2b;
   --mf-color-text-primary: #e8eeeb;
   --mf-color-text-secondary: #b1beb7;
-  --mf-color-text-muted: #8d9a93;
+  --mf-color-text-muted: #9aa7a0;
   --mf-color-text-inverse: #14201a;
+  --mf-color-text-on-accent: #102a2b;
+  --mf-color-control-highlight: rgba(255, 255, 255, 0.10);
   --mf-color-border-subtle: rgba(220, 235, 226, 0.12);
   --mf-color-border-default: rgba(220, 235, 226, 0.24);
   --mf-color-accent-default: #9aaf8b;
@@ -131,6 +136,16 @@ body.mf-theme-seaside {
   --mf-color-status-warning: #e5b66e;
   --mf-color-status-danger: #e69a91;
   --mf-color-status-info: #91bdcf;
+  --mf-color-status-neutral: #9aa8ac;
+  --mf-color-status-success-soft: #1d3328;
+  --mf-color-status-warning-soft: #37301e;
+  --mf-color-status-danger-soft: #3c2725;
+  --mf-color-status-info-soft: #1e3038;
+  --mf-color-status-neutral-soft: #2a3438;
+  --mf-color-scrim: rgba(4, 12, 12, 0.62);
+  --mf-shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --mf-shadow-floating: 0 12px 32px rgba(0, 0, 0, 0.38);
+  --mf-shadow-overlay: 0 24px 64px rgba(0, 0, 0, 0.5);
   background-image: linear-gradient(rgba(20, 29, 27, 0.76), rgba(20, 29, 27, 0.88)), url("./seaside-hero.jpg");
 }
 
@@ -165,10 +180,8 @@ body.mf-theme-seaside {
   --mf-color-accent-default: var(--mf-color-accent-expressive);
   --mf-color-accent-hover: var(--mf-color-accent-expressive-hover);
   --mf-color-accent-soft: var(--mf-color-surface-tint);
-  --mf-density-control-height: var(--mf-control-height-comfortable);
   --mf-panel-radius: var(--mf-radius-panel);
   --mf-shadow-card: var(--mf-shadow-soft);
-  --mf-shadow-floating: var(--mf-shadow-floating);
 }
 
 .mf-theme-seaside[data-expression="expressive"] .mf-card,
