@@ -4,7 +4,9 @@
 
 私有源仓库：[mayf3/mayf3-visual-system](https://github.com/mayf3/mayf3-visual-system)。
 
-- `src/`：可编辑的视觉变量与基础 CSS。\n- `packages/react/`：React 组件实现（React Aria Components 行为层 + Mayf3 视觉层）；当前为候选实现，需通过构建与浏览器验收后再稳定发布。
+- `src/`：可编辑的视觉变量与基础 CSS。\n- `packages/react/`：React 组件实现（React Aria Components 行为层 + Mayf3 视觉层）；Button、TextField、SelectField、Dialog、Tabs、Switch、StatusBadge 七个组件已通过构建、单元测试、浏览器与可访问性验收，标记为 stable；package 本身不发布，消费由各项目显式决定。
+- `workbench/`：组件工作台（Storybook 10）。`pnpm --filter @mayf3/workbench dev` 本地启动；`pnpm build:workbench` 产出静态站。Playwright 键盘/A11y/视觉回归测试位于 `workbench/e2e/`。
+- `tools/`：发布打包、消费同步、token 生成（`generate-theme-css.mjs`）、token 完整性检查（`check-tokens.mjs`）、package exports 冒烟（`check-exports.mjs`）。
 - `assets/seaside-hero.jpg`：沿用 Learn 原图，保留其原有使用范围。
 - `skills/mayf3-visual-style/SKILL.md`：未来修改这些页面时使用的规范。
 - `releases/0.1.0/`：不可原地覆盖的发布包，包含 CSS、内嵌图片 CSS、背景、skill 和实测哈希清单。

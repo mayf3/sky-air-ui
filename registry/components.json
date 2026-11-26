@@ -6,7 +6,7 @@
     {
       "name": "Button",
       "category": "action",
-      "status": "implemented-candidate",
+      "status": "stable",
       "api": {
         "intent": [
           "primary",
@@ -19,20 +19,22 @@
           "md",
           "lg"
         ],
-        "disabled": "boolean",
-        "loading": "boolean"
+        "loading": "boolean",
+        "disabled": "isDisabled (React Aria)"
       },
       "a11y": [
         "native button semantics",
         "visible keyboard focus",
-        "disabled state"
+        "disabled and loading (aria-busy) states",
+        "accessible name preserved while loading"
       ]
     },
     {
       "name": "TextField",
       "category": "form",
-      "status": "implemented-candidate",
+      "status": "stable",
       "api": {
+        "label": "string (required)",
         "size": [
           "sm",
           "md",
@@ -41,33 +43,74 @@
         "state": [
           "default",
           "invalid",
-          "disabled"
+          "disabled",
+          "readOnly",
+          "required"
+        ],
+        "control": [
+          "value/defaultValue/onChange",
+          "inputRef"
         ]
       },
       "a11y": [
         "associated label",
-        "description and error relationship",
+        "description and error relationship (aria-describedby)",
+        "aria-invalid with visible error text",
         "keyboard focus"
       ]
     },
     {
-      "name": "Select",
+      "name": "SelectField",
       "category": "form",
-      "status": "implemented-candidate",
+      "status": "stable",
       "api": {
+        "label": "string (required)",
+        "items": "{ id, label }[]",
+        "control": [
+          "value/defaultValue/onChange (null clears)"
+        ],
         "size": [
           "sm",
           "md",
           "lg"
+        ],
+        "state": [
+          "disabled",
+          "required",
+          "invalid",
+          "empty collection (emptyMessage)"
         ]
       },
-      "behavior": "approved accessible primitive adapter required"
+      "behavior": "React Aria Select/ListBox/Popover adapter",
+      "a11y": [
+        "keyboard selection (arrows, Enter, Escape, typeahead)",
+        "popover with trigger-width anchoring",
+        "focus restoration to trigger"
+      ]
     },
     {
       "name": "Dialog",
       "category": "overlay",
-      "status": "implemented-candidate",
-      "behavior": "approved accessible primitive adapter required"
+      "status": "stable",
+      "api": {
+        "control": [
+          "isOpen/onOpenChange"
+        ],
+        "title": "string (required, aria-labelledby target)",
+        "size": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "isDismissable": "boolean (default true)"
+      },
+      "behavior": "React Aria Modal/ModalOverlay/Dialog adapter",
+      "a11y": [
+        "focus trap and restoration",
+        "Escape and overlay-press dismissal",
+        "scroll lock",
+        "reduced-motion aware entrance"
+      ]
     },
     {
       "name": "Popover",
@@ -84,8 +127,43 @@
     {
       "name": "Tabs",
       "category": "navigation",
-      "status": "implemented-candidate",
-      "behavior": "approved accessible primitive adapter required"
+      "status": "stable",
+      "api": {
+        "items": "{ id, label, content }[]",
+        "control": [
+          "selectedKey/defaultSelectedKey/onSelectionChange"
+        ],
+        "labelling": [
+          "aria-label",
+          "aria-labelledby"
+        ]
+      },
+      "behavior": "React Aria Tabs adapter",
+      "a11y": [
+        "tablist/tab/tabpanel semantics",
+        "arrow-key and Home/End navigation",
+        "panel association via id/aria-controls"
+      ]
+    },
+    {
+      "name": "Switch",
+      "category": "form",
+      "status": "stable",
+      "api": {
+        "children": "visible label (accessible name)",
+        "control": [
+          "isSelected/defaultSelected/onChange"
+        ],
+        "state": [
+          "disabled"
+        ]
+      },
+      "behavior": "React Aria Switch adapter",
+      "a11y": [
+        "native checkbox semantics with role=switch",
+        "state carried by checked property, not color alone",
+        "RTL-mirrored thumb"
+      ]
     },
     {
       "name": "Toast",
@@ -103,7 +181,7 @@
     {
       "name": "StatusBadge",
       "category": "feedback",
-      "status": "implemented-candidate",
+      "status": "stable",
       "api": {
         "intent": [
           "success",
@@ -111,10 +189,12 @@
           "warning",
           "danger",
           "neutral"
-        ]
+        ],
+        "children": "status text (required)"
       },
       "a11y": [
-        "text label plus redundant visual dot"
+        "text label plus redundant visual dot",
+        "status token contrast in light and dark"
       ]
     }
   ],
@@ -153,8 +233,9 @@
   "implementation": {
     "package": "@mayf3/ui-react",
     "path": "packages/react",
-    "behaviorBase": "react-aria-components",
-    "status": "candidate-not-yet-build-verified",
+    "behaviorBase": "react-aria-components (>=1.12 <2)",
+    "status": "build-verified-and-browser-tested",
+    "verification": "docs/react-components-v1-acceptance.md",
     "components": [
       "Button",
       "TextField",

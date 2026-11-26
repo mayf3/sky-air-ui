@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "mayf3-react-components-verification-v1",
+  "date": "2026-11-27",
+  "branch": "codex/react-components-v1",
+  "pullRequest": 2,
+  "environment": {
+    "os": "darwin 25.6.0 arm64",
+    "node": "v26.7.0",
+    "pnpm": "10.28.1",
+    "reactAriaComponents": "1.22.1",
+    "react": "19.2.x (dev), peer >=18.2 <20",
+    "typescript": "5.9.x",
+    "storybook": "10.6.9",
+    "vitest": "5.1.x",
+    "playwright": "1.65.x",
+    "axeCore": "4.11.x"
+  },
+  "gates": [
+    { "name": "install/lockfile", "command": "pnpm install", "exitCode": 0 },
+    { "name": "tokens:build", "command": "pnpm tokens:build", "exitCode": 0, "tokens": 95 },
+    { "name": "package build", "command": "pnpm --filter @mayf3/ui-react build", "exitCode": 0, "outputs": ["dist/index.js", "dist/index.cjs", "dist/index.d.ts"] },
+    { "name": "exports smoke", "command": "node tools/check-exports.mjs", "exitCode": 0, "exportsChecked": 4, "importsChecked": 14 },
+    { "name": "token integrity", "command": "node tools/check-tokens.mjs", "exitCode": 0, "tokenReferences": 260, "missing": 0, "rawColorLiterals": 0 },
+    { "name": "typecheck", "command": "pnpm typecheck (react + workbench)", "exitCode": 0 },
+    { "name": "lint", "command": "pnpm lint", "exitCode": 0 },
+    { "name": "unit tests", "command": "pnpm --filter @mayf3/ui-react test", "exitCode": 0, "tests": 43, "passed": 43 },
+    { "name": "workbench build", "command": "pnpm --filter @mayf3/workbench build", "exitCode": 0, "stories": 43 },
+    { "name": "browser tests", "command": "npx playwright test", "exitCode": 0, "tests": 25, "passed": 25, "runs": "baseline generation + stability rerun" }
+  ],
+  "browserCoverage": {
+    "viewports": [[1440, 900], [768, 1024], [390, 844]],
+    "themes": ["light", "dark"],
+    "axes": ["expression=quiet", "density=compact", "density=spacious", "dir=rtl"],
+    "behaviors": [
+      "button keyboard activation + focus-visible (absent on mouse)",
+      "tabs arrow/Home/End navigation + panel association",
+      "select open/navigate/select/escape + focus restore",
+      "select popover inside viewport at 390px",
+      "dialog focus trap + escape + focus restoration + overlay dismiss",
+      "switch space toggle",
+      "reduced motion zeroed transitions",
+      "long content / narrow containers",
+      "42 committed screenshot baselines (darwin local Chromium)"
+    ]
+  },
+  "a11y": {
+    "axeScans": "7 component matrix stories x light/dark + RTL sweep, full-document (includes portals)",
+    "seriousCriticalViolations": 0,
+    "manualKeyboardChecks": "button enter/space, tabs arrows, select keyboard flow, dialog trap/escape/restore, switch space",
+    "contrastFixes": [
+      "text-muted #85847d->#6a706c (light), #8d9a93->#9aa7a0 (dark)",
+      "accent-expressive #347b80->#2e6e72",
+      "status-warning #9b682c->#8a5a24",
+      "status-neutral #657478->#59666a"
+    ]
+  },
+  "componentStatus": {
+    "Button": "stable",
+    "TextField": "stable",
+    "SelectField": "stable",
+    "Dialog": "stable",
+    "Tabs": "stable",
+    "Switch": "stable",
+    "StatusBadge": "stable"
+  },
+  "boundaries": {
+    "npmPublished": false,
+    "consumersUpgraded": false,
+    "deployed": false,
+    "releaseRewritten": false,
+    "prMerged": false
+  },
+  "report": "docs/react-components-v1-acceptance.md"
+}
