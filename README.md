@@ -4,7 +4,7 @@
 
 私有源仓库：[mayf3/mayf3-visual-system](https://github.com/mayf3/mayf3-visual-system)。
 
-- `src/`：可编辑的视觉变量与基础 CSS。
+- `src/`：可编辑的视觉变量与基础 CSS。\n- `packages/react/`：React 组件实现（React Aria Components 行为层 + Mayf3 视觉层）；当前为候选实现，需通过构建与浏览器验收后再稳定发布。
 - `assets/seaside-hero.jpg`：沿用 Learn 原图，保留其原有使用范围。
 - `skills/mayf3-visual-style/SKILL.md`：未来修改这些页面时使用的规范。
 - `releases/0.1.0/`：不可原地覆盖的发布包，包含 CSS、内嵌图片 CSS、背景、skill 和实测哈希清单。
