@@ -12,11 +12,11 @@ export interface ButtonProps extends Omit<AriaButtonProps, "className"> {
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ intent = "primary", size = "md", loading = false, disabled, className, children, ...props }, ref) => (
+  ({ intent = "primary", size = "md", loading = false, isDisabled, className, children, ...props }, ref) => (
     <AriaButton
       {...props}
       ref={ref}
-      isDisabled={Boolean(disabled || loading)}
+      isDisabled={Boolean(isDisabled || loading)}
       className={["mf-button", `mf-button--${intent}`, `mf-button--${size}`, loading && "is-loading", className].filter(Boolean).join(" ")}
       data-loading={loading || undefined}
     >
