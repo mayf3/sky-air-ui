@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Modal, ModalOverlay, Dialog as AriaDialog, Heading, Button as AriaButton, type DialogProps as AriaDialogProps } from "react-aria-components";
+import { Modal, ModalOverlay, Dialog as AriaDialog, Heading } from "react-aria-components";
 
 export interface DialogProps {
   isOpen: boolean;
@@ -14,12 +14,7 @@ export interface DialogProps {
 
 export function Dialog({ isOpen, onOpenChange, title, description, children, footer, isDismissable = true, size = "md" }: DialogProps) {
   return (
-    <ModalOverlay
-      isOpen={isOpen}
-      onOpenChange={onOpenChange}
-      isDismissable={isDismissable}
-      className="mf-dialog__overlay"
-    >
+    <ModalOverlay isOpen={isOpen} onOpenChange={onOpenChange} isDismissable={isDismissable} className="mf-dialog__overlay">
       <Modal className={["mf-dialog", `mf-dialog--${size}`].join(" ")}>
         <AriaDialog className="mf-dialog__surface">
           <div className="mf-dialog__header">
