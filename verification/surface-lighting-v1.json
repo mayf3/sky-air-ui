@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-11-27T08:32:31+08:00",
+  "repository": "mayf3/mayf3-visual-system",
+  "base": {
+    "pr": 3,
+    "branch": "codex/sky-blue-expressive-v1",
+    "sha": "2a8c3974716a3a15e3550fc75a357c0ec3759714"
+  },
+  "reactFoundation": {
+    "pr": 2,
+    "sha": "9a6d6c55dd2cd16c570bebc0acf8bfc5c04fddda"
+  },
+  "headBranch": "codex/sky-precision-surface-v1",
+  "storybook": {
+    "comparison": "visual-directions-sky-precision--comparison",
+    "workspace": "visual-directions-sky-precision--workspace",
+    "controlStates": "visual-directions-sky-precision--control-states",
+    "url": "http://127.0.0.1:6006/?path=/story/visual-directions-sky-precision--comparison",
+    "scope": "Dedicated iframe body with an optional data-mf-surface=precision attribute"
+  },
+  "runtime": {
+    "platform": "macOS 26.6.2 arm64",
+    "node": "26.7.0",
+    "pnpm": "10.28.1",
+    "storybook": "10.6.9",
+    "vitest": "5.1.2",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "validation": {
+    "verify": {
+      "command": "pnpm verify",
+      "status": "passed"
+    },
+    "build": {
+      "command": "pnpm build:workbench",
+      "status": "passed"
+    },
+    "vitest": {
+      "suitesPassed": 7,
+      "testsPassed": 43,
+      "runBy": "pnpm verify"
+    },
+    "tokens": {
+      "before": 95,
+      "added": 61,
+      "total": 156,
+      "guard": "tools/check-tokens.mjs",
+      "negativeProbes": [
+        "missing token",
+        "named raw color",
+        "raw oklch()"
+      ],
+      "composition": "top edge + contact + ambient"
+    },
+    "playwright": {
+      "command": "WORKBENCH_TEST_PORT=4184 pnpm test:browser",
+      "testsPassed": 73,
+      "newTestsPassed": 20,
+      "priorTestsPassed": 53,
+      "snapshotMode": "compare"
+    },
+    "axeCore": {
+      "precisionAudits": 13,
+      "precisionViolations": 0,
+      "disabledRulesForPrecision": [],
+      "scope": [
+        "workspace after across six viewport/scheme combinations",
+        "control sheets in Light and Dark",
+        "open Dialog and Popover in Light and Dark",
+        "RTL mobile Dark with Dialog"
+      ]
+    },
+    "visual": {
+      "humanReviewedWorkspaceCombinations": 12,
+      "headlessBrowser": "Chromium",
+      "viewportWidths": [
+        1440,
+        768,
+        390
+      ],
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "horizontalOverflowCases": 0,
+      "keyboardFocus": "passed",
+      "portalInheritance": "passed",
+      "rtl": "passed",
+      "reducedMotion": "passed"
+    },
+    "budget": {
+      "l2FocalRegions": 1,
+      "pageImageRequests": 0,
+      "mobileHero": "solid tint",
+      "mobilePopover": "opaque raised surface",
+      "shaderRuntime": false,
+      "webglRuntime": false,
+      "backdropFilter": false
+    },
+    "contrast": {
+      "minimumPrimaryText": {
+        "light": 5.17,
+        "dark": 7.11
+      },
+      "restingInputEdgeAgainstInterior": {
+        "light": 3.35,
+        "dark": 3.34
+      },
+      "inactiveSwitchThumbAgainstTrack": {
+        "light": 3.16,
+        "dark": 4.43
+      }
+    }
+  },
+  "performance": {
+    "command": "node tools/profile-sky-precision.mjs",
+    "subject": "Built static Storybook, Light, three repetitions per variant per width, six search updates and one scroll each",
+    "timingMethod": "Input event to the second requestAnimationFrame, plus CDP main-thread metrics during the interaction window",
+    "limit": "Local lab results. CPU throttling at 390px is not a hardware or GPU benchmark.",
+    "browser": "159.0.8154.6",
+    "rows": [
+      {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "variant": "before",
+        "cpuRate": 1,
+        "samples": 3,
+        "inputToFollowingFrameP95Ms": 30.8,
+        "interactionTaskMedianMs": 86.83,
+        "layoutMedianMs": 2.42,
+        "scriptMedianMs": 27,
+        "interactionLongTasks": 0,
+        "activeInfiniteAnimations": 0,
+        "canvasOrVideoElements": 0,
+        "focalBackground": "gradient"
+      },
+      {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "variant": "after",
+        "cpuRate": 1,
+        "samples": 3,
+        "inputToFollowingFrameP95Ms": 33.1,
+        "interactionTaskMedianMs": 110.86,
+        "layoutMedianMs": 2.69,
+        "scriptMedianMs": 29.22,
+        "interactionLongTasks": 0,
+        "activeInfiniteAnimations": 0,
+        "canvasOrVideoElements": 0,
+        "focalBackground": "gradient"
+      },
+      {
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "variant": "before",
+        "cpuRate": 1,
+        "samples": 3,
+        "inputToFollowingFrameP95Ms": 30.8,
+        "interactionTaskMedianMs": 83.98,
+        "layoutMedianMs": 2.44,
+        "scriptMedianMs": 28.03,
+        "interactionLongTasks": 0,
+        "activeInfiniteAnimations": 0,
+        "canvasOrVideoElements": 0,
+        "focalBackground": "gradient"
+      },
+      {
+        "viewport": {
+          "width": 768,
+          "height": 900
+        },
+        "variant": "after",
+        "cpuRate": 1,
+        "samples": 3,
+        "inputToFollowingFrameP95Ms": 31.6,
+        "interactionTaskMedianMs": 71.39,
+        "layoutMedianMs": 2.16,
+        "scriptMedianMs": 23.95,
+        "interactionLongTasks": 0,
+        "activeInfiniteAnimations": 0,
+        "canvasOrVideoElements": 0,
+        "focalBackground": "gradient"
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "variant": "before",
+        "cpuRate": 4,
+        "samples": 3,
+        "inputToFollowingFrameP95Ms": 33.5,
+        "interactionTaskMedianMs": 242.04,
+        "layoutMedianMs": 9.5,
+        "scriptMedianMs": 106.69,
+        "interactionLongTasks": 0,
+        "activeInfiniteAnimations": 0,
+        "canvasOrVideoElements": 0,
+        "focalBackground": "gradient"
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "variant": "after",
+        "cpuRate": 4,
+        "samples": 3,
+        "inputToFollowingFrameP95Ms": 34.7,
+        "interactionTaskMedianMs": 244.76,
+        "layoutMedianMs": 11.54,
+        "scriptMedianMs": 106.04,
+        "interactionLongTasks": 0,
+        "activeInfiniteAnimations": 0,
+        "canvasOrVideoElements": 0,
+        "focalBackground": "solid"
+      }
+    ]
+  },
+  "screenshots": {
+    "workspaceBeforeAfter": 12,
+    "controls": 10,
+    "portalStates": 4,
+    "files": [
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/controls-dark-button-focus-darwin.png",
+        "width": 800,
+        "height": 523,
+        "sha256": "d158b5eb85d70a53ca13b5eb215a3314c0f0074352c4c9157cd7e6d1d8d54041"
+      },
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/controls-dark-button-hover-darwin.png",
+        "width": 800,
+        "height": 523,
+        "sha256": "7972f600d830e435b2978ad359e66b9b99d3705aeff252ad6016a725b3d3a828"
+      },
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/controls-dark-button-pressed-darwin.png",
+        "width": 800,
+        "height": 523,
+        "sha256": "660b2e3cda1c629f4da0726eb4948dcc8f5ca12e866288f8b370b8a681054747"
+      },
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/controls-dark-input-focus-darwin.png",
+        "width": 800,
+        "height": 523,
+        "sha256": "a5b75a7f23528770c62005d0b93862247dc39bccb9a9cd95282b022df48a1e64"
+      },
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/controls-dark-input-hover-darwin.png",
+        "width": 800,
+        "height": 523,
+        "sha256": "c5d1fa32e01688fb9464f687d1d6f80df652a1bbf1bceb346bd71e151af6ada0"
+      },
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/controls-light-button-focus-darwin.png",
+        "width": 800,
+        "height": 523,
+        "sha256": "4ee6b015e99c75fe3236fcc2688381a7d928028df6a28c940fbc00ec0599b860"
+      },
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/controls-light-button-hover-darwin.png",
+        "width": 800,
+        "height": 523,
+        "sha256": "4aff985e4c4ce9b5f49e5fe2082a57eba06619a07d3d42342f3a48ff8bb30d7b"
+      },
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/controls-light-button-pressed-darwin.png",
+        "width": 800,
+        "height": 523,
+        "sha256": "cbb5954a92c4ab63b91552c1d3a08e1dbf3175a8879ba1c2dc97ceb4ef51dea9"
+      },
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/controls-light-input-focus-darwin.png",
+        "width": 800,
+        "height": 523,
+        "sha256": "6b04d7b5de2081d749c242e8b1fed0bb848894360453de9b84517dad4528c05d"
+      },
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/controls-light-input-hover-darwin.png",
+        "width": 800,
+        "height": 523,
+        "sha256": "bb7cc6e15c91797072486f4ecdb62eac8a0bc30379c71ea42ba8f024807fe294"
+      },
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/dialog-portal-dark-darwin.png",
+        "width": 390,
+        "height": 844,
+        "sha256": "f89ceaef9a5562da9fa2ba11a468c0b59dc36459bbc05c876c9a5d4042f117d3"
+      },
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/dialog-portal-light-darwin.png",
+        "width": 1440,
+        "height": 900,
+        "sha256": "233a0975a9f4b17b124db979102a29660cf4bbca86d840fa07ca8e07aac048b4"
+      },
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/popover-portal-dark-darwin.png",
+        "width": 390,
+        "height": 844,
+        "sha256": "cd03f2531d28616dea208d135d6fd1e8df6e17593fc9d2d8cb1f9d9c0030a979"
+      },
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/popover-portal-light-darwin.png",
+        "width": 1440,
+        "height": 900,
+        "sha256": "e6ec2524dec6375db8e9d37e96afe058cb79c29d49f255c8577594bf166f9f41"
+      },
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/workspace-after-desktop-dark-darwin.png",
+        "width": 1440,
+        "height": 1945,
+        "sha256": "fab16ab2d4eafe53ff4e3aee7da83a34e6c4a02ee9a4f64232fed1ee5af7e6a2"
+      },
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/workspace-after-desktop-light-darwin.png",
+        "width": 1440,
+        "height": 1945,
+        "sha256": "f22f8632e484801f4de5387776408f68a702388aad39e4429923b792404effbf"
+      },
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/workspace-after-mobile-dark-darwin.png",
+        "width": 390,
+        "height": 3210,
+        "sha256": "77be1019b5b42a12e3b2004ed4cbc93c47bcd1eb01b05960b386ce862f2b6429"
+      },
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/workspace-after-mobile-light-darwin.png",
+        "width": 390,
+        "height": 3210,
+        "sha256": "cf06b883069721c279be23a0c9b0d8009741a0850b7ebbf5f39ed9cc1c4b77d1"
+      },
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/workspace-after-tablet-dark-darwin.png",
+        "width": 768,
+        "height": 2724,
+        "sha256": "9d25754f8d274fcdadda1e593c9c6e18d9988bc9f46298519c58c2dbf55919d5"
+      },
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/workspace-after-tablet-light-darwin.png",
+        "width": 768,
+        "height": 2724,
+        "sha256": "6ce2708d37c8c042c56cc51811e0d2533facfc6161cbd1ce763f7b633fa4714d"
+      },
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/workspace-before-desktop-dark-darwin.png",
+        "width": 1440,
+        "height": 2020,
+        "sha256": "d500389184528048672d4411a8fac12e2e154bd2eef478ac283756c225d6710e"
+      },
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/workspace-before-desktop-light-darwin.png",
+        "width": 1440,
+        "height": 2020,
+        "sha256": "fb50d1739939f1b5b0718cc98b41ad94dc433502963f8f2f98260303e6c993fa"
+      },
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/workspace-before-mobile-dark-darwin.png",
+        "width": 390,
+        "height": 3191,
+        "sha256": "137e325669a4bb99e4868cab9fcc606d3db7264825cce4833ea788abc3dbfde8"
+      },
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/workspace-before-mobile-light-darwin.png",
+        "width": 390,
+        "height": 3191,
+        "sha256": "3ef94d674ca91a96b9fc3ab2c3ea34509cf759ed35fe2a88c2855ec2a6866bb2"
+      },
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/workspace-before-tablet-dark-darwin.png",
+        "width": 768,
+        "height": 2903,
+        "sha256": "7e684c415df1773df2d815627aaba2e46229dfaffa064d4435cca7aa8846f8d8"
+      },
+      {
+        "file": "workbench/e2e/sky-precision.spec.ts-snapshots/workspace-before-tablet-light-darwin.png",
+        "width": 768,
+        "height": 2903,
+        "sha256": "9b09b9fa3681ad339e5805ff22ca7e448227f9351ea114f650ff2595d371c79f"
+      }
+    ]
+  },
+  "dependencyDelta": {
+    "runtime": 0,
+    "development": 0,
+    "externalComponentSource": 0,
+    "externalAssets": 0,
+    "sourceAnalysis": "references/component-source-analysis.md"
+  },
+  "isolation": {
+    "unchangedAgainstBase": [
+      "src/foundation.css",
+      "releases",
+      "registry",
+      "packages/react/src/components",
+      "pnpm-lock.yaml",
+      "workbench/e2e/sky-blue.spec.ts-snapshots",
+      "workbench/e2e/visual.spec.ts-snapshots"
+    ],
+    "published": false,
+    "deployed": false,
+    "consumerUpgrades": 0,
+    "selectedForRelease": false
+  }
+}

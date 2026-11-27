@@ -581,3 +581,213 @@
     transition: none !important;
   }
 }
+
+/* Sky Precision is opt-in. Existing themes keep the original declarations
+ * above. The canvas owner applies the same scope to the portal host. */
+
+[data-mf-surface="precision"] .mf-btn {
+  border-radius: var(--mf-radius-control);
+  transition:
+    transform var(--mf-motion-duration-fast) var(--mf-motion-ease-spring),
+    box-shadow var(--mf-motion-duration-normal) var(--mf-motion-ease-standard),
+    background-color var(--mf-motion-duration-normal) var(--mf-motion-ease-standard),
+    border-color var(--mf-motion-duration-fast) var(--mf-motion-ease-standard),
+    color var(--mf-motion-duration-fast) var(--mf-motion-ease-standard);
+}
+
+[data-mf-surface="precision"] .mf-btn--primary {
+  background-color: var(--mf-control-primary-base);
+  border-color: var(--mf-control-primary-edge);
+}
+
+[data-mf-surface="precision"] .mf-btn--primary:not(:is([data-disabled], [aria-disabled="true"], :disabled)) {
+  background-image: var(--mf-control-primary-paint);
+  box-shadow: var(--mf-control-shadow-rest);
+}
+
+[data-mf-surface="precision"] .mf-btn--secondary {
+  background-color: var(--mf-surface-raised);
+  border-color: var(--mf-edge-strong);
+}
+
+[data-mf-surface="precision"] .mf-btn--secondary:not(:is([data-disabled], [aria-disabled="true"], :disabled)) {
+  box-shadow: var(--mf-elevation-1);
+}
+
+[data-mf-surface="precision"] :is(.mf-btn--primary, .mf-btn--secondary):is([data-hovered], :hover):not(:is([data-disabled], [aria-disabled="true"], :disabled)) {
+  transform: translateY(var(--mf-motion-control-lift));
+}
+
+[data-mf-surface="precision"] .mf-btn--primary:is([data-hovered], :hover):not(:is([data-disabled], [aria-disabled="true"], :disabled)) {
+  background-color: var(--mf-control-primary-hover-base);
+  background-image: var(--mf-control-primary-hover-paint);
+  border-color: var(--mf-control-primary-edge);
+  box-shadow: var(--mf-control-shadow-hover);
+}
+
+[data-mf-surface="precision"] .mf-btn--secondary:is([data-hovered], :hover):not(:is([data-disabled], [aria-disabled="true"], :disabled)) {
+  background-color: var(--mf-surface-highlight);
+  border-color: var(--mf-color-accent-default);
+}
+
+[data-mf-surface="precision"] .mf-btn:is([data-pressed], :active):not(:is([data-disabled], [aria-disabled="true"], :disabled)) {
+  transform: translateY(var(--mf-motion-control-press));
+}
+
+[data-mf-surface="precision"] :is(.mf-btn--primary, .mf-btn--secondary):is([data-pressed], :active):not(:is([data-disabled], [aria-disabled="true"], :disabled)) {
+  box-shadow: var(--mf-control-shadow-pressed);
+}
+
+[data-mf-surface="precision"] .mf-btn--primary:is([data-pressed], :active):not(:is([data-disabled], [aria-disabled="true"], :disabled)) {
+  background-color: var(--mf-control-primary-press-base);
+  background-image: none;
+}
+
+[data-mf-surface="precision"] :is(.mf-input, .mf-select__trigger) {
+  border-color: var(--mf-edge-strong);
+  border-radius: var(--mf-radius-control);
+  background-color: var(--mf-surface-raised);
+  box-shadow: var(--mf-control-shadow-recessed);
+  transition:
+    border-color var(--mf-motion-duration-fast) var(--mf-motion-ease-standard),
+    box-shadow var(--mf-motion-duration-normal) var(--mf-motion-ease-standard);
+}
+
+[data-mf-surface="precision"] :is(.mf-input, .mf-select__trigger):is([data-hovered], :hover):not(:is([readonly], [data-disabled], [aria-disabled="true"], :disabled)) {
+  border-color: var(--mf-color-accent-default);
+}
+
+[data-mf-surface="precision"] :is(.mf-input, .mf-select__trigger):is([readonly], [data-disabled], [aria-disabled="true"], :disabled) {
+  border-color: var(--mf-edge-strong);
+  background-color: var(--mf-surface-sunken);
+  box-shadow: var(--mf-elevation-0);
+}
+
+[data-mf-surface="precision"] :is(.mf-input[aria-invalid="true"], .mf-select[data-invalid] .mf-select__trigger) {
+  border-color: var(--mf-color-status-danger);
+}
+
+[data-mf-surface="precision"] .mf-select__trigger[aria-expanded="true"] {
+  background-color: var(--mf-surface-highlight);
+}
+
+[data-mf-surface="precision"] :is(.mf-btn, .mf-input, .mf-select__trigger):is(:focus-visible, [data-focus-visible]):not(:is([data-disabled], [aria-disabled="true"], :disabled)) {
+  outline: var(--mf-control-focus-outline);
+  outline-offset: var(--mf-control-focus-offset);
+  box-shadow: var(--mf-control-focus-glow);
+}
+
+[data-mf-surface="precision"] .mf-input[aria-invalid="true"]:is([data-hovered], :hover),
+[data-mf-surface="precision"] .mf-select[data-invalid] .mf-select__trigger:is([data-hovered], :hover) {
+  border-color: var(--mf-color-status-danger);
+}
+
+[data-mf-surface="precision"] .mf-select__popover,
+[data-mf-surface="precision"] .mf-dialog__surface {
+  border-color: var(--mf-edge-subtle);
+  border-radius: var(--mf-radius-panel);
+  background-color: var(--mf-surface-raised);
+}
+
+[data-mf-surface="precision"] .mf-select__popover {
+  box-shadow: var(--mf-elevation-2);
+}
+
+[data-mf-surface="precision"] .mf-select__option[data-selected] {
+  font-weight: 650;
+  background-color: var(--mf-surface-highlight);
+}
+
+[data-mf-surface="precision"] .mf-select__option[data-focused] {
+  background-color: var(--mf-surface-tint);
+}
+
+[data-mf-surface="precision"] .mf-dialog__surface {
+  box-shadow: var(--mf-elevation-3);
+}
+
+[data-mf-surface="precision"] .mf-dialog__title {
+  font-weight: 650;
+  letter-spacing: -0.018em;
+}
+
+[data-mf-surface="precision"] .mf-dialog__footer {
+  border-block-start: var(--mf-border-weight) solid var(--mf-edge-subtle);
+  padding-block-start: var(--mf-space-4);
+}
+
+[data-mf-surface="precision"] .mf-tabs__list {
+  border-block-end-color: var(--mf-edge-subtle);
+}
+
+[data-mf-surface="precision"] .mf-tabs__tab {
+  border-radius: var(--mf-radius-control) var(--mf-radius-control) 0 0;
+  font-weight: 560;
+  transition:
+    color var(--mf-motion-duration-fast) var(--mf-motion-ease-standard),
+    background-color var(--mf-motion-duration-fast) var(--mf-motion-ease-standard);
+}
+
+[data-mf-surface="precision"] .mf-tabs__tab[data-selected] {
+  background-color: var(--mf-surface-highlight);
+  font-weight: 650;
+}
+
+[data-mf-surface="precision"] .mf-tabs__tab:is(:focus-visible, [data-focus-visible]) {
+  outline: var(--mf-control-focus-outline);
+  outline-offset: calc(-1 * var(--mf-border-weight-strong));
+}
+
+[data-mf-surface="precision"] .mf-switch:is(:focus-visible, [data-focus-visible]) {
+  outline: var(--mf-control-focus-outline);
+  outline-offset: var(--mf-control-focus-offset);
+}
+
+[data-mf-surface="precision"] .mf-switch__track {
+  border-color: var(--mf-edge-strong);
+  background-color: var(--mf-surface-sunken);
+  box-shadow: var(--mf-control-shadow-recessed);
+}
+
+[data-mf-surface="precision"] .mf-switch__thumb {
+  background-color: var(--mf-control-switch-thumb);
+  box-shadow: var(--mf-shadow-contact-sm);
+  transition: transform var(--mf-motion-duration-normal) var(--mf-motion-ease-spring);
+}
+
+[data-mf-surface="precision"] .mf-switch[data-selected] .mf-switch__track {
+  border-color: var(--mf-control-primary-edge);
+  background-color: var(--mf-control-primary-base);
+}
+
+[data-mf-surface="precision"] .mf-switch[data-selected] .mf-switch__thumb {
+  background-color: var(--mf-control-switch-thumb-active);
+}
+
+[data-mf-surface="precision"] .mf-status-badge {
+  border: var(--mf-border-weight) solid transparent;
+  border-color: var(--mf-badge-edge);
+  border-radius: var(--mf-radius-pill);
+  line-height: var(--mf-line-height-tight);
+}
+
+@keyframes mf-precision-dialog-in {
+  from { opacity: 0; transform: translateY(var(--mf-motion-overlay-enter)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-mf-surface="precision"] .mf-dialog {
+    animation: mf-precision-dialog-in var(--mf-motion-duration-normal) var(--mf-motion-ease-standard);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-mf-surface="precision"] :where(.mf-btn, .mf-input, .mf-select__trigger, .mf-tabs__tab, .mf-switch__track, .mf-switch__thumb) {
+    transition: none !important;
+  }
+
+  [data-mf-surface="precision"] .mf-btn:is([data-hovered], :hover, [data-pressed], :active) {
+    transform: none !important;
+  }
+}

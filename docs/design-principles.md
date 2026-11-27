@@ -29,3 +29,15 @@ Use motion for continuity, confirmation, hierarchy, and spatial relationships. P
 
 ## 10. Evidence over assertion
 A source change is not a verified visual change. Record build, automated tests, screenshot review, accessibility review, and deployment independently.
+
+## 11. Surface and effect levels
+
+- **L0 · Background.** Choose a stable canvas with room for text and focus indicators. A static diffuse tint or very low-opacity texture can separate the canvas from foreground surfaces. Keep contrast and motion subordinate to content. Reserve high-contrast grids and pronounced gradients for a justified focal point.
+- **L1 · Product components.** Use edge highlights, contact shadows and restrained ambient shadows to signal which surfaces sit above the canvas. Use short hover or press feedback. Keep decorative beams, continuous shimmer, broad spotlights and particles out of routine controls and data regions.
+- **L2 · Visual focal point.** A hero, primary action group, or critical status can use localized light, a mesh gradient or limited overlay depth where it clarifies a reading priority. Record the purpose, focal count and fallback. Sky Precision budgets one L2 region per workspace. Contextual overlays use L1 elevation.
+
+## 12. Model components and effects together
+
+Define anatomy, semantic tokens, behavior, states, constraints and evidence before marking a component Stable. State the testable invariants, including independent focus and selection, mirrored RTL movement, and intact labels and actions when visual effects are removed. Use screenshot review to evaluate the quality of hierarchy and material.
+
+Reserve compositor-heavy effects for cases where the useful distinction survives their removal. Use a static surface fallback for narrow viewports and reduced motion. For an approved animated Canvas or shader, pin the version, stop work outside view and in hidden documents, and record render cost on representative hardware. See [Surface and lighting](SURFACE_LIGHTING_SYSTEM.md).
