@@ -76,11 +76,13 @@ const preview: Preview = {
   decorators: [
     (Story, context) => {
       const { theme, density, expression, dir } = context.globals as Record<string, string>;
+      const ownsCanvas = context.parameters.ownsCanvas === true;
       // Theme axes live on <body>: React Aria portals (Modal, Popover) mount
       // there, so body-level theming is the only way portal content inherits
       // the axes. This mirrors the documented product usage (theme class on
       // the app shell root, typically <body>).
       useLayoutEffect(() => {
+        if (ownsCanvas) return;
         const body = document.body;
         body.classList.add("mf-theme-seaside", "mf-canvas");
         // Inline: Storybook's runtime-injected layout styles fight the
@@ -92,7 +94,12 @@ const preview: Preview = {
         body.dataset.density = density;
         body.dataset.expression = expression;
         body.dir = dir;
-      }, [theme, density, expression, dir]);
+        return () => {
+          body.classList.remove("mf-theme-seaside", "mf-canvas");
+          for (const property of ["padding", "box-sizing", "min-height"]) body.style.removeProperty(property);
+          for (const attribute of ["data-theme", "data-density", "data-expression", "dir"]) body.removeAttribute(attribute);
+        };
+      }, [theme, density, expression, dir, ownsCanvas]);
       return <Story />;
     },
   ],

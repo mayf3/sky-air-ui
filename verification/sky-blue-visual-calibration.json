@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-11-27T08:10:29+08:00",
+  "repository": "mayf3/mayf3-visual-system",
+  "base": {
+    "pullRequest": 2,
+    "branch": "codex/react-components-v1",
+    "headSha": "9a6d6c55dd2cd16c570bebc0acf8bfc5c04fddda"
+  },
+  "headBranch": "codex/sky-blue-expressive-v1",
+  "storybook": {
+    "storyId": "visual-directions-sky-blue--comparison",
+    "localPath": "http://127.0.0.1:6006/?path=/story/visual-directions-sky-blue--comparison",
+    "directions": [
+      "air",
+      "editorial",
+      "aurora",
+      "tech",
+      "warm",
+      "bloom"
+    ],
+    "defaultThemeAxes": {
+      "scheme": "light",
+      "density": "comfortable",
+      "expression": "expressive",
+      "motion": "subtle"
+    }
+  },
+  "runtime": {
+    "platform": "macOS 26.6.2 arm64",
+    "node": "26.7.0",
+    "pnpm": "10.28.1",
+    "storybook": "10.6.9",
+    "vitest": "5.1.2",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "validation": {
+    "verify": {
+      "command": "pnpm verify",
+      "exitCode": 0,
+      "includes": [
+        "React build",
+        "exports",
+        "semantic token references and raw color check",
+        "typecheck",
+        "lint",
+        "Vitest"
+      ]
+    },
+    "storybookBuild": {
+      "command": "pnpm build:workbench",
+      "exitCode": 0
+    },
+    "vitest": {
+      "command": "pnpm test:unit",
+      "invokedBy": "pnpm verify",
+      "suitesPassed": 7,
+      "testsPassed": 43
+    },
+    "playwright": {
+      "command": "WORKBENCH_TEST_PORT=4174 pnpm test:browser",
+      "exitCode": 0,
+      "testsPassed": 53,
+      "skyBlueTestsPassed": 28,
+      "baseTestsPassed": 25,
+      "snapshotMode": "compare"
+    },
+    "axeCore": {
+      "skyBlueAuditsPassed": 31,
+      "baseStoryAuditsPassed": 16,
+      "skyBlueViolations": 0,
+      "coverage": [
+        "24 resting direction/scheme/viewport combinations",
+        "RTL dark mobile",
+        "open Select, Dialog, Popover, Tooltip, Dropdown Menu and Toast"
+      ],
+      "baseScope": "Critical/serious rules assertion in existing PR #2 tests",
+      "exceptions": [
+        {
+          "audit": "open-tooltip",
+          "rule": "region",
+          "reason": "React Aria mounts descriptive Tooltip content outside document landmarks. All WCAG rules remain enabled."
+        }
+      ]
+    },
+    "contrastSampling": {
+      "method": "Chromium foreground and rendered background sampling in hero and metric text, including gradient surfaces",
+      "elementsSampled": 312,
+      "minimumRatio": 5.27
+    },
+    "visualReview": {
+      "screenshotCombinationsReviewed": 24,
+      "pageOverflowXCombinations": 0,
+      "workspaceImageRequestsObserved": 0
+    },
+    "interactions": {
+      "themeChangePreservesState": "pass",
+      "desktopMobileAndTokenComparison": "pass",
+      "buttonHoverPressDisabledLoading": "pass",
+      "taskFilterTabsAndEmptyState": "pass",
+      "formValidationAndKeyboardControls": "pass",
+      "overlaysAndFocusRestoration": "pass",
+      "portalThemeInheritance": "pass",
+      "rtl": "pass",
+      "reducedMotion": "pass",
+      "densityIndependentOfExpression": "pass",
+      "seasideBaseline": "pass"
+    }
+  },
+  "screenshots": {
+    "spec": "workbench/e2e/sky-blue.spec.ts",
+    "capture": "Full workspace page at each viewport, with reduced motion",
+    "viewports": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "files": [
+      {
+        "direction": "air",
+        "scheme": "light",
+        "viewport": "desktop",
+        "path": "workbench/e2e/sky-blue.spec.ts-snapshots/sky-air-desktop-light-darwin.png",
+        "imageWidthPx": 1440,
+        "imageHeightPx": 2082,
+        "sha256": "7877da40bc267cc15d2c94f637b3b2a2b8628a4e3502075d19f9f42bd6c63ef4"
+      },
+      {
+        "direction": "air",
+        "scheme": "dark",
+        "viewport": "desktop",
+        "path": "workbench/e2e/sky-blue.spec.ts-snapshots/sky-air-desktop-dark-darwin.png",
+        "imageWidthPx": 1440,
+        "imageHeightPx": 2082,
+        "sha256": "7bdd2b3f0b2e0aacbd855af8e2b97678486ba5bbb876c04aa09ae020126c04cf"
+      },
+      {
+        "direction": "air",
+        "scheme": "light",
+        "viewport": "mobile",
+        "path": "workbench/e2e/sky-blue.spec.ts-snapshots/sky-air-mobile-light-darwin.png",
+        "imageWidthPx": 390,
+        "imageHeightPx": 3225,
+        "sha256": "e065b83c028b147247c9ec486d9a0f5f2168df75a9775e519221be7da613ce8e"
+      },
+      {
+        "direction": "air",
+        "scheme": "dark",
+        "viewport": "mobile",
+        "path": "workbench/e2e/sky-blue.spec.ts-snapshots/sky-air-mobile-dark-darwin.png",
+        "imageWidthPx": 390,
+        "imageHeightPx": 3225,
+        "sha256": "57d684e5189306bb213d1a10462daf4d68567067051a5ea0e08c6c2d552d8dcd"
+      },
+      {
+        "direction": "editorial",
+        "scheme": "light",
+        "viewport": "desktop",
+        "path": "workbench/e2e/sky-blue.spec.ts-snapshots/sky-editorial-desktop-light-darwin.png",
+        "imageWidthPx": 1440,
+        "imageHeightPx": 2086,
+        "sha256": "6a7b5c15423015fd7d6de162962838ad44494c60aa5445309093446921079721"
+      },
+      {
+        "direction": "editorial",
+        "scheme": "dark",
+        "viewport": "desktop",
+        "path": "workbench/e2e/sky-blue.spec.ts-snapshots/sky-editorial-desktop-dark-darwin.png",
+        "imageWidthPx": 1440,
+        "imageHeightPx": 2086,
+        "sha256": "7682503535971df126341fb5e57c701b4717d12dd3caab345a78a0afc9dd8d9b"
+      },
+      {
+        "direction": "editorial",
+        "scheme": "light",
+        "viewport": "mobile",
+        "path": "workbench/e2e/sky-blue.spec.ts-snapshots/sky-editorial-mobile-light-darwin.png",
+        "imageWidthPx": 390,
+        "imageHeightPx": 3230,
+        "sha256": "c018c808d4f08f7b85e095a2f4e13fae76da6b1b8d93bfa1f3ef2937def1542d"
+      },
+      {
+        "direction": "editorial",
+        "scheme": "dark",
+        "viewport": "mobile",
+        "path": "workbench/e2e/sky-blue.spec.ts-snapshots/sky-editorial-mobile-dark-darwin.png",
+        "imageWidthPx": 390,
+        "imageHeightPx": 3230,
+        "sha256": "28ec39ce108697f101a90f9e2d00ffb64db2b2d898407e1e9b7bc8068c015536"
+      },
+      {
+        "direction": "aurora",
+        "scheme": "light",
+        "viewport": "desktop",
+        "path": "workbench/e2e/sky-blue.spec.ts-snapshots/sky-aurora-desktop-light-darwin.png",
+        "imageWidthPx": 1440,
+        "imageHeightPx": 2082,
+        "sha256": "1e897d7c7cb1c8b7d8feb04a6f152a2b08cfc9610e6ae52e70293aa1724a5af6"
+      },
+      {
+        "direction": "aurora",
+        "scheme": "dark",
+        "viewport": "desktop",
+        "path": "workbench/e2e/sky-blue.spec.ts-snapshots/sky-aurora-desktop-dark-darwin.png",
+        "imageWidthPx": 1440,
+        "imageHeightPx": 2082,
+        "sha256": "cedcea3dc8528c23479acefb389126708f80e325d9ab245d26810fbd3b09975c"
+      },
+      {
+        "direction": "aurora",
+        "scheme": "light",
+        "viewport": "mobile",
+        "path": "workbench/e2e/sky-blue.spec.ts-snapshots/sky-aurora-mobile-light-darwin.png",
+        "imageWidthPx": 390,
+        "imageHeightPx": 3225,
+        "sha256": "bc69307be5d258b605740ebe413a9a37a05f0c7ad1622e54eb19ae47ca83b97e"
+      },
+      {
+        "direction": "aurora",
+        "scheme": "dark",
+        "viewport": "mobile",
+        "path": "workbench/e2e/sky-blue.spec.ts-snapshots/sky-aurora-mobile-dark-darwin.png",
+        "imageWidthPx": 390,
+        "imageHeightPx": 3225,
+        "sha256": "566dac2605c01499978deca65db089c6e3b2ce2b27f63b66063c87ec1148c921"
+      },
+      {
+        "direction": "tech",
+        "scheme": "light",
+        "viewport": "desktop",
+        "path": "workbench/e2e/sky-blue.spec.ts-snapshots/sky-tech-desktop-light-darwin.png",
+        "imageWidthPx": 1440,
+        "imageHeightPx": 2087,
+        "sha256": "fe4515e9b493adaca2c7cf15560d45d5613b5af58938d96be0cf8e98bf3f3819"
+      },
+      {
+        "direction": "tech",
+        "scheme": "dark",
+        "viewport": "desktop",
+        "path": "workbench/e2e/sky-blue.spec.ts-snapshots/sky-tech-desktop-dark-darwin.png",
+        "imageWidthPx": 1440,
+        "imageHeightPx": 2087,
+        "sha256": "eacaadfce5a89cd092fbf06aa281eff61c201afde78c4642af4c9086ac29dbda"
+      },
+      {
+        "direction": "tech",
+        "scheme": "light",
+        "viewport": "mobile",
+        "path": "workbench/e2e/sky-blue.spec.ts-snapshots/sky-tech-mobile-light-darwin.png",
+        "imageWidthPx": 390,
+        "imageHeightPx": 3231,
+        "sha256": "95b33f21a9a4f0bcc293604878d12dfef49dac7ee479aba8653d43377fee78f0"
+      },
+      {
+        "direction": "tech",
+        "scheme": "dark",
+        "viewport": "mobile",
+        "path": "workbench/e2e/sky-blue.spec.ts-snapshots/sky-tech-mobile-dark-darwin.png",
+        "imageWidthPx": 390,
+        "imageHeightPx": 3231,
+        "sha256": "6c3c6cd2405af064d225ebb7f07bb1b0248a2ba70a1ff3b4b2e5040015f2c576"
+      },
+      {
+        "direction": "warm",
+        "scheme": "light",
+        "viewport": "desktop",
+        "path": "workbench/e2e/sky-blue.spec.ts-snapshots/sky-warm-desktop-light-darwin.png",
+        "imageWidthPx": 1440,
+        "imageHeightPx": 2082,
+        "sha256": "298e3b0ae4261170cca66dbc1087bc8e81281f1b4ebb032ed67729f674df61c3"
+      },
+      {
+        "direction": "warm",
+        "scheme": "dark",
+        "viewport": "desktop",
+        "path": "workbench/e2e/sky-blue.spec.ts-snapshots/sky-warm-desktop-dark-darwin.png",
+        "imageWidthPx": 1440,
+        "imageHeightPx": 2082,
+        "sha256": "40e7ab7539d4a1729ffb7dfc9c00ca776fa699852ea42dc3e9f146f77e41011c"
+      },
+      {
+        "direction": "warm",
+        "scheme": "light",
+        "viewport": "mobile",
+        "path": "workbench/e2e/sky-blue.spec.ts-snapshots/sky-warm-mobile-light-darwin.png",
+        "imageWidthPx": 390,
+        "imageHeightPx": 3225,
+        "sha256": "2b1ba7a086eb72049ca1fe5371bdd2730214da2a65e4c2851d2255e090831823"
+      },
+      {
+        "direction": "warm",
+        "scheme": "dark",
+        "viewport": "mobile",
+        "path": "workbench/e2e/sky-blue.spec.ts-snapshots/sky-warm-mobile-dark-darwin.png",
+        "imageWidthPx": 390,
+        "imageHeightPx": 3225,
+        "sha256": "7d25381f39044e8dbf9064782196abdaab42770f983ba7a2b17f630ecc3f0dd6"
+      },
+      {
+        "direction": "bloom",
+        "scheme": "light",
+        "viewport": "desktop",
+        "path": "workbench/e2e/sky-blue.spec.ts-snapshots/sky-bloom-desktop-light-darwin.png",
+        "imageWidthPx": 1440,
+        "imageHeightPx": 2082,
+        "sha256": "33482de3eb898033012506cf33f4750a2be214bd9945cd286a5204ee66a36387"
+      },
+      {
+        "direction": "bloom",
+        "scheme": "dark",
+        "viewport": "desktop",
+        "path": "workbench/e2e/sky-blue.spec.ts-snapshots/sky-bloom-desktop-dark-darwin.png",
+        "imageWidthPx": 1440,
+        "imageHeightPx": 2082,
+        "sha256": "9123d503f871e70c9f66a3ce7dbab96e5f709ef2a8f13e8e023ab2392846be80"
+      },
+      {
+        "direction": "bloom",
+        "scheme": "light",
+        "viewport": "mobile",
+        "path": "workbench/e2e/sky-blue.spec.ts-snapshots/sky-bloom-mobile-light-darwin.png",
+        "imageWidthPx": 390,
+        "imageHeightPx": 3225,
+        "sha256": "5a5a5fd29fc425c5b26370daa76466d98c493cdf0b058d7a5acb2bff881bc22c"
+      },
+      {
+        "direction": "bloom",
+        "scheme": "dark",
+        "viewport": "mobile",
+        "path": "workbench/e2e/sky-blue.spec.ts-snapshots/sky-bloom-mobile-dark-darwin.png",
+        "imageWidthPx": 390,
+        "imageHeightPx": 3225,
+        "sha256": "f9711b6d538fa563c41612bcb2cab62631f3e3a74a9899da15f03e5aa371458d"
+      }
+    ]
+  },
+  "isolation": {
+    "scope": "Dedicated Storybook iframe body and workbench-only semantic overrides",
+    "pathsCheckedAgainstBase": [
+      "src",
+      "packages/react",
+      "releases",
+      "registry",
+      "pnpm-lock.yaml",
+      "workbench/e2e/visual.spec.ts-snapshots"
+    ],
+    "sourceDiffExitCode": 0,
+    "published": false,
+    "deployed": false,
+    "consumersUpgraded": false,
+    "selectedDirection": null
+  }
+}
