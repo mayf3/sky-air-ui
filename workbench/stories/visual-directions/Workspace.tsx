@@ -11,16 +11,21 @@ const navigation = [
   { id: "interactions", label: "交互演示", icon: "layers" },
 ] as const;
 
+const deliveryMetric = { name: "本周交付", value: "18/21", note: "已交付 / 计划", icon: "delivery", tone: "lavender" } as const;
+
 const metrics = [
   { name: "活跃任务", value: "24", note: "工作区当前任务", icon: "pulse", tone: "blue" },
   { name: "自动恢复率", value: "94.2%", note: "最近七天", icon: "shield", tone: "cyan" },
-  { name: "本周交付", value: "18/21", note: "已交付 / 计划", icon: "delivery", tone: "lavender" },
+  deliveryMetric,
 ] as const;
+
+const runningTask = { name: "交互组件适配", agent: "B", status: "执行中", intent: "info", progress: 68, time: "10:18", event: "开始适配交互组件", icon: "pulse" } as const;
+const reviewTask = { name: "Playwright 回归测试", agent: "C", status: "待确认", intent: "warning", progress: 82, time: "09:56", event: "回归测试等待确认", icon: "clock" } as const;
 
 const tasks = [
   { name: "语义 Token 整理", agent: "A", status: "已完成", intent: "success", progress: 100, time: "10:42", event: "已提交语义 Token 清单", icon: "check" },
-  { name: "交互组件适配", agent: "B", status: "执行中", intent: "info", progress: 68, time: "10:18", event: "开始适配交互组件", icon: "pulse" },
-  { name: "Playwright 回归测试", agent: "C", status: "待确认", intent: "warning", progress: 82, time: "09:56", event: "回归测试等待确认", icon: "clock" },
+  runningTask,
+  reviewTask,
 ] as const;
 type Task = (typeof tasks)[number];
 type Destination = (typeof navigation)[number]["id"];
@@ -59,12 +64,46 @@ function TaskTable({ rows, onReset }: { rows: readonly Task[]; onReset: () => vo
   );
 }
 
-export function Workspace() {
+function RunStatus() {
+  return (
+    <div className="sky-run-status" role="group" aria-label="执行和交付状态">
+      <div className="sky-run-active">
+        <Mark className="sky-run-icon" icon={runningTask.icon} />
+        <div className="sky-run-copy">
+          <h3>{runningTask.status}</h3>
+          <p><strong>{runningTask.name}</strong><bdi>Agent {runningTask.agent}</bdi></p>
+        </div>
+        <bdi className="sky-run-number">{runningTask.progress}%</bdi>
+        <div className="sky-progress sky-run-meter">
+          <progress aria-label="当前任务执行进度" value={runningTask.progress} max={100} />
+        </div>
+      </div>
+      <div className="sky-run-delivery">
+        <Mark className="sky-run-icon" icon={deliveryMetric.icon} />
+        <div className="sky-run-copy">
+          <h3>{deliveryMetric.name}</h3>
+          <p>{deliveryMetric.note}</p>
+        </div>
+        <bdi className="sky-run-number">{deliveryMetric.value}</bdi>
+      </div>
+      <div className="sky-run-review">
+        <Mark className="sky-run-icon" icon={reviewTask.icon} />
+        <div className="sky-run-copy">
+          <h3>待人工确认</h3>
+          <p><strong>{reviewTask.name}</strong><bdi>Agent {reviewTask.agent}</bdi></p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function Workspace({ precision }: { precision?: "before" | "after" }) {
   const [current, setCurrent] = useState<Destination>("overview");
   const [query, setQuery] = useState("");
   const [tab, setTab] = useState("all");
   const searchId = useId();
   const titleId = useId();
+  const heroTitleId = useId();
   const visibleTasks = tasks.filter(task => `${task.name} Agent ${task.agent}`.toLowerCase().includes(query.trim().toLowerCase()));
   function resetTasks() {
     setQuery("");
@@ -76,7 +115,7 @@ export function Workspace() {
     { id: "completed", label: "已完成", rows: visibleTasks.filter(task => task.intent === "success") },
   ];
   return (
-    <div className="sky-workspace">
+    <div className="sky-workspace" data-precision-layout={precision}>
       <header className="sky-top-nav">
         <a className="sky-brand" href="#overview" onClick={() => setCurrent("overview")}>
           <Mark className="sky-brand-mark" icon="logo" /><span>Mayf3 <strong>Agent</strong></span>
@@ -112,11 +151,26 @@ export function Workspace() {
             <a className="sky-page-link" href="#tasks" onClick={() => setCurrent("tasks")}>任务列表 <Icon name="arrow" /></a>
           </div>
 
-          <section className="sky-feature" aria-label="特色工作区介绍">
+          <section className="sky-feature"
+            aria-label={precision ? undefined : "特色工作区介绍"}
+            aria-labelledby={precision ? heroTitleId : undefined}
+            data-testid={precision ? "precision-hero" : undefined}
+            data-visual-level={precision === "after" ? "l2" : undefined}
+          >
             <div className="sky-feature-copy">
-              <span className="sky-feature-label"><Icon name="layers" />工作区概览</span>
-              <h2 className="sky-display">把协作进度<br />汇在一处</h2>
-              <p>在同一个工作区追踪 Agent 任务、异常恢复和交付。</p>
+              {precision ? (
+                <>
+                  <span className="sky-feature-label"><Icon name="layers" />任务协作</span>
+                  <h2 className="sky-display" id={heroTitleId}>Agent 执行概览</h2>
+                  <p>查看当前执行、交付和待人工确认的任务。</p>
+                </>
+              ) : (
+                <>
+                  <span className="sky-feature-label"><Icon name="layers" />工作区概览</span>
+                  <h2 className="sky-display">把协作进度<br />汇在一处</h2>
+                  <p>在同一个工作区追踪 Agent 任务、异常恢复和交付。</p>
+                </>
+              )}
               <Button onPress={() => {
                 setTab("running");
                 setQuery("");
@@ -126,7 +180,7 @@ export function Workspace() {
                 section?.scrollIntoView({ block: "start" });
               }}>查看执行中 <Icon name="arrow" /></Button>
             </div>
-            <div className="sky-feature-visual" aria-hidden="true">
+            {precision !== "after" && <div className="sky-feature-visual" aria-hidden="true">
               <div className="sky-orbit sky-orbit--outer" />
               <div className="sky-orbit sky-orbit--middle" />
               <div className="sky-orbit sky-orbit--inner" />
@@ -134,7 +188,8 @@ export function Workspace() {
               <Mark className="sky-feature-node sky-feature-node--one" icon="check" />
               <Mark className="sky-feature-node sky-feature-node--two" icon="pulse" />
               <Mark className="sky-feature-node sky-feature-node--three" icon="layers" />
-            </div>
+            </div>}
+            {precision && <RunStatus />}
           </section>
 
           <section className="sky-metrics" aria-label="工作区指标">
