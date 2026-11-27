@@ -1,5 +1,8 @@
 import { defineConfig } from "@playwright/test";
 
+const port = process.env.WORKBENCH_TEST_PORT ?? "4173";
+const baseURL = `http://127.0.0.1:${port}`;
+
 export default defineConfig({
   testDir: "./e2e",
   // Serial execution keeps screenshot timing deterministic on this machine.
@@ -8,7 +11,7 @@ export default defineConfig({
   retries: 0,
   timeout: 60_000,
   use: {
-    baseURL: "http://127.0.0.1:4173",
+    baseURL,
     caret: "hide",
     screenshot: "off",
     trace: "retain-on-failure",
@@ -22,8 +25,8 @@ export default defineConfig({
     },
   },
   webServer: {
-    command: "npx http-server storybook-static -p 4173 --silent",
-    url: "http://127.0.0.1:4173/iframe.html",
+    command: `pnpm exec http-server storybook-static -a 127.0.0.1 -p ${port} --silent`,
+    url: `${baseURL}/iframe.html`,
     reuseExistingServer: true,
     timeout: 60_000,
   },
