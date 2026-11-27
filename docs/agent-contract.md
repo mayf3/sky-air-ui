@@ -25,3 +25,9 @@ Prefer semantic APIs such as `intent="primary"`, `size="md"`, and `density="comp
 - Does the layout preserve meaningful content at 390px and with long labels?
 - Are keyboard focus and reduced-motion preferences respected?
 - Does the product still feel like itself rather than a cloned reference site?
+
+## Agent product patterns
+
+Choose from the Agent patterns in the registry after identifying the present task and who owns the next action. Render task and event rows on shared surfaces. Use semantic roles for state, elevation and type. Keep public execution stage and results distinct from model reasoning. For approvals, show requester, accountable human, risk, scope and consequences before the decision, and collect explicit confirmation for high-risk approval.
+
+A preview pattern has a real workbench implementation and review evidence. Use its [contract](AGENT_PRODUCT_COMPONENTS.md) to assess readiness before choosing a production integration. The Premium workbench uses a local simulator. Product mutations require the owning service's authority, permissions and audit.

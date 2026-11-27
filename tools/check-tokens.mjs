@@ -12,21 +12,29 @@ const precisionConsumers = readdirSync(path.join(ROOT, precisionDir))
   .filter(file => file.endsWith(".css") && file !== "materials.css")
   .map(file => `${precisionDir}/${file}`);
 
+const premiumDir = "workbench/stories/premium-agent";
+const premiumThemes = `${premiumDir}/themes.css`;
+const premiumConsumers = readdirSync(path.join(ROOT, premiumDir))
+  .filter(file => file.endsWith(".css") && file !== "themes.css")
+  .map(file => `${premiumDir}/${file}`);
+
 const componentStyles = [
   "packages/react/src/styles.css",
   "workbench/stories/visual-directions/controls.css",
   "workbench/stories/visual-directions/workspace.css",
   ...precisionConsumers,
+  ...premiumConsumers,
 ];
 const tokenSources = [
   "workbench/.generated/tokens.css",
   "src/foundation.css",
   "workbench/stories/visual-directions/themes.css",
   precisionMaterial,
+  premiumThemes,
 ];
 const cssFiles = new Map([...tokenSources, ...componentStyles].map(file => [file, read(file)]));
 
-const defined = new Set(["--mf-trigger-width"]);
+const defined = new Set(["--mf-trigger-width", "--mf-tab-marker-x", "--mf-tab-marker-width"]);
 for (const css of cssFiles.values()) {
   for (const match of css.matchAll(/(--mf-[\w-]+)\s*:/g)) defined.add(match[1]);
 }
@@ -83,6 +91,22 @@ const required = [
 ];
 for (const key of required) {
   if (!tokens[key]?.trim()) errors.push(`src/tokens.json: missing ${key}`);
+}
+
+const premiumRoles = [
+  ...[50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map(step => `blue-${step}`),
+  ...["canvas", "surface", "raised", "sunken", "text-primary", "text-secondary", "text-muted", "border-subtle", "border-default"]
+    .map(role => `premium-neutral-${role}`),
+  ...["chip", "control", "card", "panel", "window", "pill"].map(role => `premium-radius-${role}`),
+  ...["hairline", "button", "card", "raised", "overlay"].map(role => `premium-elevation-${role}`),
+  ...["display", "heading", "body", "caption", "label", "mono", "numeric"].map(role => `premium-type-${role}`),
+  "premium-numeric-variant",
+];
+for (const key of premiumRoles) {
+  if (!tokens[key]?.trim()) errors.push(`src/tokens.json: missing ${key}`);
+}
+for (const file of componentStyles) {
+  if (/var\(--mf-blue-\d+/.test(cssFiles.get(file))) errors.push(`${file}: use a semantic role instead of a raw blue scale step`);
 }
 
 const elevationParts = ["sm", "md", "lg"];

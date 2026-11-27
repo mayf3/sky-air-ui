@@ -228,6 +228,62 @@
       "name": "SettingsSection",
       "status": "planned",
       "purpose": "group related preferences with clear save behavior"
+    },
+    {
+      "name": "AgentTaskRow",
+      "status": "preview",
+      "purpose": "Agent task lifecycle, owner, progress and intervention",
+      "source": "workbench/stories/premium-agent/AgentComponents.tsx",
+      "contract": "docs/AGENT_PRODUCT_COMPONENTS.md"
+    },
+    {
+      "name": "AgentApprovalCard",
+      "status": "preview",
+      "purpose": "Explicit impact, risk, owner and human approval",
+      "source": "workbench/stories/premium-agent/AgentComponents.tsx",
+      "contract": "docs/AGENT_PRODUCT_COMPONENTS.md"
+    },
+    {
+      "name": "AgentToolCall",
+      "status": "preview",
+      "purpose": "Tool input and outcome with failure recovery context",
+      "source": "workbench/stories/premium-agent/AgentComponents.tsx",
+      "contract": "docs/AGENT_PRODUCT_COMPONENTS.md"
+    },
+    {
+      "name": "AgentThinkingState",
+      "status": "preview",
+      "purpose": "Public work stage, task status and progress",
+      "source": "workbench/stories/premium-agent/AgentComponents.tsx",
+      "contract": "docs/AGENT_PRODUCT_COMPONENTS.md"
+    },
+    {
+      "name": "AgentActivityTimeline",
+      "status": "preview",
+      "purpose": "Ordered execution, waiting, failure, recovery and delivery",
+      "source": "workbench/stories/premium-agent/AgentComponents.tsx",
+      "contract": "docs/AGENT_PRODUCT_COMPONENTS.md"
+    },
+    {
+      "name": "AgentDiffTable",
+      "status": "preview",
+      "purpose": "Before and after records, scope and approval",
+      "source": "workbench/stories/premium-agent/AgentComponents.tsx",
+      "contract": "docs/AGENT_PRODUCT_COMPONENTS.md"
+    },
+    {
+      "name": "AgentDeliverySummary",
+      "status": "preview",
+      "purpose": "Outcome, checks, evidence, remaining risk and owner",
+      "source": "workbench/stories/premium-agent/AgentComponents.tsx",
+      "contract": "docs/AGENT_PRODUCT_COMPONENTS.md"
+    },
+    {
+      "name": "AgentPromptBar",
+      "status": "preview",
+      "purpose": "Task intent, context, run mode and local draft",
+      "source": "workbench/stories/premium-agent/AgentComponents.tsx",
+      "contract": "docs/AGENT_PRODUCT_COMPONENTS.md"
     }
   ],
   "implementation": {

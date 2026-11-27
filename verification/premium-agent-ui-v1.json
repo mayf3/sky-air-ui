@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-11-27T09:13:38+08:00",
+  "repository": "mayf3/mayf3-visual-system",
+  "headBranch": "codex/premium-agent-ui-v1",
+  "baseBranch": "codex/sky-precision-surface-v1",
+  "baseSha": "93058b812675a6582229d175a165b23b5a7e65a2",
+  "priorPullRequestHeads": {
+    "2": "9a6d6c55dd2cd16c570bebc0acf8bfc5c04fddda",
+    "3": "2a8c3974716a3a15e3550fc75a357c0ec3759714",
+    "4": "93058b812675a6582229d175a165b23b5a7e65a2"
+  },
+  "storybook": {
+    "storyId": "premium-ui--source-inspired-comparison",
+    "localUrl": "http://127.0.0.1:6007/?path=/story/premium-ui--source-inspired-comparison",
+    "beforeStory": "visual-directions-sky-precision--workspace",
+    "directions": [
+      "untitled",
+      "beautiful",
+      "hybrid"
+    ],
+    "schemes": [
+      "light",
+      "dark"
+    ],
+    "densities": [
+      "comfortable",
+      "compact"
+    ],
+    "controlStates": [
+      "rest",
+      "hover",
+      "focus",
+      "pressed",
+      "disabled"
+    ],
+    "portalHost": "Dedicated story iframe body"
+  },
+  "runtime": {
+    "platform": "macOS 26.6.2 arm64",
+    "node": "26.7.0",
+    "pnpm": "10.28.1",
+    "storybook": "10.6.9",
+    "vitest": "5.1.2",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "checks": {
+    "verify": {
+      "command": "pnpm verify",
+      "status": "passed"
+    },
+    "storybookBuild": {
+      "command": "pnpm build:workbench",
+      "status": "passed"
+    },
+    "vitest": {
+      "suitesPassed": 7,
+      "testsPassed": 43,
+      "invokedBy": "pnpm verify"
+    },
+    "tokens": {
+      "previous": 156,
+      "added": 59,
+      "total": 215,
+      "rawColorsInCheckedComponentCss": 0
+    },
+    "playwright": {
+      "command": "WORKBENCH_TEST_PORT=4185 pnpm test:browser",
+      "passed": 98,
+      "new": 25,
+      "prior": 73,
+      "snapshotMode": "compare"
+    },
+    "axeCore": {
+      "premiumAudits": 20,
+      "violations": 0,
+      "disabledRules": [],
+      "states": [
+        "18 viewport / direction / scheme combinations",
+        "open high-risk Approval Dialog",
+        "open RTL Select Popover"
+      ]
+    },
+    "layout": {
+      "viewports": [
+        1440,
+        768,
+        390
+      ],
+      "initialHorizontalOverflowCases": 0,
+      "longInputMobileWidthPx": 390,
+      "imageRequests": 0,
+      "l2FocalRegions": 1
+    },
+    "isolatedBrowserSamples": {
+      "axes": "All directions in Light and Dark at 390 px",
+      "minimumTextContrast": {
+        "light": 5.0,
+        "dark": 4.88
+      },
+      "minimumInputBoundaryContrast": 3.27,
+      "buttonPendingWidthBeforeAndDuringPx": 82
+    },
+    "interactions": [
+      "direction switch preserves draft",
+      "independent density",
+      "button loading width and keyboard state",
+      "task pause and resume",
+      "task search and status tabs",
+      "high / low risk approval",
+      "confirmation and focus restore",
+      "tool disclosure and retry",
+      "ordered timeline",
+      "delivery evidence and risk",
+      "long prompt and keyboard submission",
+      "RTL marker and switch",
+      "reduced motion",
+      "dialog and listbox portal inheritance"
+    ],
+    "visualReview": {
+      "method": "Actual browser rendering and screenshot review",
+      "before": "Sky Precision",
+      "after": "All three Premium directions",
+      "notTested": [
+        "Safari",
+        "Firefox",
+        "physical mobile devices"
+      ]
+    }
+  },
+  "screenshots": {
+    "workspaces": 18,
+    "interactionStates": 4,
+    "files": [
+      {
+        "path": "workbench/e2e/premium-agent.spec.ts-snapshots/premium-approval-dialog-mobile-dark-darwin.png",
+        "width": 390,
+        "height": 844,
+        "sha256": "70c4e974c4daa3c2f90f02c5b75db1a278238cc6e4066d1da9979b32cc2c79c0"
+      },
+      {
+        "path": "workbench/e2e/premium-agent.spec.ts-snapshots/premium-beautiful-desktop-dark-darwin.png",
+        "width": 1440,
+        "height": 2524,
+        "sha256": "9f3f9bf844003a0d68888c5bf57993f9ef71807e00b6934586d98b5796b70000"
+      },
+      {
+        "path": "workbench/e2e/premium-agent.spec.ts-snapshots/premium-beautiful-desktop-light-darwin.png",
+        "width": 1440,
+        "height": 2524,
+        "sha256": "1b1d525288d80657681c243f4cb48ec6fd014151889f3e5e736fdc4826d92a4d"
+      },
+      {
+        "path": "workbench/e2e/premium-agent.spec.ts-snapshots/premium-beautiful-mobile-dark-darwin.png",
+        "width": 390,
+        "height": 4199,
+        "sha256": "30e252a1b0dc1e4e0c552a482077983d2da78787673cbda163e0eaaa12eed3ec"
+      },
+      {
+        "path": "workbench/e2e/premium-agent.spec.ts-snapshots/premium-beautiful-mobile-light-darwin.png",
+        "width": 390,
+        "height": 4199,
+        "sha256": "75d974c2185388dcbdd96b20d03cb6c410349e680391407d6f85aaf634a0aa98"
+      },
+      {
+        "path": "workbench/e2e/premium-agent.spec.ts-snapshots/premium-beautiful-tablet-dark-darwin.png",
+        "width": 768,
+        "height": 2806,
+        "sha256": "72dec56ac0d75824edc62777683af3601e3a57ea402689fe86a55ae78cc43747"
+      },
+      {
+        "path": "workbench/e2e/premium-agent.spec.ts-snapshots/premium-beautiful-tablet-light-darwin.png",
+        "width": 768,
+        "height": 2806,
+        "sha256": "5451bc929039a137b736ae85e1f238d7c214c830f457da948ab8afd3193e1f57"
+      },
+      {
+        "path": "workbench/e2e/premium-agent.spec.ts-snapshots/premium-controls-disabled-mobile-dark-darwin.png",
+        "width": 358,
+        "height": 611,
+        "sha256": "54ce99af81fb22e4438a7c5da77a144b6a2ff2da2cc6cfd4b1d9f9d26ae96a92"
+      },
+      {
+        "path": "workbench/e2e/premium-agent.spec.ts-snapshots/premium-controls-focus-mobile-dark-darwin.png",
+        "width": 358,
+        "height": 611,
+        "sha256": "7cabd68cf74988b84d89a984bf8ffb7d1cfc5fbcc229f1d8b9efa3278d334ca9"
+      },
+      {
+        "path": "workbench/e2e/premium-agent.spec.ts-snapshots/premium-hybrid-desktop-dark-darwin.png",
+        "width": 1440,
+        "height": 2541,
+        "sha256": "a40a5c783909472446615f0b5e20deeb27a8ed3b7b1b613f78dacb01f4ed41f9"
+      },
+      {
+        "path": "workbench/e2e/premium-agent.spec.ts-snapshots/premium-hybrid-desktop-light-darwin.png",
+        "width": 1440,
+        "height": 2541,
+        "sha256": "65b8068cb8e6c7269fd27aa0c5fbabd2dec0c16cdaa7d7ae6ddf9ff4e0bae433"
+      },
+      {
+        "path": "workbench/e2e/premium-agent.spec.ts-snapshots/premium-hybrid-mobile-dark-darwin.png",
+        "width": 390,
+        "height": 4217,
+        "sha256": "efe714de5f98a762c7b78141703724498957570203a27872a7068675b0a7138c"
+      },
+      {
+        "path": "workbench/e2e/premium-agent.spec.ts-snapshots/premium-hybrid-mobile-light-darwin.png",
+        "width": 390,
+        "height": 4217,
+        "sha256": "518213256efb858fa037fe1b18a24fb4ab02ecb1f1d1555ec47e3feec20de01e"
+      },
+      {
+        "path": "workbench/e2e/premium-agent.spec.ts-snapshots/premium-hybrid-tablet-dark-darwin.png",
+        "width": 768,
+        "height": 2818,
+        "sha256": "2bf510fe8e6d72a7174cc52b73fc3f8a5a7a3ce8af6f20a1c45b1d3bad85d1d8"
+      },
+      {
+        "path": "workbench/e2e/premium-agent.spec.ts-snapshots/premium-hybrid-tablet-light-darwin.png",
+        "width": 768,
+        "height": 2818,
+        "sha256": "eeebaa66f54277190d05e841dc4dac912bdf3c7b09f6017f87c55d389e30418e"
+      },
+      {
+        "path": "workbench/e2e/premium-agent.spec.ts-snapshots/premium-tool-failure-desktop-light-darwin.png",
+        "width": 616,
+        "height": 473,
+        "sha256": "494712baba3673be43a662d5f72becb65690245b5736d2c1c17142764e7e5726"
+      },
+      {
+        "path": "workbench/e2e/premium-agent.spec.ts-snapshots/premium-untitled-desktop-dark-darwin.png",
+        "width": 1440,
+        "height": 2542,
+        "sha256": "c63a06038db5ecc0d4abcb803e829b15cdbd13e7a4e1eccc582ef9021632d2df"
+      },
+      {
+        "path": "workbench/e2e/premium-agent.spec.ts-snapshots/premium-untitled-desktop-light-darwin.png",
+        "width": 1440,
+        "height": 2542,
+        "sha256": "f69552ade9a4d3d5c1071aca119fb6ded9d4cdd5d86f909a9581a909a3c60a0d"
+      },
+      {
+        "path": "workbench/e2e/premium-agent.spec.ts-snapshots/premium-untitled-mobile-dark-darwin.png",
+        "width": 390,
+        "height": 4214,
+        "sha256": "0944027b3c61afb224c4ebb19d485d89c687baff969e84cb97873136197bde96"
+      },
+      {
+        "path": "workbench/e2e/premium-agent.spec.ts-snapshots/premium-untitled-mobile-light-darwin.png",
+        "width": 390,
+        "height": 4214,
+        "sha256": "3506e045c383f24a8f729302e3c7763c661dd124502db385aad69948a915a2e2"
+      },
+      {
+        "path": "workbench/e2e/premium-agent.spec.ts-snapshots/premium-untitled-tablet-dark-darwin.png",
+        "width": 768,
+        "height": 2816,
+        "sha256": "b89d94d7aaf7b8ff761acbf4d0f1682f2c9576de21727f70685c9ec9df0ef730"
+      },
+      {
+        "path": "workbench/e2e/premium-agent.spec.ts-snapshots/premium-untitled-tablet-light-darwin.png",
+        "width": 768,
+        "height": 2816,
+        "sha256": "0667c6dd212de6ee4ba6b1599902ac8195896f9d43f65e8f45faa7f780a68203"
+      }
+    ]
+  },
+  "scope": {
+    "licenseAnalysis": "references/DEPENDENCY_LICENSE_AUDIT.md",
+    "sourceAnalysis": "references/premium-ui-source-analysis.md",
+    "productContract": "docs/AGENT_PRODUCT_COMPONENTS.md",
+    "addedDependencies": 0,
+    "localSimulation": true,
+    "existingSnapshotFilesChanged": false,
+    "existingFoundationThemeChanged": false,
+    "releaseArtifactsChanged": false,
+    "published": false,
+    "deployed": false,
+    "consumerUpgrade": false,
+    "selectedReleaseDirection": null
+  }
+}

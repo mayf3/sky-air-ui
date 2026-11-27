@@ -11,7 +11,7 @@ The shared system defines visual semantics and quality contracts. It does not pr
 1. Read the consumer's `visual-system.lock.json` and verify its manifest hashes.
 2. Read repository `AGENTS.md`, `docs/design-principles.md`, and `registry/components.json` before adding reusable UI.
 3. Read the selected project's existing layout and interaction contracts before changing markup.
-4. Use `docs/expressive-showcase.html` as a component and visual reference only; do not copy its demo workspace layout into unrelated products.
+4. Use `docs/expressive-showcase.html` for component examples. For Agent product surfaces, read [Agent product components](../../docs/AGENT_PRODUCT_COMPONENTS.md) for API, state, safety and evidence.
 
 ## Source of truth
 - Use semantic roles such as `--mf-color-surface-canvas`, `--mf-color-text-primary`, and `--mf-color-border-subtle` in reusable components.
@@ -27,6 +27,8 @@ The shared system defines visual semantics and quality contracts. It does not pr
 - Preserve the registered React Aria adapter and its public API for existing Foundation components. Consult the registry when choosing a primitive for a new pattern.
 - For cross-framework behavior, evaluate Ark UI. Keep tokens and design decisions framework-neutral.
 - Tailwind classes are an implementation detail, never the token source of truth.
+- For Agent workspaces, group related rows, activity and tool evidence into readable surfaces. Use the registry to choose patterns and map state to semantic tokens.
+- Show public execution phase and progress, named ownership and auditable outcomes. Place risk, consequence and responsible person before high-risk approval controls. Keep a local simulator scoped to its preview.
 
 ## Visual quality
 - Avoid generic shadcn defaults and decorative card grids. Build hierarchy from typography, spacing, alignment, and surface tone.

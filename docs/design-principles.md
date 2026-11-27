@@ -41,3 +41,9 @@ A source change is not a verified visual change. Record build, automated tests, 
 Define anatomy, semantic tokens, behavior, states, constraints and evidence before marking a component Stable. State the testable invariants, including independent focus and selection, mirrored RTL movement, and intact labels and actions when visual effects are removed. Use screenshot review to evaluate the quality of hierarchy and material.
 
 Reserve compositor-heavy effects for cases where the useful distinction survives their removal. Use a static surface fallback for narrow viewports and reduced motion. For an approved animated Canvas or shader, pin the version, stop work outside view and in hidden documents, and record render cost on representative hardware. See [Surface and lighting](SURFACE_LIGHTING_SYSTEM.md).
+
+## 13. Make the Agent's work inspectable
+
+Keep task identity, owner, lifecycle, and progress adjacent. Label the public execution stage, organize evidence by action, and put failures and retry outcomes in the same record. Use tabular numerals for elapsed times, percentages, and progress. Use one shared work surface with dividers when records belong to the same activity.
+
+Place risk, intended change, consequence, and accountable reviewer beside an approval action. Require explicit confirmation for a high-risk decision. Keep tool input, outcome and error available independently. Prompt controls show task intent, selected context and mode before submission. See [Agent product components](AGENT_PRODUCT_COMPONENTS.md).

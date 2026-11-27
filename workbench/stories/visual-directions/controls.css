@@ -97,9 +97,11 @@
   vertical-align: middle;
 }
 
+/* The specimen changes the state color while retaining the owning theme’s top sheen. */
 .sky-button-samples .mf-btn.sky-sample-hover,
 .sky-button-samples .mf-btn.sky-sample-press {
-  background: var(--mf-color-accent-hover);
+  background-color: var(--mf-color-accent-hover);
+  background-image: var(--sky-primary-sheen);
   border-color: var(--mf-color-accent-hover);
 }
 
