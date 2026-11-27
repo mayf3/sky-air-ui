@@ -18,3 +18,5 @@ Required report:
 - build, unit, accessibility, and screenshot test results (mark not run);
 - desktop/mobile visual diff and known limitations;
 - whether consumer upgrade or production deployment occurred.
+
+When building an Agent workspace, read [Agent product components](docs/AGENT_PRODUCT_COMPONENTS.md) after identifying the use case. Prefer registered task, approval, tool and delivery patterns. Keep execution status public, risk and accountability adjacent to approvals, and related records on one surface. Treat the workbench simulator as review evidence.
