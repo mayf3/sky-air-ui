@@ -21,7 +21,7 @@ This is the short entry. Load only the module the task needs. The single authori
 | New product/page/workbench | `design-discovery` → `product-composition` (+ `art-direction` when direction is open) | PRODUCT.md, archetype, 3 directions for major work, real browser evidence |
 | Whole-page redesign | `design-discovery` → `art-direction` → `product-composition` | problem/deletion list, 3 substantively different directions, before/after |
 | New feature in an existing product | `product-composition` + `design-conformance` | preserved IA, one primary action, states, token/component reuse |
-| Local visual polish (one section/component) | `interface-craft` | visible problem → change → before/after; no full direction process |
+| Local visual polish (one section/component) | `interface-craft` (+ `content-presentation` when enums/errors/evidence are involved) | visible problem → change → before/after; no full direction process |
 | Independent visual review | `visual-critique` | scored review, max 5 issues, "保留" line |
 | Design-system integration / consumer upgrade | `design-conformance` + `consumer-adoption` | lock, manifest, computed styles, real-API mapping, rollback, version evidence |
 | Extract patterns from a real product | `design-extraction` | pattern card, license, isolation test, registry status |
@@ -40,6 +40,10 @@ If the task is a named copy/color/spacing change, do it directly; do not run the
 - First screen must close on object + state + one safe next action; 390 selected-item primary action must be reachable.
 - Fixed action bars reserve safe-area space and never cover the last evidence/consequence line.
 - QA missing is UNKNOWN, never pass; only verified readback is published; binding is not send authorization.
+- Human UI shows business meaning; raw enums/errors/hashes stay in folded, copyable evidence.
+- One action scope has one primary action; duplicate new/refresh/navigation entries are removed.
+- Desktop decision inspector selects a real handoff/conflict or collapses; it never leaves a large empty panel.
+- A selected mobile item keeps its primary action reachable; missing cover must not push QA blockers away.
 - Published tokens/components/releases are immutable; create a new version and explicit consumer upgrade.
 - A build/typecheck pass is not visual verification. A screenshot is not a review.
 
@@ -58,6 +62,7 @@ If the task is a named copy/color/spacing change, do it directly; do not run the
 - `modules/product-composition.md`
 - `modules/interface-craft.md`
 - `modules/visual-critique.md`
+- `modules/content-presentation.md`
 - `modules/design-conformance.md`
 - `modules/consumer-adoption.md`
 - `modules/visual-verification.md`

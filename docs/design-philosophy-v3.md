@@ -333,6 +333,22 @@ V3.1 不新增视觉风格，只把 V3 的七个判断变成可执行、可验�
 - 固定操作栏不得遮住最后一行内容；移动端输入字号不得小于 16px。
 - 未授权时不得出现真实发送、审批、排期或发布动作。
 
+
+### 12.3 V3.1.1 精修规则（2026-11-29）
+
+这八条来自真实消费者和迁移实验，不得被理解为新的组件库：
+
+1. **Human-readable Technical Status**：主界面先给业务含义；原始枚举、错误码和 Hash 留在可复制的证据层。
+2. **Evidence Layering**：第一层业务标题、第二层后果/下一步、第三层原始证据；三层不能压成一条技术字符串。
+3. **Contextual Action Deduplication**：同一操作范围只保留一个主入口；重复的“新建/刷新/打开”必须删除或合并。
+4. **Responsive State Summary**：状态摘要用分组和响应式布局，不允许折行后留下孤立分隔符；全局连接状态只在一个全局位置显示。
+5. **State-aware Inspector Default Selection**：桌面有 handoff 或关联冲突时自动选择最高优先对象；没有任何可处理对象时折叠 Inspector，不留空白板。
+6. **Mobile Content Priority**：移动端缺失封面不得占据首屏；QA 阻塞与固定动作优先。冲突入口保留，但不自动打开全屏 Drawer。
+7. **Asset Metadata Separation**：大小、码率、时长、路径、SHA 用独立字段和稳定间距；Hash 可截断显示，但必须可查看、可复制。
+8. **Main Content Scroll Reset**：切换期数后，在目标数据渲染完成后只重置主内容滚动区；不重置无关侧栏。
+
+详细规则与消费者映射见 `content-presentation-v3.md`。这八条是 preview，不得写成 stable。
+
 ---
 
 ## 13. 生效方式
