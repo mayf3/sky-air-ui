@@ -1,5 +1,8 @@
 # V3 system-transfer experiment — results
 
+> **V3.1 addendum (2026-11-29):** this V3.0 pilot is superseded by `docs/experiment-v31.md`. The frozen 5-run/arm rerun scored A (Oil UI + Impeccable) 42.4/45, B (V3.1) 40.6/45, C (old) 37.4/45. V3.1 beats the old foundation but is still behind the third-party method; Gate D remains PARTIAL. Do not cite the V3.0 scores as current.
+
+
 Status: draft · One pilot page, two runs per arm, anonymous review.
 
 ## Setup

@@ -87,7 +87,7 @@ Status vocabulary:
 | experimental | Consumer branch or integration path still under acceptance; rollback required. |
 | unverified | No real browser/API/reviewer evidence, or evidence predates the frozen artifact. |
 
-Current V3.1 status: foundation/tokens **draft**; six candidates **preview**; ASO/CDW consumer branches **experimental**; 0.1.0 **stable and untouched**; transfer experiment **unverified until the rerun is frozen and reviewed**.
+Current V3.1 status: foundation/tokens **draft**; six candidates **preview**; ASO/CDW consumer branches **experimental**; 0.1.0 **stable and untouched**; transfer experiment **reviewed but PARTIAL** (A 42.4 > B 40.6 > C 37.4; V3.1 beats old, still behind Oil UI + Impeccable). Do not call V3.1 stable or claim transfer superiority.
 
 ## 8. Release evidence
 
