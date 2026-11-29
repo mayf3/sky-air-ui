@@ -1,0 +1,271 @@
+{
+  "schemaVersion": "mayf3-thirdparty-capability-matrix-v1",
+  "generatedAt": "2026-11-29",
+  "scope": "Mayf3 Design Intelligence V3 / Batch 1",
+  "notes": "Reviewed from pinned commits. No remote install scripts executed. P0 tools tested on real local pages. Open-source capabilities only; no paid services.",
+  "candidates": [
+    {
+      "id": "oil-ui",
+      "name": "Oil UI",
+      "repo": "https://github.com/oil-oil/oil-ui",
+      "commit": "82464b1ef8ff41808497642dba5342852ced70ae",
+      "version": "0.34.9",
+      "license": "MIT",
+      "productType": "agent-skill + design workflow + screenshot/checker tooling",
+      "coreCapabilities": [
+        "task-scope routing (small change / new interface / comparison / single component / existing project / review / screenshot restoration)",
+        "six-line preflight: users+tasks, protagonist+primary action, baseline+deviation, direction, type+color+key visual, motion+states",
+        "design-direction: category benchmarking, product vs interaction references, five tone scales, fuzzy-word translation, six generation engines, three-layer color, grayscale skeleton, 20-field direction card",
+        "difference gate: among skeleton/type/color/key-visual at most one may match across directions",
+        "independent visual review protocol with 1-10 anchors and 480px three-second test",
+        "real-browser screenshot checker: contrast, overflow, broken images, tiny text, tight line-height, transparent content, mobile input zoom, scrollable modal, border-grouping",
+        "style explorer generator for side-by-side direction comparison"
+      ],
+      "installImpact": "npx skills add writes agent skill directories; not executed. Repo-local scripts run directly with Node 22+ and local Chrome.",
+      "dependencies": "None for shoot.mjs (CDP + local Chrome); optional Python 3.10+ for explorer; optional image service (not used).",
+      "network": "check_update only when invoked; not run. No page data leaves the machine.",
+      "dataBoundary": "Reads local files/URLs; screenshots stored locally.",
+      "applicableScope": "New page direction exploration, visual polish, independent review, screenshot check; open-source version is thin on dashboards/tool layouts (Pro-only).",
+      "overlaps": ["Mayf3 future direction/composition modules", "Impeccable polish/critique", "taste-skill layout checks"],
+      "verification": {
+        "method": "real-page test on Creator Distribution live URL",
+        "command": "node scripts/shoot.mjs http://127.0.0.1:18870/ --size desktop --out evidence/tools/oil-ui-cdw",
+        "result": "82 contrast failures, 4 border-grouping issues, no console errors/overflow/broken images",
+        "limitations": "Dashboard-specific guidance is Pro-only; did not test style explorer generator end-to-end."
+      },
+      "recommendation": "ADOPT_PROCESS_AND_TOOL_IDEAS",
+      "adoption": "Rewrite six-line preflight, direction card, difference gate, and review protocol into Mayf3 modules with attribution; port checker rules into own verify-visual script; do not install skill or use Pro."
+    },
+    {
+      "id": "impeccable",
+      "name": "Impeccable",
+      "repo": "https://github.com/pbakaus/impeccable",
+      "commit": "89dd7ea1627fa5a68fc528212293fa9e46ee8972",
+      "version": "4.12.0",
+      "license": "Apache-2.0",
+      "productType": "design vocabulary skill + deterministic anti-pattern detector + CLI/extension/MCP",
+      "coreCapabilities": [
+        "deterministic detector with 62+ rules across slop, typography, color, layout, copy, a11y",
+        "PRODUCT.md and DESIGN.md project-context contracts",
+        "24 commands: bolder/quieter/distill/colorize/typeset/layout/animate/delight/overdrive/critique/audit/polish/harden/clarify/adapt/optimize/onboard/live/generate/shape/init/document/extract",
+        "craft floor checklist and refuse list",
+        "critique rubric and P0-P3 audit ranking",
+        "SARIF/GitHub annotations and ignore rules"
+      ],
+      "installImpact": "npx impeccable install writes project/global skills and hooks; not executed. CLI run standalone via node cli/bin/cli.js.",
+      "dependencies": "Node >=18.19 for launcher; platform engine binary; no LLM or API key for detection.",
+      "network": "Detector offline; login/taste/health/update would use network and were not used.",
+      "dataBoundary": "Local HTML/CSS/URLs; no upload in detect mode.",
+      "applicableScope": "Any web UI; strongest on existing interfaces and component-level iteration. Does not judge information architecture or whether the primary object is correct.",
+      "overlaps": ["ui-craft detector", "taste-skill anti-slop rules", "Mayf3 planned auto-detection"],
+      "verification": {
+        "method": "real-page tests on both consumer products and the shared showcase pages",
+        "results": [
+          "ASO static: 3 non-advisory (placeholder contrast 3.5:1) + 4 advisory",
+          "Creator live: 9 non-advisory (5 contrast groups, Inter, 2 nested-cards) + 4 advisory",
+          "visual-system showcases: 135 findings incl. 36 undersized-ui-text, dark-glow, tiny-text, skipped-heading"
+        ],
+        "limitations": "Live ASO URL run failed due to headless WS startup timeout; static run used instead. Detector cannot catch zero-KPI bloat or wrong IA."
+      },
+      "recommendation": "RUN_READONLY_AND_ADAPT_RULES",
+      "adoption": "Run detect in CI/local as external evidence; map rule categories into Mayf3 HARD/SOFT/REVIEW; adopt PRODUCT.md+DESIGN.md context model. Do not install hooks, live mode, or account features."
+    },
+    {
+      "id": "ui-craft",
+      "name": "ui-craft",
+      "repo": "https://github.com/educlopez/ui-craft",
+      "commit": "57606b2c7d4c3f00deb9dff67826fe3057f38114",
+      "version": "1.0.0 (package)",
+      "license": "MIT",
+      "productType": "design skill + static anti-slop/token gates + MCP + Go installer",
+      "coreCapabilities": [
+        "43 static anti-pattern rules",
+        "token whitelist lint: raw hex, radius {0,2,6,10,14,20,9999}, spacing {0,4,8,16,24,32,48,64,96}, z-index {0,1,10,20,30,40,50,60}",
+        "0-100 scoring with critical/major/warn and token weights",
+        "8 MCP tools separated from subjective rules",
+        "21 verify suites, CI and pre-commit hooks",
+        "eval fixtures: 6 slop + 5 designer baselines"
+      ],
+      "installImpact": "Go CLI writes five harness global configs; not executed.",
+      "dependencies": "Node >=18 for detector/MCP; Go for CLI; zero runtime deps for detector.",
+      "network": "Installer/self-update/MCP via npx require network; detector offline.",
+      "dataBoundary": "Local source scanning.",
+      "applicableScope": "Static source gating; not semantic correctness.",
+      "overlaps": ["Impeccable detector (high)", "taste-skill", "Mayf3 planned token checks"],
+      "verification": {
+        "method": "ran detector on slop fixture and verify list",
+        "results": ["5 findings on purple-gradient fixture", "21 verify suites listed"],
+        "limitations": "Regular-expression based; can false-positive; scoring weights are hand-set, not aesthetic truth."
+      },
+      "recommendation": "BORROW_TOKEN_AND_SCORING",
+      "adoption": "Borrow token whitelist and score bands for Mayf3 SOFT gates; do not install CLI/MCP or duplicate Impeccable detector."
+    },
+    {
+      "id": "taste-skill",
+      "name": "taste-skill",
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "license": "MIT (assets CC BY-SA / PD, separately licensed)",
+      "productType": "single large design skill + browser layout gate",
+      "coreCapabilities": [
+        "SR-1..SR-8 browser layout rules (hero screen, section height/air, one-section, one-heading, container edges, row lines, split pair)",
+        "visual rules: caption, empty visual, effect-kind",
+        "copy-lint with budgets (residue, slop words, stock phrases, cadence)",
+        "gate with 3 rounds, waivers, non-waivable checks",
+        "Stop hook per agent session"
+      ],
+      "installImpact": "install.sh only creates symlinks, but Stop hook runs Chrome/Node on every agent stop; not adopted.",
+      "dependencies": "Node 22+, Chrome/Edge/Chromium, 39MB assets.",
+      "network": "None for local gate.",
+      "dataBoundary": "Local pages; 39MB assets bundled.",
+      "applicableScope": "Marketing/company sites; rules too opinionated for workbenches.",
+      "overlaps": ["Oil UI direction", "Impeccable anti-slop", "jakub layout"],
+      "verification": {
+        "method": "code review + tests inspection; not executed (Chrome gate heavy)",
+        "results": ["browser gate exists in tests/kit-clean.mjs; CI does not run it"],
+        "limitations": "No CI enforcement of browser gate; assets licensing separate."
+      },
+      "recommendation": "BORROW_RULES_ONLY",
+      "adoption": "Adapt SR layout checks and round/waiver model; do not install, do not bundle assets, do not enable Stop hook."
+    },
+    {
+      "id": "jakub-skills",
+      "name": "jakub/skills",
+      "repo": "https://github.com/jakubkrehel/skills",
+      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "license": "MIT",
+      "productType": "pure-text skill collection",
+      "coreCapabilities": [
+        "better-ui: concentric radius, optical alignment, shadows, hover capability, RTL mirroring",
+        "better-motion: exact durations/easings/springs",
+        "better-layout: spacing, peek, safe-area, translation expansion, RTL",
+        "better-typography/colors/accessibility/writing",
+        "review-format: coverage table, HIGH/MEDIUM/LOW, Before/After/Why, Not verified, Block/Approve"
+      ],
+      "installImpact": "No scripts; install via external skills CLI; no config writes.",
+      "dependencies": "None.",
+      "network": "None.",
+      "dataBoundary": "N/A (text).",
+      "applicableScope": "Craft details and review report format.",
+      "overlaps": ["Oil UI visual language", "Impeccable craft floor", "Mayf3 interface-craft module"],
+      "verification": {
+        "method": "read 7,958 lines across 16 skills; repo self-declares no build/lint/test",
+        "result": "High-quality text; no automation",
+        "limitations": "Cannot serve as gate."
+      },
+      "recommendation": "ADAPT_TEXT_WITH_ATTRIBUTION",
+      "adoption": "Rewrite optical alignment, motion values, spacing/RTL, and review format into Mayf3 modules with MIT attribution."
+    },
+    {
+      "id": "premium-frontend-director",
+      "name": "premium-frontend-director",
+      "repo": "https://github.com/AVL05/premium-frontend-director",
+      "commit": "88b3446cda027e970455b1bc9b1a8b618e1c8ac2",
+      "license": "MIT",
+      "productType": "art-direction process skill + browser smoke audit",
+      "coreCapabilities": [
+        "discover -> 3 directions + recommendation -> design.md -> vertical slice -> 4 viewports -> quality gates",
+        "G11 Visual Ambition: detects cosmetic-only redesigns; requires same route/viewport/state before-after",
+        "visual-audit.mjs localhost-only: HTTP, overflow, broken images, alt, control names, title/main/single-h1, console, failed requests",
+        "PASS/FAIL/NOT RUN evidence grading",
+        "failing fixtures for regression"
+      ],
+      "installImpact": "npx skills add; no auto-install companions, no hooks, no global writes.",
+      "dependencies": "Node 22.20+ for installer; Playwright already in target project for audit.",
+      "network": "Installer/optional companions only.",
+      "dataBoundary": "Localhost only.",
+      "applicableScope": "Redesign ambition validation; not automated aesthetic scoring.",
+      "overlaps": ["Oil UI direction/review", "Impeccable critique"],
+      "verification": {
+        "method": "code review + fixture inspection; not executed",
+        "results": ["CI runs validate + unittest + node --check + browser-smoke", "docs mark many manual checks NOT DOCUMENTED"],
+        "limitations": "G1-G10 mostly qualitative."
+      },
+      "recommendation": "ADOPT_G11_AND_EVIDENCE_GRADING",
+      "adoption": "Adopt G11 and PASS/FAIL/NOT RUN into Mayf3 Gate C evidence; do not install."
+    },
+    {
+      "id": "shadcn-ui",
+      "name": "shadcn/ui registry",
+      "repo": "https://github.com/shadcn-ui/ui",
+      "commit": "0e5b2e621a9ee4cf6a604bbe6c5c0d5b70561eb4",
+      "license": "MIT",
+      "productType": "component registry protocol + CLI + MCP",
+      "coreCapabilities": [
+        "registryConfigSchema with @ prefix and {name} URL placeholder",
+        "registryItemTypeSchema (lib/block/component/ui/hook/page/file/theme/style/item/base/font/example/internal)",
+        "dependency tree resolution and caching",
+        "7 MCP tools: list/search/view/examples/add-command/audit-checklist"
+      ],
+      "installImpact": "Project-level writes only; CLI not adopted.",
+      "dependencies": "Node; Zod; CLI.",
+      "network": "Registry fetch from ui.shadcn.com or custom registry.",
+      "dataBoundary": "Component metadata and source.",
+      "applicableScope": "Component distribution, not design quality.",
+      "overlaps": ["Mayf3 registry/components.json"],
+      "verification": {
+        "method": "read schema/resolver/tests at pinned SHA",
+        "results": ["extensive Vitest for api/resolver/fetcher; not executed"],
+        "limitations": "Not a design gate."
+      },
+      "recommendation": "ADOPT_REGISTRY_PROTOCOL",
+      "adoption": "Use schema/URL/dependency-tree/MCP naming as reference for Mayf3 registry v2; no CLI import."
+    },
+    {
+      "id": "boardui",
+      "name": "BoardUI",
+      "repo": "https://github.com/BoardUI/boardui",
+      "commit": "c87984b6bb7cb691a1cd560e9ae2a75a7ffb6c89",
+      "license": "MIT (Pro components not in repo)",
+      "productType": "commercial design system free tier (React/Next/Tailwind)",
+      "coreCapabilities": [
+        "130 TSX components, 56 base component dirs",
+        "Figma-driven token theme and compound typography utilities",
+        "RTL/logical properties and DirectionProvider",
+        "agent chat/dashboard/log/thinking application patterns",
+        "AGENTS.md rules and MCP"
+      ],
+      "installImpact": "npx boardui init/add writes project files and AGENTS.md fenced block; not executed.",
+      "dependencies": "React 19, Next 16, Tailwind v4, react-aria-components, motion, recharts, tanstack table, ai.",
+      "network": "CLI/registry/MCP need network.",
+      "dataBoundary": "Project source.",
+      "applicableScope": "Pattern corpus / token architecture reference.",
+      "overlaps": ["Mayf3 hybrid components"],
+      "verification": {
+        "method": "code review; no tests/lint/e2e in repo",
+        "result": "Real app code, no automated design verification",
+        "limitations": "No gates; Pro boundary."
+      },
+      "recommendation": "REFERENCE_CORPUS_ONLY",
+      "adoption": "Study token/typography/RTL patterns; do not add dependency."
+    },
+    {
+      "id": "ibelick-ui-skills",
+      "name": "ibelick/ui-skills",
+      "repo": "https://github.com/ibelick/ui-skills",
+      "commit": "49289efa4ce27c3c174f9c90731c6ce4013830eb",
+      "license": "MIT",
+      "productType": "real Astro site + skill registry + MCP",
+      "coreCapabilities": [
+        "845-entry curated skill registry from real repos",
+        "DESIGN.md YAML frontmatter with colors/typography",
+        "D1-backed library with auth",
+        "MCP list_skills/get_skill",
+        "reachability and digest checks"
+      ],
+      "installImpact": "No install script; npx reads remote registry.",
+      "dependencies": "Astro, Cloudflare Workers/D1, network.",
+      "network": "Required for registry.",
+      "dataBoundary": "Public registry metadata.",
+      "applicableScope": "Distribution and curation, not design quality.",
+      "overlaps": ["Mayf3 registry"],
+      "verification": {
+        "method": "code review + 24 tests inspection; not executed",
+        "result": "Site/registry real; quality check is reachability only",
+        "limitations": "No design gate; no PR workflow."
+      },
+      "recommendation": "BORROW_DESIGN_MD_AND_REGISTRY_MODEL",
+      "adoption": "Adopt DESIGN.md frontmatter and slug/topics/digests model; no 845-entry import."
+    }
+  ]
+}
