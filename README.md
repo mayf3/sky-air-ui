@@ -17,6 +17,23 @@
 
 新版本先验证各产品桌面和窄屏，再分别显式升级。主题升级不自动发布网站。
 
+
+## Design Intelligence V3（draft）
+
+V3 不是新主题，而是一套面向 Coding Agent 的设计操作系统。发布包 0.1.0 保持原样，V3 内容为 draft/preview，等待设计验收。
+
+- `docs/design-philosophy-v3.md`：权威设计哲学（用户任务、主对象、状态感知、编辑式构图、中文排版、表现力边界）。
+- `docs/product-archetypes.md`：A 决策编排 / B 内容生产分发 / C 编辑知识学习 / D 创作画布四类原型；A/B 已验证。
+- `docs/layout-grammar.md`：空间语言、状态带、检查器、表格、按钮与 Token 映射。
+- `docs/ui-projection-model.md`：BusinessState → UIProjection 模型、不变量与现有 Lean 证明的对应。
+- `docs/release-and-consumption-v3.md`：版本、不可变发布、消费者升级与安全边界。
+- `docs/research/`：第三方设计工程研究与机器可读能力矩阵；`ATTRIBUTION.md` 记录来源与许可。
+- `skills/mayf3-design/`：短入口 + 8 个按任务加载的模块，替换“给 body 加海景类”的旧工作方式。
+- `src/v3/`：V3 中性画布 Token 与 Foundation CSS；`tools/sync-v3-preview.py` 写入消费者并生成 lock。
+- `registry/patterns-v3.json`：V3 模式注册表，状态严格区分 preview/planned；不把预览说成稳定实现。
+
+审查入口在 `mayf3-hybrid-workbench`：`pnpm build:workbench` 后打开 `/design-review/`（Storybook story: Design Review/V3 Console）。六个候选、原版对照、1440/1024/768/390、五状态、浅深主题与独立评审结果都在同一页。
+
 ## 已接入的消费端
 
 | 项目 | 固定副本位置（相对各项目根目录） |

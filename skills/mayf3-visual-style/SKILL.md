@@ -34,3 +34,7 @@ The shared system defines visual semantics and quality contracts. It does not pr
 - Run the consumer's own build and tests; do not claim these passed unless actually run.
 - Inspect desktop and 390px layouts, dark/light, all interactive states, and long-content cases.
 - Report source changes, local preview, visual inspection, CI, and production deployment as separate evidence levels.
+
+## V3 work
+
+For new pages, workbenches, and whole-page redesigns, use `skills/mayf3-design/SKILL.md` and read `docs/design-philosophy-v3.md`. This file remains the theme/consumer guide for the published 0.1.0 release.

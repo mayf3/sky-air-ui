@@ -1,5 +1,16 @@
 # UI Foundation Agent Contract
 
+## V3 design intelligence (new work)
+
+For new pages, workbenches, and whole-page redesigns, also read:
+
+1. `docs/design-philosophy-v3.md` — the authoritative design philosophy for new work.
+2. `docs/product-archetypes.md` — A/B/C/D cognitive archetypes and routing.
+3. `docs/layout-grammar.md` — spatial language and token mapping.
+4. `skills/mayf3-design/SKILL.md` — task router; load only the module the task needs.
+
+The rules in this file remain the repository contract. V3 does not modify the published 0.1.0 release or the historical `docs/design-principles.md`.
+
 Before editing UI:
 1. Read this file, `docs/design-principles.md`, `docs/agent-contract.md`, and `registry/components.json`.
 2. Inspect the consumer's current DOM, styles, layout, interaction states, and tests. Do not infer from screenshots alone.
