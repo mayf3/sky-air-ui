@@ -23,7 +23,7 @@ This is the short entry. Load only the module the task needs. The single authori
 | New feature in an existing product | `product-composition` + `design-conformance` | preserved IA, one primary action, states, token/component reuse |
 | Local visual polish (one section/component) | `interface-craft` | visible problem → change → before/after; no full direction process |
 | Independent visual review | `visual-critique` | scored review, max 5 issues, "保留" line |
-| Design-system integration / consumer upgrade | `design-conformance` | lock, manifest, computed styles, version evidence |
+| Design-system integration / consumer upgrade | `design-conformance` + `consumer-adoption` | lock, manifest, computed styles, real-API mapping, rollback, version evidence |
 | Extract patterns from a real product | `design-extraction` | pattern card, license, isolation test, registry status |
 | Verify a built page | `visual-verification` | screenshot matrix, computed evidence, interaction record |
 
@@ -37,6 +37,9 @@ If the task is a named copy/color/spacing change, do it directly; do not run the
 - No raw hex/arbitrary radius/shadow/z-index in reusable components; semantic tokens only.
 - No card-inside-card; no decorative card grids; no hero eyebrow/kicker; no gradient text; no colored glow.
 - Do not let platform OAuth/scan/DNS configuration outrank the content object.
+- First screen must close on object + state + one safe next action; 390 selected-item primary action must be reachable.
+- Fixed action bars reserve safe-area space and never cover the last evidence/consequence line.
+- QA missing is UNKNOWN, never pass; only verified readback is published; binding is not send authorization.
 - Published tokens/components/releases are immutable; create a new version and explicit consumer upgrade.
 - A build/typecheck pass is not visual verification. A screenshot is not a review.
 
@@ -56,6 +59,7 @@ If the task is a named copy/color/spacing change, do it directly; do not run the
 - `modules/interface-craft.md`
 - `modules/visual-critique.md`
 - `modules/design-conformance.md`
+- `modules/consumer-adoption.md`
 - `modules/visual-verification.md`
 - `modules/design-extraction.md`
 

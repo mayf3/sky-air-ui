@@ -50,6 +50,8 @@ UIProjection     = {
 | Business state | Approval | Readback | Visible | Publish enabled | Must never show |
 |---|---|---|---|---|---|
 | QA blocked | any | any | “QA 未通过” | **false** | “可审批/可发布” |
+| QA missing / no `release_eligible` | any | any | “QA 未签收 · 未知” | **false** | “QA 通过”, “无需 QA” |
+| approval invalid (manifest/revoked) | invalid | any | “批准失效 · 需重批” | false | “已批准”, “可排期” |
 | previewReady | none | none | “待审批” | false (approval first) | “已批准” |
 | approved | present | none | “已批准” | schedule only | “已发布” |
 | queued | present | none | “排队中” | run only | “已发布” |
@@ -74,6 +76,12 @@ UIProjection     = {
 | I8 | Functional text is readable (≥11px, contrast ≥4.5) | Yes (computed) | foundation + craft rules | Oil UI/Playwright computed checks |
 | I9 | Raw IDs/timestamps/enums are not shown in lists | Yes (regex + context) | three-layer identifier rule | detector + review |
 | I10 | Design evidence corresponds to the rendered version | Process | evidence naming + commit/version | artifact manifest |
+| I11 | First-screen completion: object, business state and primary action are visible without a long scroll | Yes (geometry) | layout grammar; 1440/390 screenshot | Playwright bounding boxes: primary action bottom ≤ viewport or inside fixed bar |
+| I12 | Mobile action closure: after selecting an item, the primary action is reachable; fixed bar reserves safe space | Yes (geometry) | `.mobile-actionbar` / inspector actions + bottom padding | last content bottom ≤ bar top when scrolled; primary visible in 390×844 |
+| I13 | Association visibility: home shows at least one confirmed binding or candidate with state/confidence, but binding never authorizes send | Partly (predicate) | ASO `BindingModel`; home context; send still separate | candidate/binding present in DOM; send button absent on binding-only item |
+| I14 | State-aware evidence: published implies remote id/url + readback time + verified flag + evidence source; missing fields are UNKNOWN | Yes | `Distribution.published_implies_verified`, `published_implies_remote`; UI evidence table | Playwright: every PUBLISHED row has 5/5; missing row shows 未取得 |
+| I15 | QA hard gate: approval is disabled unless `release_eligible === true`; missing QA is UNKNOWN | Yes | `schedule` QA check; UI approval guard | Playwright: blocked/missing QA = no enabled approval; direct approve call rejected/blocked in UI |
+| I16 | Consumer conformance: lock/manifest verified; real API not fixtures; rollback copy retained | Yes (hash/path) | sync lock; branch/base check; API calls | lock hash match; `index.legacy.*` exists; network log shows `/api/*` |
 
 ### What is **not** proved
 
@@ -122,7 +130,11 @@ The UI’s disabled state and labels are a projection of these; they must not in
 ### HARD (CI/blocking)
 
 - Approve/publish enabled without authorization or QA.
+- QA missing treated as pass, or approval valid after manifest change.
 - UNKNOWN/unauthorized/error rendered with success semantics or hidden.
+- Mobile primary action only reachable after long scroll; fixed bar covers last content.
+- Evidence omits remote id/readback time/source and still claims published.
+- Consumer imports fixtures or hardcoded success where real API is required.
 - Functional text <11px; contrast <4.5:1; mobile input <16px.
 - Horizontal overflow at a supported viewport.
 - Raw release overwritten; lock/manifest mismatch.

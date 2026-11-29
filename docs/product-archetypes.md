@@ -297,14 +297,32 @@ Companion to `docs/design-philosophy-v3.md`. Layout primitives in `docs/layout-g
 - 正例：Figma 的画布/属性/图层关系；ComfyUI 的节点图 + 队列状态（但需收敛视觉噪声）。
 - 反例：把画布做成卡片仪表盘；工具栏占据首屏一半。
 
+
+## A/B V3.1 闭合细则
+
+### A. Decision & Orchestration
+
+- **首屏闭合**：当前事项标题、状态、风险、判断依据和唯一动作必须在首屏同时可见；列表只做导航，不能把决定推到详情滚动区。
+- **移动端**：点击事项后，抽屉底部动作条常驻；主操作在 390×844 内可见。若事项被策略/权限阻断，必须显示阻断原因与可做的安全动作（如取消/核对），不得显示发送。
+- **关联上下文**：首页必须至少显示一组已确认绑定或候选关联，并带置信度/冲突状态；只有“关联”入口按钮不算。
+- **失败/UNKNOWN**：至少一个可执行项带原始错误、证据 hash、影响范围；UNKNOWN 不能进入“已完成”，也不能用成功色。
+
+### B. Content Production & Distribution
+
+- **首屏闭合**：期号/标题/QA 门禁/审批状态/当前决定在首屏；平台矩阵不得占据主视觉。矩阵只回答“哪几个平台就绪/阻塞”。
+- **QA 硬门禁**：只有 `release_eligible === true` 才允许审批；缺失 QA 或没有该字段按 UNKNOWN，审批禁用并解释。
+- **证据层**：逐平台显示内容 ID、链接、回读时间、实际回读状态、证据来源、资产指纹、完整度；没有回读就是“未取得”，不能显示“已发布”。
+- **移动端**：390 首屏出现当前期与门禁状态；主动作在底部固定栏，预留安全区，不遮住最后一行 QA/证据。
+- **手动外部平台**：小宇宙等手动通路单列，标“不适用/人工确认”，不混入自动矩阵，也不伪造 API 回读。
+
 ---
 
 ## 原型验证状态
 
 | 原型 | 状态 | 本轮证据 |
 |---|---|---|
-| A Decision & Orchestration | **已验证**（3 个 ASO 候选） | 见 `review/` 与两个产品的候选页 |
-| B Content Production & Distribution | **已验证**（3 个 CDW 候选） | 同上 |
+| A Decision & Orchestration | **preview**（3 个 ASO 候选；消费者分支 experimental） | 见 `review/`、`evidence/v31/consumer/` |
+| B Content Production & Distribution | **preview**（3 个 CDW 候选；消费者分支 experimental） | 同上；真实 API 隔离副本 |
 | C Editorial Knowledge & Learning | 研究设计稿（未实现） | 原则与布局语法；下轮在 Knowledge OS 验证 |
 | D Creative Canvas & Engineering Lab | 研究设计稿（未实现） | 原则与布局语法；下轮在 DIY Lab / Comfy 验证 |
 

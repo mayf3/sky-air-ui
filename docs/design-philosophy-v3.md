@@ -1,7 +1,7 @@
 # Mayf3 Design Philosophy V3
 
 Status: **Draft for design acceptance** · Supersedes `docs/design-principles.md` for new work, does not modify it.
-Version: 3.0.0-draft · Date: 2026-11-29
+Version: 3.1.0-draft · Date: 2026-11-29
 Scope: all Mayf3 workbenches, shared sites, and agent-generated UI.
 
 > 这份文件只回答一个问题：**一个 Coding Agent 在动手之前和交付之前，必须知道哪些设计判断，才能不做成通用后台。**
@@ -299,9 +299,43 @@ Scope: all Mayf3 workbenches, shared sites, and agent-generated UI.
 | 过小功能文字 | 展示页 36 处 9–10px | §6 ≥11px |
 | 伪接入 | ASO 复制变量并漂移；CDW 已脱钩 | §8 版本与证据 |
 
+
 ---
 
-## 12. 生效方式
+## 12. V3.1 精修与消费者接入规则（2026-11-29）
+
+V3.1 不新增视觉风格，只把 V3 的七个判断变成可执行、可验收的规则。每条规则都必须能在真实页面和真实 API 上找到对应状态；没有实现的部分标为 `experimental` 或 `unverified`，不得写成已完成。
+
+| 模式 | 规则 | 当前状态 |
+|---|---|---|
+| **First-screen Completion** 首屏闭合 | 首屏必须回答：当前主对象是什么、处于什么状态、唯一主动作是什么。主对象、门禁状态和下一步不能靠滚动才能看见；长页面可以存在，但决定不能被藏到第二屏。 | `preview`：六个候选与两个消费者 A 方向已实现 |
+| **Mobile Action Closure** 移动端动作闭合 | 390px 下，主动作必须在首屏内，或位于始终可见的固定操作栏；选中事项后主操作不能被详情内容推到屏幕外。没有可执行主操作时，必须说明原因，而不是留空。 | `preview`：ASO/CDW 消费者分支已实现并有 Playwright 断言 |
+| **Action Bar Safety** 操作栏安全 | 固定/吸底操作栏必须为内容预留等高安全区，并使用 `env(safe-area-inset-bottom)`；滚动到底部时最后一行证据、时间线或检查器不被覆盖。桌面端优先用正常文档流，不为了“贴底”牺牲阅读。 | `implemented`（候选与消费者）；`experimental` 在真实移动浏览器上的安全区仍需设备复核 |
+| **Decision Inspector** 决策检查器 | 选中事项后，检查器只回答：为什么现在、上下文、证据、后果、唯一动作。原始包/JSON/日志收进可访问的折叠区；长 hash、错误串、URL 必须换行，不得把检查器撑出横向滚动。 | `implemented`：ASO 消费者；桌面与 390 抽屉均通过溢出检查 |
+| **Content Release Desk** 内容发布台 | 一期的首屏主对象是 Release Package，不是账号配置。QA、审批、平台就绪、任务、回读证据围绕主对象组织；平台矩阵是辅助面，不得压过内容对象和当前决定。 | `implemented`：CDW 消费者；真实 API 数据 |
+| **State-aware Evidence** 状态感知证据 | 发布证据必须逐项显示：平台、内容 ID/链接、回读时间、实际回读状态、内容↔发布包关联、资产指纹/哈希、证据来源、完整度。缺一项就是“未取得/UNKNOWN”，不得用空白、破折号或绿色正常态掩盖。 | `implemented`：CDW 证据表；无资产/无回读端点时显式 UNKNOWN |
+| **Consumer Visual Conformance** 消费者视觉一致性 | 消费者必须使用锁定版本的 foundation/tokens，同时保留自己的业务状态机与 API；不得用 fixture 冒充后端。允许本地 consumer CSS，但语义 token、状态色、字号下限、焦点与深色主题必须一致。 | `experimental`：ASO/CDW 分支未合并；锁文件、回滚副本和真实 API 映射已建立 |
+
+### 12.1 状态分级
+
+- **stable**：已发布、版本冻结、至少一个消费者使用。当前只有 0.1.0 旧皮肤；V3 不能自称 stable。
+- **implemented**：代码与真实/隔离 API 已跑通，有自动检查，但未发布。
+- **preview**：候选页面或未合并消费者分支；可审查，不可当作生产依赖。
+- **experimental**：方向或接入方式仍在验证；失败可回退。
+- **unverified**：没有真实浏览器/真实 API/独立评审证据。不得用“应该可以”替代。
+
+### 12.2 硬约束
+
+- 审批不得绕过 QA 硬门禁；QA 缺失或没有 `release_eligible` 时按 UNKNOWN 处理，不按通过处理。
+- 只有平台回读验证成功的 `PUBLISHED` 才算发布；`SUBMITTED`、`UNKNOWN`、`NEEDS_HUMAN` 都不算。
+- 关联/绑定不等于发送授权；候选分数不是发送许可。
+- 高风险项不得被零态压缩、折叠或移到不可达位置。
+- 固定操作栏不得遮住最后一行内容；移动端输入字号不得小于 16px。
+- 未授权时不得出现真实发送、审批、排期或发布动作。
+
+---
+
+## 13. 生效方式
 
 - 本文件是**权威哲学源**。其他 Skill、文档、组件说明只能引用，不得复制改写。
 - 旧 `docs/design-principles.md` 保持原样，作为历史版本；新工作以本文件为准。

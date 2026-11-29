@@ -41,6 +41,20 @@ Classify: **real dependency / pinned copy / inline copy / renamed copy / no inte
 - [ ] The consumer's build/test passes; visual evidence exists at 1440 and 390.
 - [ ] Release not modified in place; consumer upgrade is explicit.
 
-## 5. Output
+## 5. Consumer visual conformance (V3.1)
+
+A consumer upgrade is not conformant just because it copied `foundation.css`:
+
+- [ ] Real API calls are visible in the network log; no fixture or hardcoded success is the data source.
+- [ ] Business states remain distinct: QA missing = UNKNOWN; SUBMITTED/UNKNOWN ≠ published; binding ≠ send.
+- [ ] QA/approval/readback gates are enforced by disabled controls + reasons, not only by backend errors.
+- [ ] First screen shows object + current state + one primary action at 1440 and 390.
+- [ ] Selected-item primary action is reachable at 390; fixed bar reserves safe-area and does not cover evidence.
+- [ ] Previous UI entrypoint/assets remain as a rollback copy.
+- [ ] Lock version/hash, HEAD/base SHA, preview command, and screenshots are recorded.
+
+Classify each consumer as `stable / implemented / preview / experimental / unverified`. A merged consumer with fixtures is not stable.
+
+## 6. Output
 
 A conformance report with: integration classification, token map (shared role → local usage), drift list, missing/planned components, release version and hashes, computed-style evidence, and required upgrades. Separate “system gap” from “consumer drift”; do not fix both by quietly editing a published release.

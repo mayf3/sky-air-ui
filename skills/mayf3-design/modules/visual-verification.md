@@ -33,6 +33,10 @@ Screenshots must come from a real browser rendering the current source. A design
 - Zero state: no fixed-height empty region; one fact + one action.
 - 390 first screen: the primary action is visible or in a fixed bar; the bar does not cover the last line of the inspector/timeline/evidence.
 - Association: if it is a core task, at least one candidate/binding and its confidence/state are visible without opening a secondary page.
+- Release evidence: each platform row has content ID/URL, readback time, actual readback status, source, asset/package association, and completeness; missing values are `未取得/UNKNOWN`, not blanks.
+- QA: missing `release_eligible` is UNKNOWN and approval is disabled with a reason.
+- Fixed bar: scroll to the bottom; the last QA blocker/evidence row is fully above the bar; safe-area padding is present.
+- Mobile selected item: primary action is visible at 390 without scrolling past the consequence text.
 - Blocked/error: cause, scope, recovery visible; data preserved; no false success.
 - Unknown vs success vs submitted distinguishable by text and color.
 - Table numbers aligned; dates human-readable; IDs copyable in detail.

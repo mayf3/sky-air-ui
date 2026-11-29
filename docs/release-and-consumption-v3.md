@@ -62,9 +62,34 @@ Native HTML consumers are not forced to migrate to React. The V3 CSS is designed
 - `planned`: a contract; no implementation. Do not add it to a product as if it exists.
 - `experimental`: a design exploration; may change or disappear.
 
-The V3 six candidates are **preview**. The V3 foundation CSS and tokens are **draft until design acceptance**. No consumer upgrade is part of this round.
+The V3 six candidates are **preview**. The V3 foundation CSS and tokens are **draft until design acceptance**. V3.1 adds isolated consumer branches (`codex/v3-ui-adoption`) for ASO and CDW: these are **experimental**, are not merged, and do not replace the stable 0.1.0 release or the running production workbenches.
 
-## 7. Release evidence
+## 7. Consumer visual conformance (V3.1)
+
+A consumer counts as conformant only when all of these are true:
+
+- It pins a `visual-system.lock.json` with release version + manifest hash; the copied `foundation.css` / `tokens.json` match byte-for-byte.
+- It keeps its own business API and state machine; no fixture or hardcoded success may stand in for the backend.
+- The UI maps real fields to visible states; missing fields render as `UNKNOWN` / `未取得`, never as empty success.
+- QA, approval, authorization, readback, and post-publish verification keep their hard gates.
+- The A-direction first screen keeps the business object, current decision, and one primary action; platform configuration does not outrank the object.
+- 390×844 first screen and selected-item state keep the primary action reachable; the fixed bar reserves `safe-area` and does not cover evidence.
+- A rollback copy of the previous UI and the previous entrypoint remains in the consumer branch.
+- Exact HEAD SHA, base SHA, preview command, and screenshots are recorded.
+
+Status vocabulary:
+
+| Status | Meaning |
+|---|---|
+| stable | Published, frozen, at least one consumer in production. |
+| implemented | Code and real/isolated API work; automated checks pass; not published. |
+| preview | Candidate/design review only. |
+| experimental | Consumer branch or integration path still under acceptance; rollback required. |
+| unverified | No real browser/API/reviewer evidence, or evidence predates the frozen artifact. |
+
+Current V3.1 status: foundation/tokens **draft**; six candidates **preview**; ASO/CDW consumer branches **experimental**; 0.1.0 **stable and untouched**; transfer experiment **unverified until the rerun is frozen and reviewed**.
+
+## 8. Release evidence
 
 Keep with each release:
 
