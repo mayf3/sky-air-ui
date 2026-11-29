@@ -31,6 +31,8 @@ Screenshots must come from a real browser rendering the current source. A design
 - 480px squint: main object and primary action identifiable in three seconds.
 - Long Chinese title, 2–3 line paragraph, mixed English/numbers, 390px no clipping/overlap/widow characters.
 - Zero state: no fixed-height empty region; one fact + one action.
+- 390 first screen: the primary action is visible or in a fixed bar; the bar does not cover the last line of the inspector/timeline/evidence.
+- Association: if it is a core task, at least one candidate/binding and its confidence/state are visible without opening a secondary page.
 - Blocked/error: cause, scope, recovery visible; data preserved; no false success.
 - Unknown vs success vs submitted distinguishable by text and color.
 - Table numbers aligned; dates human-readable; IDs copyable in detail.

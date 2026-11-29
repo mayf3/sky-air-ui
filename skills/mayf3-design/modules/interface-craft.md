@@ -59,3 +59,4 @@ Load for local polish, component work, or the implementation pass of a page. Not
 - [ ] No card-inside-card; no duplicated divider; no decorative side stripe.
 - [ ] Numbers/times/IDs formatted per philosophy §6.
 - [ ] Reduced motion and keyboard paths work.
+- [ ] Sticky/fixed action bars reserve space; no content is clipped behind them at 390 or 1440.

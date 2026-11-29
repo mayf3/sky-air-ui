@@ -50,9 +50,16 @@ Design seven states explicitly: true zero, loading, UNKNOWN, unauthorized, error
 - Do not set negative tracking below -0.02em for Chinese; do not use 0.9 line-height for multi-line Chinese headings.
 - Format numbers, relative times, and IDs per philosophy §6; never expose raw UUID/ISO/enum in lists.
 
-## 6. Verification
+## 6. Mobile closure
+
+- At 390px, the first screen must either contain the primary action or expose a fixed action bar that is visible without scrolling. A fixed bar must reserve equal padding so it never covers the last line of the inspector, timeline, or evidence.
+- If association is a core task, the first screen must show at least one candidate or binding with its confidence/state. A “sessions & bindings” button alone is not enough.
+- The first screen must show one actionable failure/UNKNOWN item with its evidence path, not only a count.
+
+## 7. Verification
 
 - 480px-wide squint test: can you name the main object and primary action in three seconds?
 - Count the vertical anchor lines and the number of same-weight primary buttons.
 - Check zero/busy/blocked/error at 1440 and 390; check long Chinese labels and mixed English/numbers.
+- At 390, confirm the primary action is in the first screen or fixed bar, and no content is covered by it.
 - If the page still works after deleting decorative elements, delete them.
