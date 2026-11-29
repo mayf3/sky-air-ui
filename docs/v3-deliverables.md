@@ -43,4 +43,4 @@ Status: draft for owner acceptance. None of this is a published release or a con
 - The pages are not proven with real users; owner acceptance is pending.
 - C and D archetypes are research drafts, not implementations.
 - No production deployment, no published V3 package, no global third-party hooks.
-- V3.1 consumer adoption is experimental; it is not merged and not deployed. The transfer experiment rerun must finish before Gate D is re-scored.
+- V3.1 consumer adoption is experimental; it is not merged and not deployed. The transfer rerun is complete and scored; Gate D is PARTIAL (A 42.4 > B 40.6 > C 37.4).
