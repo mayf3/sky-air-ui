@@ -1,36 +1,37 @@
-/* Mayf3 Design Foundation V3 — neutral canvas, editorial type, instrument controls.
+/* Mayf3 Design Foundation V3 — Sky Air light canvas, editorial type, instrument controls.
    Source: mayf3-visual-system/src/v3/tokens.json. Scope: .mf3. */
 
 .mf3 {
   color-scheme: light;
-  --mf-surface-canvas: #f2f2ed;
-  --mf-surface-default: #fafaf7;
+  --mf-surface-canvas: #eef7ff;
+  --mf-surface-default: #ffffff;
+  --mf-surface-subtle: #f2f7fe;
   --mf-surface-raised: #ffffff;
-  --mf-surface-sunken: #e7e7e0;
-  --mf-surface-hover: rgba(29, 33, 30, 0.05);
-  --mf-surface-selected: #e7ede4;
-  --mf-surface-inverse: #1d211e;
-  --mf-text-primary: #1d211e;
-  --mf-text-secondary: #4a4f49;
-  --mf-text-muted: #5f655c;
-  --mf-text-inverse: #f7f4ec;
-  --mf-line: rgba(29, 33, 30, 0.12);
-  --mf-line-strong: rgba(29, 33, 30, 0.28);
-  --mf-accent: #4f6353;
-  --mf-accent-strong: #3e5043;
-  --mf-accent-soft: #e7ede4;
-  --mf-attention: #95502f;
-  --mf-attention-soft: #f4e7df;
-  --mf-success: #35604a;
-  --mf-success-soft: #e5efe8;
-  --mf-warning: #7a5822;
-  --mf-warning-soft: #f3ecdd;
-  --mf-danger: #94433d;
-  --mf-danger-soft: #f5e6e4;
-  --mf-info: #42626f;
-  --mf-info-soft: #e4eef1;
-  --mf-unknown: #5d6169;
-  --mf-unknown-soft: #e9eaed;
+  --mf-surface-sunken: #e8f0fa;
+  --mf-surface-hover: rgba(11, 95, 186, 0.06);
+  --mf-surface-selected: #e4f3ff;
+  --mf-surface-inverse: #142b49;
+  --mf-text-primary: #142b49;
+  --mf-text-secondary: #405976;
+  --mf-text-muted: #526b86;
+  --mf-text-inverse: #ffffff;
+  --mf-line: #d4e1f0;
+  --mf-line-strong: #778ba4;
+  --mf-accent: #0b5fba;
+  --mf-accent-strong: #064f9f;
+  --mf-accent-soft: #e4f3ff;
+  --mf-attention: #98532d;
+  --mf-attention-soft: #fff1d7;
+  --mf-success: #21654b;
+  --mf-success-soft: #e3f5ee;
+  --mf-warning: #795015;
+  --mf-warning-soft: #fff1d7;
+  --mf-danger: #a13b48;
+  --mf-danger-soft: #fff0f2;
+  --mf-info: #225c99;
+  --mf-info-soft: #e6f0ff;
+  --mf-unknown: #4e637c;
+  --mf-unknown-soft: #eef3f8;
 
   --mf-font-display: "Source Han Serif SC", "Noto Serif SC", "Songti SC", Georgia, serif;
   --mf-font-body: "PingFang SC", "Noto Sans SC", "Source Han Sans SC", system-ui, -apple-system, sans-serif;
@@ -100,6 +101,7 @@
   color-scheme: dark;
   --mf-surface-canvas: #141715;
   --mf-surface-default: #1b201d;
+  --mf-surface-subtle: #1b201d;
   --mf-surface-raised: #232925;
   --mf-surface-sunken: #101312;
   --mf-surface-hover: rgba(233, 230, 222, 0.07);

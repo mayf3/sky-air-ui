@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayf3 · 密度交互对照</title>
+<link rel="stylesheet" href="../src/v3/foundation.css">
+<style>
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  min-height:100vh;
+}
+
+button,select {
+  font:inherit;
+  color:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+h1,h2,h3,p {
+  margin:0;
+}
+
+main {
+  max-width:1280px;
+  margin:auto;
+  padding:30px clamp(16px,4vw,56px) 36px;
+}
+
+header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--mf-line-strong);
+  padding-bottom:16px;
+  gap:18px;
+}
+
+.brand {
+  font-family:var(--mf-font-mono);
+  font-weight:700;
+  letter-spacing:-.05em;
+  font-size:18px;
+}
+
+.brand span {
+  font-family:var(--mf-font-body);
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:0;
+  margin-left:12px;
+  color:var(--mf-text-secondary);
+}
+
+.revision {
+  font:12px var(--mf-font-mono);
+  color:var(--mf-text-muted);
+}
+
+.intro {
+  padding:36px 0 25px;
+}
+
+.intro h1 {
+  font:650 clamp(29px,3.8vw,48px)/1.18 var(--mf-font-display);
+  letter-spacing:-.045em;
+}
+
+.intro p {
+  margin-top:12px;
+  color:var(--mf-text-secondary);
+  font-size:15px;
+}
+
+.pair {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+  align-items:start;
+}
+
+.sheet {
+  min-width:0;
+  background:var(--mf-surface-default);
+  border:1px solid var(--mf-line-strong);
+  border-radius:var(--mf-radius-panel);
+  overflow:hidden;
+}
+
+.sheet[data-side="b"] {
+  border-top:3px solid var(--mf-accent);
+  padding-top:0;
+}
+
+.sheet[data-side="a"] {
+  border-top:3px solid var(--mf-line-strong);
+}
+
+.sheet-head {
+  padding:23px 23px 18px;
+  border-bottom:1px solid var(--mf-line);
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.letter {
+  display:grid;
+  place-items:center;
+  min-width:34px;
+  height:34px;
+  border-radius:var(--mf-radius-control);
+  font:550 19px var(--mf-font-mono);
+  border:1px solid var(--mf-line-strong);
+  background:var(--mf-surface-raised);
+}
+
+[data-side=b] .letter {
+  background:var(--mf-accent);
+  color:var(--mf-text-inverse);
+  border-color:var(--mf-accent);
+}
+
+h2 {
+  font-size:20px;
+  line-height:1.35;
+  font-weight:620;
+  letter-spacing:-.025em;
+}
+
+.setting {
+  padding:20px 23px 18px;
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:12px 16px;
+}
+
+.setting label,.setting .fieldname {
+  font-weight:580;
+  font-size:13px;
+}
+
+.setting select {
+  justify-self:end;
+  min-width:122px;
+  padding:5px 9px;
+  background:var(--mf-surface-raised);
+  border:1px solid var(--mf-line-strong);
+  border-radius:var(--mf-radius-control);
+  height:36px;
+}
+
+.segment,.mobilebar {
+  display:flex;
+  padding:3px;
+  gap:2px;
+  border-radius:5px;
+  background:var(--mf-surface-sunken);
+}
+
+.segment button,.mobilebar button {
+  background:transparent;
+  border:1px solid transparent;
+  border-radius:3px;
+  min-width:52px;
+  min-height:30px;
+  padding:3px 9px;
+  font-size:13px;
+  line-height:1.2;
+}
+
+.segment button[aria-pressed=true],.mobilebar button[aria-pressed=true] {
+  background:var(--mf-surface-selected);
+  color:var(--mf-accent-strong);
+  border-color:var(--mf-accent);
+  font-weight:650;
+  box-shadow:0 1px 2px var(--mf-surface-hover);
+}
+
+p.copy {
+  margin:0 23px 23px;
+  padding:9px 11px;
+  border-left:2px solid var(--mf-line-strong);
+  color:var(--mf-text-secondary);
+  font-size:13px;
+  min-height:38px;
+  line-height:1.55;
+  background:var(--mf-surface-subtle);
+}
+
+.queue {
+  padding:18px 23px 0;
+  border-top:1px solid var(--mf-line);
+}
+
+.queue-head {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:14px;
+}
+
+.queue h3 {
+  font-size:16px;
+  font-weight:640;
+}
+
+.readout {
+  font-size:12px;
+  color:var(--mf-text-secondary);
+  font-variant-numeric:tabular-nums;
+}
+
+.readout strong {
+  font-family:var(--mf-font-mono);
+  font-size:15px;
+  color:var(--mf-text-primary);
+}
+
+table {
+  width:100%;
+  border-spacing:0;
+  border-collapse:collapse;
+  table-layout:fixed;
+}
+
+th,td {
+  text-align:left;
+}
+
+th:last-child,td:last-child {
+  text-align:right;
+}
+
+th[scope=col] {
+  padding:7px 2px;
+  border-top:1px solid var(--mf-line);
+  border-bottom:1px solid var(--mf-line);
+  font-size:12px;
+  font-weight:500;
+  color:var(--mf-text-muted);
+}
+
+td,th[scope=row] {
+  padding:var(--row-pad,12px) 2px;
+  border-bottom:1px solid var(--mf-line);
+  font-weight:450;
+  font-size:var(--mf-text-body);
+  line-height:var(--mf-leading-normal);
+  vertical-align:middle;
+  transition:padding var(--mf-duration-normal) var(--mf-ease);
+}
+
+td:last-child {
+  font:13px var(--mf-font-mono);
+  font-variant-numeric:tabular-nums;
+}
+
+th[scope=row] {
+  font-weight:570;
+}
+
+th[scope=col]:nth-child(1) {
+  width:40%;
+}
+
+th[scope=col]:nth-child(2) {
+  width:23%;
+}
+
+th[scope=col]:nth-child(3) {
+  width:23%;
+}
+
+.status {
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  white-space:nowrap;
+  font-size:12px;
+  color:var(--mf-text-secondary);
+}
+
+.status i {
+  border:1px solid currentColor;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  display:block;
+}
+
+.done {
+  color:var(--mf-success);
+}
+
+.done i {
+  background:currentColor;
+}
+
+.running {
+  color:var(--mf-info);
+}
+
+.running i {
+  background:linear-gradient(to right,currentColor 50%,transparent 50%);
+}
+
+.sheet[data-side=b][data-density=compact] {
+  --row-pad:var(--mf-space-2);
+}
+
+.sheet[data-side=b][data-density=comfortable],.sheet[data-side=a] {
+  --row-pad:var(--mf-space-3);
+}
+
+.sheet[data-side=b][data-density=spacious] {
+  --row-pad:var(--mf-space-5);
+}
+
+.note {
+  color:var(--mf-text-secondary);
+  padding:14px 23px 19px;
+  font-size:13px;
+  line-height:1.65;
+}
+
+.foot {
+  display:flex;
+  gap:15px;
+  justify-content:space-between;
+  margin-top:20px;
+  border-top:1px solid var(--mf-line-strong);
+  padding-top:13px;
+  color:var(--mf-text-muted);
+  font-size:12px;
+}
+
+.foot a {
+  color:var(--mf-accent-strong);
+  text-underline-offset:3px;
+}
+
+.mobilebar {
+  display:none;
+}
+
+:focus-visible {
+  outline:2px solid var(--mf-accent-strong);
+  outline-offset:3px;
+}
+
+@media(max-width:900px) and (min-width:701px) {
+  .pair {
+    gap:12px;
+  }
+  .sheet-head,.setting,.queue,.note {
+    padding-left:14px;
+    padding-right:14px;
+  }
+  p.copy {
+    margin-left:14px;
+    margin-right:14px;
+  }
+  .setting {
+    gap:10px 5px;
+  }
+}
+
+@media(max-width:700px) {
+  main {
+    padding:18px 14px 30px;
+  }
+  .pair {
+    display:block;
+  }
+  .intro {
+    padding:24px 0 15px;
+  }
+  .intro p {
+    font-size:14px;
+  }
+  .mobilebar {
+    display:flex;
+    width:100%;
+    margin-bottom:12px;
+  }
+  .mobilebar button {
+    flex:1;
+    min-height:36px;
+  }
+  .pair[data-visible="a"] [data-side=b],.pair[data-visible="b"] [data-side=a] {
+    display:none;
+  }
+  .sheet-head,.setting,.queue,.note {
+    padding-left:16px;
+    padding-right:16px;
+  }
+  p.copy {
+    margin-left:16px;
+    margin-right:16px;
+  }
+  .foot {
+    display:block;
+  }
+  .foot a {
+    display:inline-block;
+    margin-top:5px;
+  }
+  .setting {
+    gap:12px 8px;
+  }
+  .revision {
+    font-size:10px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    transition:none!important;
+    animation:none!important;
+  }
+}
+</style>
+</head>
+<body class="mf3">
+<main>
+<header>
+<div class="brand">Mayf3<span>视觉系统</span>
+</div>
+<div class="revision">Sky Air</div>
+</header>
+<div class="intro">
+<h1>任务列表的密度</h1>
+<p>任选一侧切换档位，观察两份任务队列的行间距。</p>
+</div>
+<div class="mobilebar" role="group" aria-label="选择要查看的方案"><button type="button" data-target="a" aria-controls="panel-a" aria-pressed="true">A · 原行为</button><button type="button" data-target="b" aria-controls="panel-b" aria-pressed="false">B · 交互提案</button>
+</div>
+<div class="pair" data-visible="a">
+<section class="sheet" id="panel-a" data-side="a" data-density="comfortable" aria-labelledby="head-a">
+<div class="sheet-head"><span class="letter" aria-hidden="true">A</span>
+<h2 id="head-a">原行为节选</h2>
+</div>
+<div class="setting"><label for="select-a">默认密度</label>
+<select id="select-a"><option value="comfortable" selected>舒适</option><option value="compact">紧凑</option><option value="spacious">宽松</option>
+</select><span class="fieldname" id="label-a">分段选择</span>
+<div class="segment" role="group" aria-labelledby="label-a"><button type="button" data-value="compact" aria-pressed="true">紧凑</button><button type="button" data-value="comfortable" aria-pressed="false">舒适</button><button type="button" data-value="spacious" aria-pressed="false">宽松</button>
+</div>
+</div>
+<p class="copy">紧凑布局：适合任务列表和高密度控制台。</p>
+<div class="queue">
+<div class="queue-head">
+<h3>任务队列</h3><span class="readout">首行高度 <strong data-height>—</strong> px</span>
+</div>
+<table aria-label="A 任务队列">
+<thead>
+<tr><th scope="col">工作项</th><th scope="col">执行者</th><th scope="col">状态</th><th scope="col">进度</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Token 语义整理</th><td>Agent A</td><td><span class="status done"><i aria-hidden="true"></i>完成</span></td><td>100%</td>
+</tr>
+<tr><th scope="row">组件状态规范</th><td>Agent B</td><td><span class="status running"><i aria-hidden="true"></i>执行中</span></td><td>72%</td>
+</tr>
+<tr><th scope="row">视觉回归检查</th><td>Agent C</td><td><span class="status pending"><i aria-hidden="true"></i>待开始</span></td><td>—</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="note">切换后，两个控件与说明更新，任务行距固定。</p>
+</section>
+<section class="sheet" id="panel-b" data-side="b" data-density="comfortable" aria-labelledby="head-b">
+<div class="sheet-head"><span class="letter" aria-hidden="true">B</span>
+<h2 id="head-b">交互提案</h2>
+</div>
+<div class="setting"><label for="select-b">默认密度</label>
+<select id="select-b"><option value="comfortable" selected>舒适</option><option value="compact">紧凑</option><option value="spacious">宽松</option>
+</select><span class="fieldname" id="label-b">分段选择</span>
+<div class="segment" role="group" aria-labelledby="label-b"><button type="button" data-value="compact" aria-pressed="false">紧凑</button><button type="button" data-value="comfortable" aria-pressed="true">舒适</button><button type="button" data-value="spacious" aria-pressed="false">宽松</button>
+</div>
+</div>
+<p class="copy">舒适布局：适合日常项目管理与长时间阅读。</p>
+<div class="queue">
+<div class="queue-head">
+<h3>任务队列</h3><span class="readout">首行高度 <strong data-height>—</strong> px</span>
+</div>
+<table aria-label="B 任务队列">
+<thead>
+<tr><th scope="col">工作项</th><th scope="col">执行者</th><th scope="col">状态</th><th scope="col">进度</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Token 语义整理</th><td>Agent A</td><td><span class="status done"><i aria-hidden="true"></i>完成</span></td><td>100%</td>
+</tr>
+<tr><th scope="row">组件状态规范</th><td>Agent B</td><td><span class="status running"><i aria-hidden="true"></i>执行中</span></td><td>72%</td>
+</tr>
+<tr><th scope="row">视觉回归检查</th><td>Agent C</td><td><span class="status pending"><i aria-hidden="true"></i>待开始</span></td><td>—</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="note">同一次选择驱动两个控件和行间距，三行任务的数据保持一致。</p>
+</section>
+</div>
+<footer class="foot"><span>两侧使用相同字号。行高由当前浏览器实测，单位为 CSS 像素。</span><a href="https://github.com/mayf3/mayf3-visual-system/blob/7cd6538/docs/ui-elements-showcase.html" target="_blank" rel="noopener">查看原行为源码 ↗</a>
+</footer>
+</main>
+<script>
+(() => {
+  'use strict';
+  const panels = [...document.querySelectorAll('.sheet')];
+  const modes = ['compact', 'comfortable', 'spacious'];
+  const descriptions = {compact:'紧凑布局：适合任务列表和高密度控制台。',comfortable:'舒适布局：适合日常项目管理与长时间阅读。',spacious:'宽松布局：适合展示、演示和低频操作。'};
+  const pair = document.querySelector('.pair');
+  const compare = [...document.querySelectorAll('[data-target]')];
+  const measure = () => {
+    for (const p of panels) {
+      const height = p.querySelector('tbody tr').getBoundingClientRect().height;
+      if (height > 0) p.querySelector('[data-height]').textContent = Math.round(height);
+    }
+  };
+  // Both previews receive the same user input; their initial control values preserve the source comparison.
+  function update(value) {
+    if (!modes.includes(value)) return;
+    for (const p of panels) {
+      p.querySelector('select').value = value;
+      p.querySelectorAll('[data-value]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === value)));
+      p.querySelector('.copy').textContent = descriptions[value];
+      if (p.dataset.side === 'b') p.dataset.density = value;
+    }
+    requestAnimationFrame(measure);
+  }
+  function arrowKeys(e,items,activate) {
+    const current=items.indexOf(e.target);
+    if(current<0) return;
+    const end=items.length-1;
+    const index=({ArrowRight:(current+1)%items.length,ArrowLeft:(current+end)%items.length,Home:0,End:end})[e.key];
+    if(index===undefined) return;
+    e.preventDefault();items[index].focus();activate(items[index]);
+  }
+  function show(button) {
+    pair.dataset.visible=button.dataset.target;
+    for(const b of compare) b.setAttribute('aria-pressed',String(b===button));
+    requestAnimationFrame(measure);
+  }
+  for(const p of panels) {
+    p.querySelector('select').addEventListener('change', e=>update(e.currentTarget.value));
+    const triggers=[...p.querySelectorAll('[data-value]')];
+    triggers.forEach(b=>b.addEventListener('click',()=>update(b.dataset.value)));
+    p.querySelector('.segment').addEventListener('keydown', e=>arrowKeys(e,triggers,b=>update(b.dataset.value)));
+    p.addEventListener('transitionend',measure);
+  }
+  compare.forEach(b=>b.addEventListener('click',()=>show(b)));
+  document.querySelector('.mobilebar').addEventListener('keydown',e=>arrowKeys(e,compare,show));
+  if(window.ResizeObserver) {
+    const ro=new ResizeObserver(measure);
+    for(const p of panels)ro.observe(p.querySelector('tbody tr'));
+  }
+  window.addEventListener('resize',measure);
+  measure();
+})();
+</script></body></html>
