@@ -254,27 +254,29 @@ EP59                                   [状态: 待审批]
 
 ## 13. Token 映射（V3）
 
+共享浅色主题采用 Sky Air。完整配色在 [tokens.json](../src/v3/tokens.json)，组件通过 [foundation.css](../src/v3/foundation.css) 读取。
+
 | 语义 | Token | 亮色 | 暗色 |
 |---|---|---|---|
-| 画布 | `--mf-surface-canvas` | `#F2F2ED` | `#141715` |
-| 默认面 | `--mf-surface-default` | `#FAFAF7` | `#1B201D` |
+| 画布 | `--mf-surface-canvas` | `#EEF7FF` | `#141715` |
+| 默认面 | `--mf-surface-default` | `#FFFFFF` | `#1B201D` |
 | 抬升面 | `--mf-surface-raised` | `#FFFFFF` | `#232925` |
-| 凹陷面 | `--mf-surface-sunken` | `#E7E7E0` | `#101312` |
-| 悬停 | `--mf-surface-hover` | `rgba(29,33,30,.05)` | `rgba(233,230,222,.07)` |
-| 选中 | `--mf-surface-selected` | `#E7EDE4` | `#26332A` |
-| 主文字 | `--mf-text-primary` | `#1D211E` | `#E9E6DE` |
-| 次文字 | `--mf-text-secondary` | `#4A4F49` | `#B4B3AA` |
-| 弱文字 | `--mf-text-muted` | `#5F655C` | `#A3A69E` |
-| 线 | `--mf-line` | `rgba(29,33,30,.12)` | `rgba(233,230,222,.14)` |
-| 强线 | `--mf-line-strong` | `rgba(29,33,30,.28)` | `rgba(233,230,222,.30)` |
-| 品牌 | `--mf-accent` | `#4F6353` | `#9DB49F` |
-| 品牌深 | `--mf-accent-strong` | `#3E5043` | `#B7C9B7` |
-| 品牌浅底 | `--mf-accent-soft` | `#E7EDE4` | `#26332A` |
-| 注意 | `--mf-attention` | `#95502F` | `#D08A6A` |
-| 成功 | `--mf-success` | `#35604A` | `#7FAE92` |
-| 警告 | `--mf-warning` | `#7A5822` | `#C9A45E` |
-| 危险 | `--mf-danger` | `#94433D` | `#D08A84` |
-| 信息 | `--mf-info` | `#42626F` | `#8FB0BD` |
+| 凹陷面 | `--mf-surface-sunken` | `#E8F0FA` | `#101312` |
+| 悬停 | `--mf-surface-hover` | `rgba(11, 95, 186, 0.06)` | `rgba(233,230,222,.07)` |
+| 选中 | `--mf-surface-selected` | `#E4F3FF` | `#26332A` |
+| 主文字 | `--mf-text-primary` | `#142B49` | `#E9E6DE` |
+| 次文字 | `--mf-text-secondary` | `#405976` | `#B4B3AA` |
+| 弱文字 | `--mf-text-muted` | `#526B86` | `#A3A69E` |
+| 线 | `--mf-line` | `#D4E1F0` | `rgba(233,230,222,.14)` |
+| 强线 | `--mf-line-strong` | `#778BA4` | `rgba(233,230,222,.30)` |
+| 品牌 | `--mf-accent` | `#0B5FBA` | `#9DB49F` |
+| 品牌深 | `--mf-accent-strong` | `#064F9F` | `#B7C9B7` |
+| 品牌浅底 | `--mf-accent-soft` | `#E4F3FF` | `#26332A` |
+| 注意 | `--mf-attention` | `#98532D` | `#D08A6A` |
+| 成功 | `--mf-success` | `#21654B` | `#7FAE92` |
+| 警告 | `--mf-warning` | `#795015` | `#C9A45E` |
+| 危险 | `--mf-danger` | `#A13B48` | `#D08A84` |
+| 信息 | `--mf-info` | `#225C99` | `#8FB0BD` |
 
 字体：
 

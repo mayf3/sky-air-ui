@@ -29,10 +29,12 @@ V3 不是新主题，而是一套面向 Coding Agent 的设计操作系统。发
 - `docs/release-and-consumption-v3.md`：版本、不可变发布、消费者升级与安全边界。
 - `docs/research/`：第三方设计工程研究与机器可读能力矩阵；`ATTRIBUTION.md` 记录来源与许可。
 - `skills/mayf3-design/`：短入口 + 8 个按任务加载的模块，替换“给 body 加海景类”的旧工作方式。
-- `src/v3/`：V3 中性画布 Token 与 Foundation CSS；`tools/sync-v3-preview.py` 写入消费者并生成 lock。
+- `src/v3/`：V3 语义 Token 与 Foundation CSS，浅色默认采用 Sky Air 的浅天蓝画布、白色面板和蓝色操作态；`tools/sync-v3-preview.py` 写入消费者并生成 lock。
 - `registry/patterns-v3.json`：V3 模式注册表，状态严格区分 preview/planned；不把预览说成稳定实现。
 
-审查入口在 `mayf3-hybrid-workbench`：`pnpm build:workbench` 后打开 `/design-review/`（Storybook story: Design Review/V3 Console）。六个候选、原版对照、1440/1024/768/390、五状态、浅深主题与独立评审结果都在同一页。
+[组件展示页](docs/ui-elements-showcase.html) 和[任务列表密度对照](docs/density-comparison.html) 直接加载 V3 样式。
+
+跨产品审查入口在 `mayf3-hybrid-workbench`：`pnpm build:workbench` 后打开 `/design-review/`（Storybook story: Design Review/V3 Console）。六个候选、原版对照、1440/1024/768/390、五状态、浅深主题与独立评审结果都在同一页。
 
 ## 已接入的消费端
 
