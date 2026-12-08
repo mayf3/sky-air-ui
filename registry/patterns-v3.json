@@ -2,7 +2,7 @@
   "schemaVersion": "mayf3-pattern-registry-v3",
   "version": "3.0.0-draft",
   "status": "preview",
-  "note": "V3 patterns are implemented as HTML/CSS preview surfaces and Playwright-checked; they are not yet a published React package. Do not treat preview as stable.",
+  "note": "V3 includes HTML/CSS previews and native Web Components. Native entries include script and stylesheet paths; browser checks are linked per entry. V3 is a preview.",
   "source": {
     "foundation": "src/v3/foundation.css",
     "tokens": "src/v3/tokens.json",
@@ -89,6 +89,39 @@
       "anatomy": ["tags/title/meta", "sections", "disclosure", "sticky actions"],
       "states": ["empty", "normal", "confirmed", "blocked"],
       "evidence": ["ASO A", "ASO C"]
+    },
+    {
+      "name": "TraceInspector",
+      "status": "preview",
+      "purpose": "Inspect one recorded execution and the evidence for its selected step",
+      "element": "mf3-trace-inspector",
+      "script": "src/v3/patterns/trace-inspector.js",
+      "stylesheet": "src/v3/patterns/trace-inspector.css",
+      "anatomy": ["record list", "step selector", "evidence panel"],
+      "states": ["normal", "empty", "failed", "blocked", "unknown"],
+      "evidence": ["docs/trace-inspector.html", "tests/interactive-previews.html"]
+    },
+    {
+      "name": "CapacityMeter",
+      "status": "preview",
+      "purpose": "Compare categorized usage with total capacity and inspect one category",
+      "element": "mf3-capacity-meter",
+      "script": "src/v3/patterns/capacity-meter.js",
+      "stylesheet": "src/v3/patterns/assets.css",
+      "anatomy": ["usage summary", "segmented bar", "interactive category key"],
+      "states": ["normal", "empty", "over capacity"],
+      "evidence": ["docs/asset-selection.html", "tests/interactive-previews.html"]
+    },
+    {
+      "name": "AssetSelection",
+      "status": "preview",
+      "purpose": "Filter, select, total and reversibly remove items from a local working list",
+      "element": "mf3-asset-selection",
+      "script": "src/v3/patterns/asset-selection.js",
+      "stylesheet": "src/v3/patterns/assets.css",
+      "anatomy": ["filter", "select all", "asset rows", "selection summary", "remove and undo"],
+      "states": ["empty", "partially selected", "all visible selected", "removed", "restored"],
+      "evidence": ["docs/asset-selection.html", "tests/interactive-previews.html"]
     }
   ],
   "notYetImplemented": [

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>素材清单 · Mayf3 视觉系统</title>
+  <link rel="stylesheet" href="../src/v3/foundation.css">
+  <link rel="stylesheet" href="../src/v3/patterns/assets.css">
+  <script defer src="../src/v3/patterns/capacity-meter.js"></script>
+  <script defer src="../src/v3/patterns/asset-selection.js"></script>
+  <style>
+    body { margin: 0; }
+    .asset-page {
+      max-inline-size: 54rem;
+      margin-inline: auto;
+      padding: var(--mf-space-6) clamp(var(--mf-space-4), 4vw, var(--mf-space-10)) var(--mf-space-10);
+    }
+    .asset-page header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--mf-space-3);
+      border-block-end: 1px solid var(--mf-line);
+      padding-block-end: var(--mf-space-4);
+    }
+    .asset-page h1 { margin-block: var(--mf-space-8) var(--mf-space-2); }
+    .asset-page .asset-panel {
+      margin-block-start: var(--mf-space-5);
+      padding: clamp(var(--mf-space-4), 3vw, var(--mf-space-8));
+      background: var(--mf-surface-default);
+      border: 1px solid var(--mf-line);
+      border-radius: var(--mf-radius-panel);
+    }
+    .asset-page h2 { margin-block-end: var(--mf-space-4); }
+  </style>
+</head>
+<body class="mf3">
+  <main class="asset-page">
+    <header>
+      <a href="./ui-elements-showcase.html">← 组件展示页</a>
+      <button type="button" class="mf3-btn mf3-btn-secondary mf3-btn-sm" id="appearance">切换到深色</button>
+    </header>
+    <h1 class="mf3-display">素材清单</h1>
+    <p class="mf3-lead">勾选素材查看合计大小。移出和撤销会更新本页示例，磁盘文件不受影响。</p>
+    <section class="asset-panel" aria-labelledby="capacity-heading">
+      <h2 class="mf3-h2" id="capacity-heading">工作区容量</h2>
+      <mf3-capacity-meter id="capacity"></mf3-capacity-meter>
+    </section>
+    <section class="asset-panel" aria-labelledby="assets-heading">
+      <h2 class="mf3-h2" id="assets-heading">工作区文件</h2>
+      <mf3-asset-selection id="assets"></mf3-asset-selection>
+    </section>
+  </main>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const MiB = 'MiB';
+      const items = [
+        { id: 'interview', name: '双人访谈 · 摄影机 A.mov', category: '原始素材', size: 4096 },
+        { id: 'audio', name: '访谈录音 · 主声轨.wav', category: '原始素材', size: 768 },
+        { id: 'proxy', name: '访谈审阅用代理 · 720p.mp4', category: '代理文件', size: 864 },
+        { id: 'proxy2', name: '字幕校对 · 手机上下文预览.mp4', category: '代理文件', size: 288 },
+        { id: 'render', name: '上一版导出缓存 · 时间线第 3 段', category: '渲染缓存', size: 1536 }
+      ];
+      const categories = [...new Set(items.map(item => item.category))];
+      const meter = document.getElementById('capacity');
+      function updateMeter(assets) {
+        const segments = categories.map(label => ({
+          label, amount: assets.filter(item => item.category === label).reduce((sum, item) => sum + item.size, 0)
+        }));
+        meter.data = { capacity: 12288, unit: MiB, segments };
+      }
+      const list = document.getElementById('assets');
+      list.data = { unit: MiB, items };
+      updateMeter(items);
+      list.addEventListener('mf-assets-change', event => updateMeter(event.detail.items));
+      const appearance = document.getElementById('appearance');
+      appearance.addEventListener('click', () => {
+        const dark = document.body.dataset.theme !== 'dark';
+        document.body.dataset.theme = dark ? 'dark' : 'light';
+        appearance.textContent = dark ? '切换到浅色' : '切换到深色';
+      });
+    });
+  </script>
+</body>
+</html>

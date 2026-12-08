@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>任务执行追踪 · Mayf3 视觉组件</title>
+  <link rel="stylesheet" href="../src/v3/foundation.css">
+  <link rel="stylesheet" href="../src/v3/patterns/trace-inspector.css">
+  <script src="../src/v3/patterns/trace-inspector.js" defer></script>
+  <style>
+    body { margin: 0; }
+    .trace-demo {
+      max-inline-size: 68rem;
+      margin-inline: auto;
+      padding: var(--mf-space-6) var(--mf-space-4) var(--mf-space-10);
+    }
+    .trace-demo header.page-intro {
+      display: grid;
+      gap: var(--mf-space-2);
+      margin-block: var(--mf-space-8) var(--mf-space-5);
+    }
+  </style>
+</head>
+<body class="mf3">
+  <main class="trace-demo">
+    <a href="./ui-elements-showcase.html">← 组件展示</a>
+    <header class="page-intro">
+      <h1 class="mf3-h1">任务执行追踪</h1>
+      <p class="mf3-secondary">选择一条示例记录，查看对应步骤和回执。</p>
+    </header>
+    <mf3-trace-inspector aria-label="任务执行追踪" role="region"></mf3-trace-inspector>
+    <noscript>启用 JavaScript 可切换执行记录与步骤证据。</noscript>
+  </main>
+  <script>
+    document.querySelector("mf3-trace-inspector").records = [
+      {
+        id: "RUN-1042",
+        title: "校验第二版交付的审阅报告与三份附件",
+        status: "failed",
+        summary: "报告已生成。清单中的一份手机预览缺少回读记录，交付停在附件核对。",
+        steps: [
+          {id: "collect", title: "读取交付清单", status: "succeeded",
+            summary: "已读取审阅报告的第二版清单。",
+            evidence: [{label: "清单版本", value: "第二版"}, {label: "预计附件", value: "3 份"}]},
+          {id: "verify", title: "核对附件", status: "failed",
+            summary: "三份附件中有两份完成回读。手机预览文件缺少回读记录。",
+            evidence: [{label: "回执编号", value: "ACK-1042-02"},
+              {label: "待核实文件", value: "手机预览.html"}, {label: "已回读", value: "2 / 3"}]},
+          {id: "deliver", title: "登记交付", status: "pending",
+            summary: "等待附件核对通过后登记。"}
+        ]
+      },
+      {
+        id: "RUN-1041",
+        title: "核对组件目录的深色焦点样例",
+        status: "succeeded",
+        summary: "键盘遍历完成，六个控件均留下了焦点回执。",
+        steps: [
+          {id: "collect", title: "读取控件清单", status: "succeeded",
+            evidence: [{label: "控件数", value: "6 项"}]},
+          {id: "verify", title: "回读焦点顺序", status: "succeeded",
+            evidence: [{label: "回执编号", value: "ACK-1041-02"}, {label: "通过", value: "6 / 6"}]}
+        ]
+      },
+      {
+        id: "RUN-1040",
+        title: "等待窄屏预览的执行回执",
+        status: "unknown",
+        summary: "任务已派发，执行端尚未回传步骤。",
+        steps: []
+      }
+    ];
+  </script>
+</body>
+</html>

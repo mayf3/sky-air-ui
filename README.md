@@ -34,6 +34,18 @@ V3 不是新主题，而是一套面向 Coding Agent 的设计操作系统。发
 
 [组件展示页](docs/ui-elements-showcase.html) 和[任务列表密度对照](docs/density-comparison.html) 直接加载 V3 样式。
 
+### 可交互示例
+
+从仓库根目录打开以下 HTML 即可试用。三个示例共用 V3 主题。
+
+| 示例 | 可以验证的交互 |
+| --- | --- |
+| [配色与排版试用](docs/studio.html) | 用中文任务切换画布、主操作色、标题字体、字号与密度，查看四组文字对比度。 |
+| [任务执行追踪](docs/trace-inspector.html) | 从一条执行记录打开步骤证据，返回原记录或切换其他任务。 |
+| [素材容量与批量选择](docs/asset-selection.html) | 按分类筛选、勾选并移出示例素材，核对容量变化并撤销。 |
+
+接入已有项目时，可用 `python3 tools/sync-v3-preview.py --public <目录> --with-patterns` 复制原生 Web 组件。各组件接受宿主传入的数据，示例页可离线运行。数据格式和事件见[组件接入说明](docs/native-patterns.md)。
+
 跨产品审查入口在 `mayf3-hybrid-workbench`：`pnpm build:workbench` 后打开 `/design-review/`（Storybook story: Design Review/V3 Console）。六个候选、原版对照、1440/1024/768/390、五状态、浅深主题与独立评审结果都在同一页。
 
 ## 已接入的消费端
