@@ -14,6 +14,17 @@ Mayf3 Design Intelligence V3 reviewed the following projects at pinned commits. 
 | iBelick ui-skills (`ibelick/ui-skills`) | `49289efa4ce27c3c174f9c90731c6ce4013830eb` | MIT | DESIGN.md frontmatter concept, registry curation/digest model | 845-entry registry, site code |
 | BoardUI (`BoardUI/boardui`) | `c87984b6bb7cb691a1cd560e9ae2a75a7ffb6c89` | MIT (Pro not included) | Reference corpus for token/typography/RTL patterns | Components, Pro assets, CLI |
 
+## MotionGod interaction references
+
+MotionGod share archive (2026-12-06) supplied the following interaction references. Mayf3 implements the behaviors with native HTML, CSS and JavaScript and its own Sky Air tokens and Chinese fixtures. The source archive describes per-item provenance.
+
+| Reference | Behavior adapted |
+| --- | --- |
+| MotionGod Palette Studio and Typography Studio | Try color and type settings on the same task and inspect foreground/background contrast. |
+| [Traceflow by @murad_ux](https://x.com/murad_ux/status/2124359953851072751), reviewed through the archive’s independent offline recreation | Drill into one execution, choose a step and read the matching evidence. |
+| [Headroom by Keshav Bagaade](https://www.kshv.me/experiments/headroom) | Categorized storage usage, numeric breakdown and available space. |
+| [Clove by Keshav Bagaade](https://github.com/keshav-exe/clove/tree/17e8916cece6a1001910f88b3ed5c7ccfdb96e39) | Filter a group of items, preview the selected amount and reverse a local edit. |
+
 ## Notes
 
 - MIT/Apache-2.0 permit adaptation with attribution; this file records the source and scope.

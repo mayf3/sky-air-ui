@@ -43,6 +43,8 @@ main{min-width:0;padding:0 38px 48px}.topbar{height:68px;display:flex;align-item
 body[data-theme="dark"] .panel{box-shadow:none}
 @media(max-width:1000px){.app{grid-template-columns:185px minmax(0,1fr)}main{padding:0 24px 40px}.s3,.s4{grid-column:span 6}.s5,.s6,.s7,.s8{grid-column:span 12}}
 @media(max-width:680px){.app{display:block}aside{display:none}main{padding:0 16px 32px}.topbar{height:58px}.hero{padding:26px 0 18px;align-items:start;flex-direction:column}.hero h1{font-size:24px}.release{display:none}.s3,.s4,.s5,.s6,.s7,.s8{grid-column:span 12}.panel{padding:14px}.section{margin-top:19px}.section-head p{display:none}}
+.example-links{display:flex;flex-wrap:wrap;gap:var(--mf-space-2) var(--mf-space-5);padding-block:var(--mf-space-3);border-block:1px solid var(--mf-line)}
+.example-links a{font-size:var(--mf-text-body);padding-block:var(--mf-space-1)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style></head>
 <body class="mf3" data-theme="light">
@@ -56,6 +58,11 @@ body[data-theme="dark"] .panel{box-shadow:none}
 <main>
  <header class="topbar"><div class="crumb">Foundation　/　Components　/　<strong>Overview</strong></div><div class="topright"><button class="btn quiet sm" id="themeBtn">◐　切换外观</button><span class="avatar">MF</span></div></header>
  <section class="hero"><div><div class="kicker">DESIGN SYSTEM · FIELD NOTES 01</div><h1>让每个细节，都有存在的理由。</h1><p>从可触摸的控件，到承载复杂信息的工作区。统一视觉语法，但不把每个产品做成同一张模板。</p></div><div class="release">MAYF3 UI / PREVIEW 0.2</div></section>
+ <nav class="example-links" aria-label="交互示例">
+   <a href="./studio.html">配色与排版试用</a>
+   <a href="./trace-inspector.html">任务执行追踪</a>
+   <a href="./asset-selection.html">素材容量与批量选择</a>
+ </nav>
  <section class="section"><div class="section-head"><h2>01　操作与反馈</h2><p>Actions / tactile states</p></div><div class="grid">
   <div class="panel s7"><div class="panel-head"><b>按钮层级</b><span class="micro">BUTTON / 4 VARIANTS</span></div><div class="row"><button class="btn primary">发布更新 <span>↗</span></button><button class="btn secondary">保存草稿</button><button class="btn quiet">取消</button><button class="btn danger">删除项目</button></div><div class="row" style="margin-top:13px"><button class="btn primary sm">Small</button><button class="btn primary">Default</button><button class="btn primary lg">Large</button><button class="btn secondary" disabled>Disabled</button></div></div>
   <div class="panel s5"><div class="panel-head"><b>状态标签</b><span class="micro">STATUS / SEMANTIC</span></div><div class="row"><span class="pill ok">已完成</span><span class="pill info">执行中</span><span class="pill wait">待确认</span><span class="pill bad">失败</span></div><p class="micro" style="margin:15px 0 0">状态用色克制、含义明确，不依赖颜色单独传达信息。</p></div>

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Sync the V3 preview foundation into a consumer's static directory.
 
-This mirrors the release discipline at preview scale: copy only the generated
-foundation + token source, write a lock with hashes, refuse to overwrite a
+This mirrors the release discipline at preview scale: copy the foundation, token source
+and any opted-in native patterns, write a lock with hashes, refuse to overwrite a
 changed copy unless --force, and support --check.
 
 Usage:
-  python3 tools/sync-v3-preview.py --public <consumer>/public [--check] [--force]
+  python3 tools/sync-v3-preview.py --public <consumer>/public [--with-patterns] [--check] [--force]
 
 The script never touches product entrypoints or business code.
 """
@@ -46,29 +46,41 @@ def main() -> int:
     parser.add_argument("--public", required=True, help="consumer static/public directory")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--with-patterns", action="store_true",
+                        help="include native V3 pattern scripts and styles")
     args = parser.parse_args()
 
     public = Path(args.public).expanduser().resolve()
     target = public / "v3"
     lock_path = target / "lock.json"
 
+    current = json.loads(lock_path.read_text()) if lock_path.is_file() else {}
+    locked_files = current.get("files", {})
+    sources = dict(SOURCE)
+    if args.with_patterns or any(name.startswith("patterns/") for name in locked_files):
+        folder = ROOT / "src" / "v3" / "patterns"
+        for path in sorted(folder.iterdir()):
+            if path.is_file() and path.suffix in {".js", ".css"}:
+                sources[f"patterns/{path.name}"] = path
+
     manifest = {
         "schemaVersion": "mayf3-v3-preview-lock-v1",
         "version": VERSION,
         "sourceCommit": source_commit(),
-        "files": {name: {"sha256": sha256(p), "bytes": p.stat().st_size} for name, p in SOURCE.items()},
+        "files": {name: {"sha256": sha256(p), "bytes": p.stat().st_size} for name, p in sources.items()},
     }
 
     if args.check:
         if not lock_path.exists():
             print("MISSING lock", file=sys.stderr)
             return 1
-        current = json.loads(lock_path.read_text())
         problems = []
         if current.get("version") != VERSION:
             problems.append(f"version {current.get('version')} != {VERSION}")
         for name, meta in manifest["files"].items():
             path = target / name
+            if locked_files.get(name) != meta:
+                problems.append(f"lock mismatch {name}")
             if not path.exists():
                 problems.append(f"missing {name}")
             elif sha256(path) != meta["sha256"]:
@@ -80,7 +92,7 @@ def main() -> int:
         return 0
 
     target.mkdir(parents=True, exist_ok=True)
-    for name, src in SOURCE.items():
+    for name, src in sources.items():
         dst = target / name
         if dst.exists() and sha256(dst) != sha256(src) and not args.force:
             print(
@@ -89,6 +101,9 @@ def main() -> int:
                 file=sys.stderr,
             )
             return 1
+    for name, src in sources.items():
+        dst = target / name
+        dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, dst)
 
     lock_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
