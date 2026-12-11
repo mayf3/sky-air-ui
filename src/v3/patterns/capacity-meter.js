@@ -46,7 +46,9 @@
       summary.className = 'mf3-capacity-summary';
       const total = document.createElement('strong');
       total.textContent = amount(used);
-      summary.append(total, ' 已用 / 总量 ' + amount(capacity));
+      const limit = document.createElement('span');
+      limit.textContent = '已用 / 总量 ' + amount(capacity);
+      summary.append(total, ' ', limit);
 
       const bar = document.createElement('div');
       bar.className = 'mf3-capacity-track';
@@ -66,7 +68,9 @@
         button.type = 'button';
         button.dataset.category = entry.label;
         button.className = 'mf3-capacity-key';
-        button.append(swatch, entry.label + ' · ' + amount(entry.amount));
+        const count = document.createElement('span');
+        count.textContent = amount(entry.amount);
+        button.append(swatch, entry.label, count);
         button.addEventListener('click', () => {
           this.#activeLabel = this.#activeLabel === entry.label ? null : entry.label;
           this.#highlight();
@@ -77,9 +81,10 @@
       }
       const remaining = document.createElement('li');
       remaining.className = 'mf3-capacity-available';
-      remaining.textContent = used > capacity
-        ? '超出容量 ' + amount(used - capacity)
-        : '可用 ' + amount(capacity - used);
+      const amountLeft = document.createElement('span');
+      amountLeft.textContent = amount(Math.abs(capacity - used));
+      remaining.append(used > capacity ? '超出容量' : '可用', amountLeft);
+      remaining.classList.toggle('is-over', used > capacity);
       legend.append(remaining);
       this.replaceChildren(summary, bar, legend);
       this.#highlight();

@@ -13,6 +13,11 @@
     #history = [];
     #filter = '';
     #refs;
+    #toolbarSize = new ResizeObserver(([entry]) => {
+      // Keep keyboard focus visible below a wrapping, sticky toolbar.
+      const height = entry.borderBoxSize[0].blockSize;
+      this.style.setProperty('--mf-assets-toolbar-size', height + 'px');
+    });
 
     set data({ unit = 'MB', items }) {
       if (!Array.isArray(items)) throw new TypeError('Expected a list of assets.');
@@ -39,34 +44,46 @@
       }
     }
 
+    disconnectedCallback() {
+      this.#toolbarSize.disconnect();
+    }
+
     connectedCallback() {
-      if (this.#refs) return;
+      if (this.#refs) {
+        this.#toolbarSize.observe(this.#refs.tools);
+        return;
+      }
       if (Object.hasOwn(this, 'data')) {
         const initial = this.data;
         delete this.data;
         this.data = initial;
       }
       this.innerHTML = `
-        <div class="mf3-assets-tools">
-          <label>分类 <select class="mf3-select" data-part="filter"></select></label>
-          <label class="mf3-assets-all"><input type="checkbox" data-part="all"> 全选当前列表</label>
+        <div class="mf3-assets-tools" data-part="tools">
+          <div class="mf3-assets-filters">
+            <label class="mf3-assets-all"><input type="checkbox" data-part="all"> 全选当前列表</label>
+            <select class="mf3-select" data-part="filter" aria-label="分类"></select>
+          </div>
+          <div class="mf3-assets-actions">
+            <span data-part="summary" role="status"></span>
+            <button class="mf3-btn mf3-btn-quiet" data-part="undo" type="button">撤销移出</button>
+            <button class="mf3-btn mf3-btn-primary" data-part="remove" type="button">移出清单</button>
+          </div>
         </div>
+        <p class="mf3-assets-message" data-part="status" role="status"></p>
         <ul class="mf3-assets-list" data-part="rows"></ul>
-        <p class="mf3-assets-empty" data-part="empty" hidden>当前分类没有素材。</p>
-        <div class="mf3-assets-actions">
-          <span data-part="summary" role="status"></span>
-          <button class="mf3-btn mf3-btn-primary" data-part="remove" type="button">移出清单</button>
-          <button class="mf3-btn mf3-btn-secondary" data-part="undo" type="button">撤销移出</button>
-        </div>
-        <p class="mf3-assets-message" data-part="status" role="status"></p>`;
+        <p class="mf3-assets-empty" data-part="empty" hidden>当前分类没有素材。</p>`;
       this.#refs = Object.fromEntries([...this.querySelectorAll('[data-part]')].map(el => [el.dataset.part, el]));
+      this.#toolbarSize.observe(this.#refs.tools);
       const { filter, all, remove, undo } = this.#refs;
       filter.addEventListener('change', () => {
         this.#filter = filter.value;
+        this.#refs.status.textContent = '';
         this.#selected.clear();
         this.#refresh();
       });
       all.addEventListener('change', () => {
+        this.#refs.status.textContent = '';
         this.#selected = new Set(all.checked ? this.#visible().map(item => item.id) : []);
         this.#refresh();
       });
@@ -98,6 +115,7 @@
         const category = document.createElement('small');
         category.textContent = item.category;
         const info = document.createElement('span');
+        info.className = 'mf3-asset-info';
         info.append(name, category);
         const size = document.createElement('span');
         size.className = 'mf3-asset-size';
@@ -105,6 +123,7 @@
         label.append(box, info, size);
         row.append(label);
         box.addEventListener('change', () => {
+          this.#refs.status.textContent = '';
           if (box.checked) this.#selected.add(item.id);
           else this.#selected.delete(item.id);
           this.#updateActions(visible);
@@ -113,6 +132,7 @@
       }
       rows.replaceChildren(fragment);
       empty.hidden = visible.length !== 0;
+      empty.textContent = this.#filter ? '当前分类没有素材，可切换分类查看。' : '清单中暂时没有素材。';
       this.#updateActions(visible);
     }
 
@@ -123,7 +143,9 @@
       all.disabled = visible.length === 0;
       all.checked = count > 0 && count === visible.length;
       all.indeterminate = count > 0 && count < visible.length;
-      summary.textContent = '已选 ' + count + ' 项 · ' + size.toLocaleString('zh-CN') + ' ' + this.#unit;
+      summary.textContent = count
+        ? '已选 ' + count + ' 项 · ' + size.toLocaleString('zh-CN') + ' ' + this.#unit
+        : '共 ' + visible.length + ' 项';
       remove.disabled = count === 0;
       undo.disabled = this.#history.length === 0;
     }

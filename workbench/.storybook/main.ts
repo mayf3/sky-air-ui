@@ -13,6 +13,10 @@ const config: StorybookConfig = {
     // without a rebuild of @mayf3/ui-react/dist. Object keys keep insertion
     // order, so the more specific styles.css alias comes first.
     config.resolve.alias = {
+      "@mayf3/ui-react/sky-air.css": new URL(
+        "../../packages/react/src/sky-air.css",
+        import.meta.url,
+      ).pathname,
       "@mayf3/ui-react/styles.css": new URL(
         "../../packages/react/src/styles.css",
         import.meta.url,

@@ -119,6 +119,12 @@
     if (event.target === accentPicker) edits[theme.value].accent = accentPicker.value;
     applySettings();
   });
+  // Keep the native reset inside the click handler. Otherwise the reset
+  // microtask can read the old select values before the browser restores them.
+  document.querySelector('button[form="settings"][type="reset"]').addEventListener("click", event => {
+    event.preventDefault();
+    form.reset();
+  });
   form.addEventListener("reset", () => {
     edits.light = {};
     edits.dark = {};

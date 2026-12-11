@@ -36,8 +36,9 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
-    "./styles.css": "./src/styles.css"
+    "./styles.css": "./src/styles.css",
+    "./sky-air.css": "./src/sky-air.css"
   },
-  "files": ["dist", "src/styles.css"],
+  "files": ["dist", "src/styles.css", "src/sky-air.css"],
   "license": "MIT"
 }

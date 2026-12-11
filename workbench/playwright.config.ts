@@ -8,6 +8,10 @@ export default defineConfig({
   retries: 0,
   timeout: 60_000,
   use: {
+    // Optional local Chrome fallback matching the headless shell raster path.
+    ...(process.env.MF_CHROME === "1"
+      ? { channel: "chrome", launchOptions: { args: ["--disable-gpu"] } }
+      : {}),
     baseURL: "http://127.0.0.1:4173",
     caret: "hide",
     screenshot: "off",
@@ -22,7 +26,7 @@ export default defineConfig({
     },
   },
   webServer: {
-    command: "npx http-server storybook-static -p 4173 --silent",
+    command: "http-server storybook-static -a 127.0.0.1 -p 4173 --silent",
     url: "http://127.0.0.1:4173/iframe.html",
     reuseExistingServer: true,
     timeout: 60_000,

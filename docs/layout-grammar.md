@@ -1,24 +1,24 @@
 # Mayf3 Layout Grammar
 
-Status: **Draft for design acceptance** · Version 3.0.0-draft
+Status: **Draft for design acceptance** · Version 3.2.0-preview.1
 Companion to `docs/product-archetypes.md`. This file defines the reusable spatial language; it does not define page templates.
 
 ---
 
 ## 0. 基本单位
 
-- **间距网格**：4px。只用 `4 8 12 16 20 24 32 40 56 72`。
+- **间距网格**：4px。按 `--mf-space-*` 取值，细节可用 2px、6px。
 - **间距语义**：
   - `gap-inline: 8`（图标与文字、状态点与标签）
   - `gap-group: 12`（同一组内的行、字段）
   - `gap-section: 32`（区块之间）
   - `gap-page: 56–72`（页面主区块之间）
-- **圆角**：`2`（规则线/标签）、`4`（控件）、`6`（面板）、`10`（模态）。不使用胶囊（999）作为默认按钮。
+- **圆角**：`2`（规则线）、`8`（控件）、`12`（面板）、`16`（模态）。不使用胶囊（999）作为默认按钮。
 - **描边**：1px；只用于控件边界、可点击整块对象、浮层。分隔线 1px，颜色低于边框。
 - **阴影**：只有两级——
   - `shadow-float: 0 8px 24px rgba(20,24,21,.08), 0 1px 2px rgba(20,24,21,.06)`
   - `shadow-modal: 0 24px 64px rgba(20,24,21,.18)`
-- **层级**：`z-base 0 / z-sticky 100 / z-dropdown 200 / z-overlay 300 / z-modal 400 / z-toast 500`。
+- **层级**：`z-sticky 100 / z-toast 500 / z-modal 600 / z-dropdown 610`。
 - **内容宽度**：阅读 60–72ch；工作台主列不限宽但需有最大 1440–1600 容器；表单 520–640；检查器 320–420。
 
 ---
@@ -144,18 +144,18 @@ EP59                                   [状态: 待审批]
 
 ## 6. 表格（Matrix / Ledger）
 
-- 表头 11–12px，次级色，`text-transform` 不强制大写。
+- 表头 12px，次级色，`text-transform` 不强制大写。
 - 行高 44–52；单元格 padding 12 16。
 - 状态列：文字 + 6px 点；证据列：`已回读 / 未验证 / 未知`。
 - 表格不外包卡片；用通栏 + 1px 上下线。
-- 窄屏：转为定义列表，每行一张“行卡”（仅此处允许卡片），字段纵向排列。
+- 窄屏优先保留可读的短表，列数过多时转为定义列表，保留状态和进度。
 
 ---
 
 ## 7. 表单
 
 - 标签在输入上方，13px，500；必填用 `*` + `aria-required`。
-- 输入高 36–40；边框 1px；focus 2px ring；错误文字在下方 12px。
+- 输入框默认高 40px，边框 1px，焦点环 2px，下方错误文字 13px。
 - 一行最多 3 个字段；主表单宽度 520–640。
 - 主提交与取消同一行，主在右；危险操作不在同一行。
 
@@ -165,13 +165,13 @@ EP59                                   [状态: 待审批]
 
 | 层级 | 用途 | 视觉 |
 |---|---|---|
-| Primary | 当前范围唯一主操作 | 实心品牌色，1px 同色边，白字 |
-| Secondary | 次要但明确 | 透明底 + 1px 边 |
+| Primary | 当前范围唯一主操作 | 实心品牌色，1px 同色边，反色文字 |
+| Secondary | 次要但明确 | 默认面 + 1px 边 |
 | Quiet | 低优先/行内 | 纯文字，hover 浅底 |
-| Danger | 不可逆/高风险 | 透明底 + 危险色文字/边；确认后实心 |
+| Danger | 不可逆/高风险 | 透明底 + 危险色文字和描边，确认时保留危险语义 |
 
-- 高度：32（compact）/ 36（default）/ 40（comfortable）。
-- 圆角 4；字重 500–600；字号 13–14。
+- 高度使用 `--mf-control-sm/md/lg`，依次为 32、40、48px，窄屏最小 40px。
+- 圆角 8px，字重 500–600，字号 13–14px。
 - 同屏实心按钮 ≤ 1/操作范围；跨区域各 1 个可以。
 - 图标按钮必须有 `aria-label` + tooltip；图标 16px，描边 1.5。
 
@@ -225,7 +225,7 @@ EP59                                   [状态: 待审批]
 | 1200–1439 | 三分区，rail 收窄 200–240，inspector 360 |
 | 1024–1199 | inspector 变抽屉；rail 图标+文字 |
 | 768–1023 | rail 折叠为顶部标签；主列单列；矩阵转行卡 |
-| <768 | 单列；动作条吸底并预留 safe-area；表格转定义列表；字号不缩小到 11 以下 |
+| <768 | 单列；动作条吸底并预留 safe-area；复杂表格转定义列表；字号不缩小到 12 以下 |
 
 **不得**通过缩小字号来适配窄屏；通过重排、折叠、横向滚动（带提示）解决。
 
@@ -258,25 +258,27 @@ EP59                                   [状态: 待审批]
 
 | 语义 | Token | 亮色 | 暗色 |
 |---|---|---|---|
-| 画布 | `--mf-surface-canvas` | `#EEF7FF` | `#141715` |
-| 默认面 | `--mf-surface-default` | `#FFFFFF` | `#1B201D` |
-| 抬升面 | `--mf-surface-raised` | `#FFFFFF` | `#232925` |
-| 凹陷面 | `--mf-surface-sunken` | `#E8F0FA` | `#101312` |
-| 悬停 | `--mf-surface-hover` | `rgba(11, 95, 186, 0.06)` | `rgba(233,230,222,.07)` |
-| 选中 | `--mf-surface-selected` | `#E4F3FF` | `#26332A` |
-| 主文字 | `--mf-text-primary` | `#142B49` | `#E9E6DE` |
-| 次文字 | `--mf-text-secondary` | `#405976` | `#B4B3AA` |
-| 弱文字 | `--mf-text-muted` | `#526B86` | `#A3A69E` |
-| 线 | `--mf-line` | `#D4E1F0` | `rgba(233,230,222,.14)` |
-| 强线 | `--mf-line-strong` | `#778BA4` | `rgba(233,230,222,.30)` |
-| 品牌 | `--mf-accent` | `#0B5FBA` | `#9DB49F` |
-| 品牌深 | `--mf-accent-strong` | `#064F9F` | `#B7C9B7` |
-| 品牌浅底 | `--mf-accent-soft` | `#E4F3FF` | `#26332A` |
-| 注意 | `--mf-attention` | `#98532D` | `#D08A6A` |
-| 成功 | `--mf-success` | `#21654B` | `#7FAE92` |
-| 警告 | `--mf-warning` | `#795015` | `#C9A45E` |
-| 危险 | `--mf-danger` | `#A13B48` | `#D08A84` |
-| 信息 | `--mf-info` | `#225C99` | `#8FB0BD` |
+| 画布 | `--mf-surface-canvas` | `#eef7ff` | `#0d131f` |
+| 默认面 | `--mf-surface-default` | `#ffffff` | `#131b29` |
+| 抬升面 | `--mf-surface-raised` | `#ffffff` | `#1a2434` |
+| 凹陷面 | `--mf-surface-sunken` | `#edf1f7` | `#0b101b` |
+| 悬停 | `--mf-surface-hover` | `rgba(34, 89, 209, 0.055)` | `rgba(157, 190, 255, 0.09)` |
+| 选中 | `--mf-surface-selected` | `#e8f0ff` | `#1f355a` |
+| 主文字 | `--mf-text-primary` | `#152239` | `#eef3fc` |
+| 次文字 | `--mf-text-secondary` | `#45546c` | `#c2cedf` |
+| 弱文字 | `--mf-text-muted` | `#5e6c80` | `#9eaec6` |
+| 线 | `--mf-line` | `#e0e6ee` | `#2b374c` |
+| 强线 | `--mf-line-strong` | `#8291a6` | `#7385a0` |
+| 品牌 | `--mf-accent` | `#205bd7` | `#91b7ff` |
+| 品牌深 | `--mf-accent-strong` | `#1749b3` | `#b6d1ff` |
+| 品牌浅底 | `--mf-accent-soft` | `#e8f0ff` | `#1f355a` |
+| 注意 | `--mf-attention` | `#9a4b22` | `#ffbb8e` |
+| 成功 | `--mf-success` | `#10734e` | `#76dbad` |
+| 警告 | `--mf-warning` | `#92530a` | `#f6c36c` |
+| 危险 | `--mf-danger` | `#b82d44` | `#ff9fb2` |
+| 信息 | `--mf-info` | `#1b57b5` | `#92bcff` |
+| 待核实 | `--mf-unknown` | `#4d6176` | `#c1ccde` |
+| 次要控件边界 | `--mf-control-border` | `#c7d1df` | `#50607b` |
 
 字体：
 

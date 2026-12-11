@@ -1,139 +1,213 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mayf3 UI Foundation — Refined Element Gallery</title>
-<link rel="stylesheet" href="../src/v3/foundation.css">
-<style>
-body.mf3 {
-  --r: 10px;
-  --font: Inter, "SF Pro Display", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
-  --sidebar: var(--mf-surface-inverse);
-  --sidebar-ink: var(--mf-text-inverse);
-  --sidebar-muted: color-mix(in srgb, var(--sidebar-ink) 72%, var(--sidebar));
-  --sidebar-mark: color-mix(in srgb, var(--mf-accent) 40%, var(--sidebar-ink));
-  font: 14px/1.55 var(--font);
-}
-body[data-theme="dark"] {
-  --sidebar: var(--mf-surface-sunken);
-  --sidebar-ink: var(--mf-text-primary);
-}
-*{box-sizing:border-box}body{margin:0;background:var(--mf-surface-canvas);color:var(--mf-text-primary);font:14px/1.55 var(--font);letter-spacing:-.01em}button,input,select,textarea{font:inherit}button{cursor:pointer}
-.app{max-width:1500px;min-height:100vh;margin:auto;display:grid;grid-template-columns:220px minmax(0,1fr);background:var(--mf-surface-canvas)}
-aside{background:var(--sidebar);color:var(--sidebar-ink);padding:25px 16px;display:flex;flex-direction:column;gap:28px}
-.logo{display:flex;align-items:center;gap:11px;padding:0 8px}.logo-mark{width:33px;height:33px;border-radius:10px;background:var(--sidebar-mark);display:grid;place-items:center;color:var(--sidebar);font-weight:800;font-size:16px;box-shadow:inset 0 1px #ffffff70,0 4px 12px #081a1e66}.logo b{font-size:13px;letter-spacing:.02em}.logo small{display:block;color:var(--sidebar-muted);font-size:9px;letter-spacing:.16em;margin-top:2px}
-.nav-label{padding:0 10px;color:var(--sidebar-muted);font-size:9px;font-weight:700;letter-spacing:.15em;margin-bottom:8px}.nav{display:grid;gap:4px}.nav button{display:flex;align-items:center;gap:11px;width:100%;border:0;border-radius:7px;padding:10px;color:var(--sidebar-muted);background:transparent;text-align:left;font-size:12px;transition:.18s}.nav button .ico{width:18px;text-align:center;font-size:14px;opacity:.8}.nav button:hover{background:#ffffff0d;color:var(--sidebar-ink)}.nav button.active{background:color-mix(in srgb,var(--sidebar-ink) 12%,transparent);color:var(--sidebar-ink);box-shadow:inset 2px 0 var(--sidebar-mark)}.side-bottom{margin-top:auto;border-top:1px solid #ffffff18;padding:16px 8px 0;color:var(--sidebar-muted);font-size:10px;line-height:1.6}
-main{min-width:0;padding:0 38px 48px}.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--mf-line);gap:16px}.crumb{color:var(--mf-text-muted);font-size:11px}.crumb strong{color:var(--mf-text-primary);font-weight:600}.topright{display:flex;align-items:center;gap:10px}.avatar{width:28px;height:28px;border-radius:50%;background:var(--mf-accent-soft);color:var(--mf-accent-strong);display:grid;place-items:center;font-size:10px;font-weight:700}
-.hero{padding:35px 0 24px;display:flex;justify-content:space-between;align-items:end;gap:20px}.kicker{font-size:9px;color:var(--mf-accent);font-weight:750;letter-spacing:.17em;text-transform:uppercase}.hero h1{font-size:28px;letter-spacing:-.045em;line-height:1.18;margin:9px 0 8px;font-weight:660}.hero p{color:var(--mf-text-muted);font-size:12px;margin:0;max-width:600px}.release{border:1px solid var(--mf-line);border-radius:6px;padding:7px 10px;color:var(--mf-text-muted);font:9px ui-monospace,monospace;letter-spacing:.04em;white-space:nowrap}
-.section{margin-top:22px}.section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}.section-head h2{font-size:12px;font-weight:700;margin:0;letter-spacing:.01em}.section-head p{font-size:10px;color:var(--mf-text-muted);margin:0}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}.panel{background:var(--mf-surface-default);border:1px solid var(--mf-line);border-radius:var(--r);padding:17px;min-width:0;box-shadow:0 2px 5px #243c4205}.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.panel-head b{font-size:11px;font-weight:680}.micro{font-size:9px;color:var(--mf-text-muted);letter-spacing:.04em}
-.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.stack{display:grid;gap:11px}button.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:35px;padding:0 13px;border-radius:7px;border:1px solid transparent;font-size:11px;font-weight:620;transition:transform .18s cubic-bezier(.2,.8,.2,1),background .16s,border-color .16s,box-shadow .16s;overflow:hidden}.btn:active{transform:scale(.975)}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--mf-accent);outline-offset:2px}.btn.primary{color:var(--mf-text-inverse);background:var(--mf-accent);border-color:var(--mf-accent)}.btn.primary:hover{background:var(--mf-accent-strong);border-color:var(--mf-accent-strong)}.btn.secondary{color:var(--mf-text-secondary);background:var(--mf-surface-raised);border-color:var(--mf-line-strong);box-shadow:0 1px 2px #243c4209}.btn.secondary:hover{background:var(--mf-surface-hover);border-color:var(--mf-line-strong)}.btn.quiet{color:var(--mf-text-secondary);background:transparent}.btn.quiet:hover{background:var(--mf-surface-hover);color:var(--mf-text-primary)}.btn.danger{color:var(--mf-danger);background:var(--mf-surface-raised);border-color:var(--mf-danger-soft)}.btn.sm{min-height:28px;padding:0 9px;font-size:10px}.btn.lg{min-height:42px;padding:0 17px;font-size:12px}.btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
-.field{display:grid;gap:5px}.field label{font-size:10px;font-weight:650;color:var(--mf-text-secondary)}.field input,.field select,.field textarea{width:100%;min-height:36px;border:1px solid var(--mf-line-strong);border-radius:7px;padding:8px 10px;background:var(--mf-surface-raised);color:var(--mf-text-primary);font-size:11px;outline:none;transition:border .15s,box-shadow .15s}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--mf-accent);box-shadow:0 0 0 3px var(--mf-accent-soft)}.field input::placeholder,.field textarea::placeholder{color:var(--mf-text-muted)}.field .help{font-size:9px;color:var(--mf-text-muted)}.field.invalid input{border-color:var(--mf-danger)}.field.invalid .help{color:var(--mf-danger)}
-.switch{width:34px;height:19px;border:0;border-radius:20px;background:var(--mf-line-strong);padding:2px;transition:.2s}.switch:before{content:"";display:block;width:15px;height:15px;border-radius:50%;background:var(--mf-text-inverse);box-shadow:0 1px 3px #10282b38;transition:.2s}.switch[aria-checked=true]{background:var(--mf-accent)}.switch[aria-checked=true]:before{transform:translateX(15px)}
-.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:5px;font-size:9px;font-weight:650;background:var(--mf-unknown-soft);color:var(--mf-unknown)}.pill:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.75}.ok{background:var(--mf-success-soft);color:var(--mf-success)}.wait{background:var(--mf-warning-soft);color:var(--mf-warning)}.bad{background:var(--mf-danger-soft);color:var(--mf-danger)}.info{background:var(--mf-info-soft);color:var(--mf-info)}
-.swatch{flex:1;height:44px;border-radius:7px;border:1px solid var(--mf-line)}
-.compare-density{display:inline-block;margin-top:8px;font-size:11px}.tabs{display:flex;gap:3px;border-bottom:1px solid var(--mf-line);position:relative}.tabs button{border:0;background:none;color:var(--mf-text-muted);font-size:10px;padding:8px 11px 10px;position:relative}.tabs button[aria-pressed="true"]{background:var(--mf-surface-selected);color:var(--mf-accent-strong);font-weight:700}.tabs button[aria-pressed="true"]:after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;border-radius:2px;background:var(--mf-accent)}
-.stat .label{font-size:9px;color:var(--mf-text-muted)}.stat .value{font-size:25px;letter-spacing:-.05em;font-weight:680;margin:5px 0 2px}.stat .delta{font-size:9px;color:var(--mf-success)}.spark{height:35px;display:flex;align-items:end;gap:4px;margin-top:9px}.spark i{flex:1;border-radius:3px 3px 1px 1px;background:var(--mf-accent-soft)}.spark i:nth-child(3n){background:var(--mf-accent)}
-.progress{height:5px;border-radius:9px;background:var(--mf-surface-sunken);overflow:hidden}.progress i{display:block;height:100%;background:var(--mf-accent);border-radius:9px}
-.table[data-density="compact"]{--row-padding:var(--mf-space-2)}
-.table[data-density="comfortable"]{--row-padding:var(--mf-space-3)}
-.table[data-density="spacious"]{--row-padding:var(--mf-space-5)}
-.table{width:100%;border-collapse:collapse;font-size:10px}.table th{text-align:left;padding:8px 8px;color:var(--mf-text-muted);font-size:8px;letter-spacing:.1em;font-weight:700;border-bottom:1px solid var(--mf-line)}.table td{padding:var(--row-padding) 8px;border-bottom:1px solid var(--mf-line)}.table tr:last-child td{border:0}.task{display:flex;align-items:center;gap:8px}.taskmark{width:25px;height:25px;border-radius:7px;background:var(--mf-accent-soft);color:var(--mf-accent-strong);display:grid;place-items:center;font-size:10px}.owner{display:flex;align-items:center;gap:6px;color:var(--mf-text-secondary)}.miniavatar{width:19px;height:19px;border-radius:50%;background:var(--mf-accent-soft);display:grid;place-items:center;color:var(--mf-accent-strong);font-size:8px}
-.toast{position:fixed;right:24px;bottom:24px;padding:11px 15px;border:1px solid var(--mf-line-strong);background:var(--mf-surface-inverse);color:var(--mf-text-inverse);border-radius:9px;box-shadow:var(--mf-shadow-float);font-size:11px;opacity:0;transform:translateY(8px);transition:.22s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
-.modalback{position:fixed;inset:0;background:#14282d70;display:none;place-items:center;padding:20px}.modalback.open{display:grid}.modal{width:min(390px,100%);padding:22px;border-radius:13px;background:var(--mf-surface-raised);box-shadow:0 24px 70px #10252a42}.modal h3{font-size:16px;margin:0 0 6px}.modal p{font-size:11px;color:var(--mf-text-muted);margin:0 0 18px}
-body[data-theme="dark"] .panel{box-shadow:none}
-@media(max-width:1000px){.app{grid-template-columns:185px minmax(0,1fr)}main{padding:0 24px 40px}.s3,.s4{grid-column:span 6}.s5,.s6,.s7,.s8{grid-column:span 12}}
-@media(max-width:680px){.app{display:block}aside{display:none}main{padding:0 16px 32px}.topbar{height:58px}.hero{padding:26px 0 18px;align-items:start;flex-direction:column}.hero h1{font-size:24px}.release{display:none}.s3,.s4,.s5,.s6,.s7,.s8{grid-column:span 12}.panel{padding:14px}.section{margin-top:19px}.section-head p{display:none}}
-.example-links{display:flex;flex-wrap:wrap;gap:var(--mf-space-2) var(--mf-space-5);padding-block:var(--mf-space-3);border-block:1px solid var(--mf-line)}
-.example-links a{font-size:var(--mf-text-body);padding-block:var(--mf-space-1)}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-</style></head>
-<body class="mf3" data-theme="light">
-<div class="app">
-<aside>
- <div class="logo"><div class="logo-mark">M</div><div><b>mayf3 / studio</b><small>DESIGN FOUNDATION</small></div></div>
- <div><div class="nav-label">WORKSPACE</div><nav class="nav"><button class="active"><span class="ico">◫</span>组件总览</button><button><span class="ico">⌘</span>基础元素</button><button><span class="ico">▤</span>复合模式</button><button><span class="ico">◈</span>视觉主题</button></nav></div>
- <div><div class="nav-label">LIBRARY</div><nav class="nav"><button><span class="ico">Aa</span>字体与排版</button><button><span class="ico">◉</span>颜色与材质</button><button><span class="ico">↗</span>动效与状态</button></nav></div>
- <div class="side-bottom">FOUNDATION / 0.2 EXPLORATION<br>Shared quality. Distinct products.</div>
-</aside>
-<main>
- <header class="topbar"><div class="crumb">Foundation　/　Components　/　<strong>Overview</strong></div><div class="topright"><button class="btn quiet sm" id="themeBtn">◐　切换外观</button><span class="avatar">MF</span></div></header>
- <section class="hero"><div><div class="kicker">DESIGN SYSTEM · FIELD NOTES 01</div><h1>让每个细节，都有存在的理由。</h1><p>从可触摸的控件，到承载复杂信息的工作区。统一视觉语法，但不把每个产品做成同一张模板。</p></div><div class="release">MAYF3 UI / PREVIEW 0.2</div></section>
- <nav class="example-links" aria-label="交互示例">
-   <a href="./studio.html">配色与排版试用</a>
-   <a href="./trace-inspector.html">任务执行追踪</a>
-   <a href="./asset-selection.html">素材容量与批量选择</a>
- </nav>
- <section class="section"><div class="section-head"><h2>01　操作与反馈</h2><p>Actions / tactile states</p></div><div class="grid">
-  <div class="panel s7"><div class="panel-head"><b>按钮层级</b><span class="micro">BUTTON / 4 VARIANTS</span></div><div class="row"><button class="btn primary">发布更新 <span>↗</span></button><button class="btn secondary">保存草稿</button><button class="btn quiet">取消</button><button class="btn danger">删除项目</button></div><div class="row" style="margin-top:13px"><button class="btn primary sm">Small</button><button class="btn primary">Default</button><button class="btn primary lg">Large</button><button class="btn secondary" disabled>Disabled</button></div></div>
-  <div class="panel s5"><div class="panel-head"><b>状态标签</b><span class="micro">STATUS / SEMANTIC</span></div><div class="row"><span class="pill ok">已完成</span><span class="pill info">执行中</span><span class="pill wait">待确认</span><span class="pill bad">失败</span></div><p class="micro" style="margin:15px 0 0">状态用色克制、含义明确，不依赖颜色单独传达信息。</p></div>
- </div></section>
- <section class="section"><div class="section-head"><h2>02　输入与选择</h2><p>Forms / clear affordance</p></div><div class="grid">
-  <div class="panel s4"><div class="panel-head"><b>文本输入</b><span class="micro">INPUT</span></div><div class="stack"><div class="field"><label>工作区名称</label><input value="Personal Agent Studio"></div><div class="field"><label>快速查找</label><input placeholder="输入项目或关键词　⌕"></div><div class="field invalid"><label>Webhook URL</label><input value="https://example"><span class="help">地址不完整，请检查协议和路径。</span></div></div></div>
-  <div class="panel s4"><div class="panel-head"><b>选择控件</b><span class="micro">SELECT / SWITCH</span></div><div class="stack"><div class="field"><label for="density">默认密度</label><select id="density" aria-controls="taskQueue"><option value="comfortable">舒适</option><option value="compact">紧凑</option><option value="spacious">宽松</option></select></div><div class="row" style="justify-content:space-between"><span style="font-size:10px">自动保存变更</span><button class="switch" role="switch" aria-checked="true" id="autosave"></button></div><div class="row" style="justify-content:space-between"><span style="font-size:10px">团队协作</span><button class="switch" role="switch" aria-checked="false" id="team"></button></div></div></div>
-  <div class="panel s4"><div class="panel-head"><b>分段选择</b><span class="micro">SEGMENTED CONTROL</span></div><div class="tabs" id="densityTabs" role="group" aria-label="任务列表密度">
-    <button type="button" data-value="compact" aria-pressed="false" aria-controls="taskQueue">紧凑</button>
-    <button type="button" data-value="comfortable" aria-pressed="true" aria-controls="taskQueue">舒适</button>
-    <button type="button" data-value="spacious" aria-pressed="false" aria-controls="taskQueue">宽松</button></div><div style="padding:13px 2px 0;color:var(--mf-text-muted);font-size:10px" id="densityCopy">舒适布局：适合日常项目管理与长时间阅读。</div><a class="compare-density" href="./density-comparison.html">查看密度交互对照</a></div>
- </div></section>
- <section class="section"><div class="section-head"><h2>03　数据与工作区</h2><p>Information / structure before decoration</p></div><div class="grid">
-  <div class="panel s3 stat"><div class="panel-head"><span class="label">本周交付</span><span class="micro">01 / 04</span></div><div class="value">18<span style="font-size:11px;color:var(--mf-text-muted);font-weight:500"> / 21</span></div><div class="delta">↗ 比上周增加 3 项</div><div class="spark"><i style="height:34%"></i><i style="height:54%"></i><i style="height:45%"></i><i style="height:77%"></i><i style="height:64%"></i><i style="height:92%"></i><i style="height:82%"></i><i style="height:100%"></i></div></div>
-  <div class="panel s3 stat"><div class="panel-head"><span class="label">自动恢复率</span><span class="micro">02 / 04</span></div><div class="value">94.2%</div><div class="delta">↗ 高于目标 4.2%</div><div class="progress" style="margin-top:22px"><i style="width:94.2%"></i></div><div class="micro" style="margin-top:7px">目标阈值　90%</div></div>
-  <div class="panel s6"><div class="panel-head"><b>任务队列</b><button class="btn quiet sm">查看全部　→</button></div><table class="table" id="taskQueue" data-density="comfortable"><thead><tr><th>工作项</th><th>执行者</th><th>状态</th><th>进度</th></tr></thead><tbody><tr><td><div class="task"><span class="taskmark">✳</span>Token 语义整理</div></td><td><div class="owner"><span class="miniavatar">A</span>Agent A</div></td><td><span class="pill ok">完成</span></td><td>100%</td></tr><tr><td><div class="task"><span class="taskmark">◈</span>组件状态规范</div></td><td><div class="owner"><span class="miniavatar">B</span>Agent B</div></td><td><span class="pill info">执行中</span></td><td>72%</td></tr><tr><td><div class="task"><span class="taskmark">⌁</span>视觉回归检查</div></td><td><div class="owner"><span class="miniavatar">C</span>Agent C</div></td><td><span class="pill wait">待开始</span></td><td>—</td></tr></tbody></table></div>
- </div></section>
- <section class="section"><div class="section-head"><h2>04　主题与设计语言</h2><p>Tokens / theme axes</p></div><div class="grid">
-  <div class="panel s6"><div class="panel-head"><b>色彩角色</b><span class="micro">SEMANTIC PALETTE</span></div><div class="row" style="gap:7px"><div class="swatch" title="Canvas" style="background:var(--mf-surface-canvas)"></div>
-<div class="swatch" title="Surface" style="background:var(--mf-surface-default)"></div>
-<div class="swatch" title="Ink" style="background:var(--mf-text-primary)"></div>
-<div class="swatch" title="Accent" style="background:var(--mf-accent)"></div>
-<div class="swatch" title="Info" style="background:var(--mf-info)"></div>
-<div class="swatch" title="Attention" style="background:var(--mf-attention)"></div></div><p class="micro" style="margin:11px 0 0">Canvas　Surface　Ink　Accent　Info　Attention</p></div>
-  <div class="panel s6"><div class="panel-head"><b>层级与排版</b><span class="micro">TYPE / RHYTHM</span></div><div style="font-size:21px;line-height:1.25;font-weight:680;letter-spacing:-.04em">复杂信息，也可以清晰。</div><p style="font-size:11px;color:var(--mf-text-muted);margin:8px 0 10px">正文承担解释，辅助文字承载上下文，等宽字体用于编号、时间和技术数据。</p><div class="micro" style="font-family:ui-monospace,monospace">LABEL / 10px　·　BODY / 14px　·　DISPLAY / 28px</div></div>
- </div></section>
- <footer style="display:flex;justify-content:space-between;gap:12px;margin-top:30px;padding-top:15px;border-top:1px solid var(--mf-line);font-size:9px;color:var(--mf-text-muted)"><span>MAYF3 UI FOUNDATION　/　EXPLORATION 0.2</span><span>Shared principles · Independent product expression</span></footer>
-</main></div>
-<div class="toast" id="toast">偏好已更新。</div><div class="modalback" id="modal"><div class="modal"><h3>保存工作区设置？</h3><p>这将更新当前工作区的默认密度与协作偏好。</p><div class="row" style="justify-content:flex-end"><button class="btn secondary" id="cancel">稍后</button><button class="btn primary" id="confirm">保存更改</button></div></div></div>
-<script>
-const toast=document.getElementById('toast');let timer;function notify(t){toast.textContent=t;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('show'),1900)}
-document.getElementById('themeBtn').onclick = () => {
-  const dark = document.body.dataset.theme !== 'dark';
-  document.body.dataset.theme = dark ? 'dark' : 'light';
-  notify(dark ? '已切换深色外观' : '已切换浅色外观');
-};
-['autosave','team'].forEach(id=>document.getElementById(id).onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-checked',String(b.getAttribute('aria-checked')!=='true'));notify((id==='team'?'团队协作':'自动保存')+(b.getAttribute('aria-checked')==='true'?'已开启':'已关闭'))});
-const copy={compact:'紧凑布局：适合任务列表和高密度控制台。',comfortable:'舒适布局：适合日常项目管理与长时间阅读。',spacious:'宽松布局：适合展示、演示和低频操作。'};
-const density = document.getElementById('density');
-const densityButtons = Array.from(document.querySelectorAll('#densityTabs button'));
-const queue = document.getElementById('taskQueue');
-const densityCopy = document.getElementById('densityCopy');
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>组件总览 · Mayf3 设计系统</title>
+  <link rel="stylesheet" href="../src/v3/foundation.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="gallery.js"></script>
+</head>
+<body class="mf3 gallery" data-theme="light">
+  <a class="skip" href="#overview">跳到组件总览</a>
+  <header class="mast">
+    <a class="identity" href="#overview" aria-label="Mayf3 设计系统 组件总览">
+      <svg viewBox="0 0 42 32" width="37" height="30" aria-hidden="true" fill="currentColor">
+        <path d="M1 25 10 7Q13 1 18 7L23 15 28 7Q31 1 35 7L42 23Q38 30 32 24L29 18 25 25Q22 30 18 25L13 16 9 25Q5 30 1 25Z"/>
+      </svg>
+      <span>Mayf3</span><small>设计系统</small>
+    </a>
+    <div class="tools">
+      <button id="openDirectory" class="mf3-icon-btn" aria-label="打开目录" title="打开目录" data-icon="menu"></button>
+      <div class="crumb"><span>组件库</span><i data-icon="next"></i><strong id="current">组件总览</strong></div>
+      <button id="find" class="search-trigger" aria-keyshortcuts="Meta+k Control+k" aria-label="搜索组件" title="搜索组件" data-icon="search"><span>搜索组件</span><kbd aria-hidden="true" data-shortcut="⌘ K"></kbd></button>
+      <button id="themeBtn" class="mf3-icon-btn" aria-label="切换到深色" title="切换到深色" data-icon="moon"></button>
+      <button id="preferences" class="avatar" aria-label="MF 工作区设置" title="工作区设置">MF</button>
+    </div>
+  </header>
 
-function setDensity(value) {
-  density.value = value;
-  queue.dataset.density = value;
-  densityCopy.textContent = copy[value];
-  for (const button of densityButtons) {
-    button.setAttribute('aria-pressed', String(button.dataset.value === value));
-  }
-}
-density.addEventListener('change', () => setDensity(density.value));
-for (const [index, button] of densityButtons.entries()) {
-  button.addEventListener('click', () => {
-    setDensity(button.dataset.value);
-    notify('布局密度已切换');
-  });
-  button.addEventListener('keydown', event => {
-    const last = densityButtons.length - 1;
-    const next = {
-      ArrowLeft: (index + last) % densityButtons.length,
-      ArrowRight: (index + 1) % densityButtons.length,
-      Home: 0,
-      End: last
-    }[event.key];
-    if (next === undefined) return;
-    event.preventDefault();
-    densityButtons[next].focus();
-    setDensity(densityButtons[next].dataset.value);
-  });
-}
-setDensity(density.value);
-const modal=document.getElementById('modal');document.getElementById('confirm').onclick=()=>{modal.classList.remove('open');notify('工作区设置已保存')};document.getElementById('cancel').onclick=()=>modal.classList.remove('open');document.querySelector('.topright .avatar').onclick=()=>modal.classList.add('open');
-</script></body></html>
+  <div class="layout">
+    <aside class="rail" id="desktopRail">
+      <nav id="directory" aria-label="组件目录">
+        <a class="mf3-nav-item" href="#overview" aria-current="location" data-icon="grid">组件总览</a>
+        <div class="nav-group">
+          <h2>基础元素</h2>
+          <a class="mf3-nav-item" href="#buttons" data-icon="pointer" data-keywords="Button 操作">按钮</a>
+          <a class="mf3-nav-item" href="#status" data-icon="tag" data-keywords="StatusBadge 标记">状态标签</a>
+          <a class="mf3-nav-item" href="#fields" data-icon="field" data-keywords="TextField SelectField 文本 搜索">输入与选择</a>
+          <a class="mf3-nav-item" href="#switches" data-icon="switch" data-keywords="Switch 自动保存 团队协作">开关与分段</a>
+        </div>
+        <div class="nav-group">
+          <h2>复合模式</h2>
+          <a class="mf3-nav-item" href="#tasks" data-icon="list" data-keywords="表格 Table 密度 工作区">任务队列</a>
+          <a class="mf3-nav-item" href="./trace-inspector.html" data-icon="trace" data-keywords="TraceInspector 证据">任务执行追踪<i data-icon="out"></i></a>
+          <a class="mf3-nav-item" href="./asset-selection.html" data-icon="folder" data-keywords="AssetSelection CapacityMeter 批量选择">素材清单<i data-icon="out"></i></a>
+        </div>
+        <div class="nav-group">
+          <h2>视觉主题</h2>
+          <a class="mf3-nav-item" href="#colors" data-icon="palette" data-keywords="色彩 材质 语义变量 tokens">颜色与材质</a>
+          <a class="mf3-nav-item" href="#type" data-icon="type">字体与排版</a>
+          <a class="mf3-nav-item" href="#feedback" data-icon="pulse" data-keywords="Toast Dialog 反馈 弹窗">动效与状态</a>
+          <a class="mf3-nav-item" href="./studio.html" data-icon="adjust" data-keywords="配色与排版试用">主题试用台<i data-icon="out"></i></a>
+        </div>
+      </nav>
+      <div class="rail-footer"><span class="sample-dot"></span>Sky Air <span>v3.2 预览</span></div>
+    </aside>
+    <main id="overview" tabindex="-1">
+      <header class="intro">
+        <div>
+          <h1>组件总览</h1>
+          <p>试用控件、查看状态，复制示例代码。</p>
+          <a href="./studio.html" data-icon="sliders">配色与排版试用<i data-icon="arrow"></i></a>
+        </div>
+        <svg id="sea" aria-hidden="true" viewBox="0 0 580 195" fill="none" preserveAspectRatio="xMaxYMid meet">
+          <circle cx="116" cy="58" r="26" class="daylight"/>
+          <path class="moonlight" d="M121 33a26 26 0 1 0 20 38 26 26 0 0 1-20-38Z"/>
+          <path d="M172 36q7 -1 11 4q1 -5 8 -6M200 22q4 -1 6 2q1 -3 5 -4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <g id="waves"></g>
+        </svg>
+      </header>
+
+      <section id="buttons" class="specimen">
+        <div class="section-title">
+          <h2>按钮 <span>Button</span></h2>
+          <div class="mf3-seg" role="group" aria-label="按钮尺寸" id="sizes">
+            <button data-size="sm" aria-pressed="false" aria-label="小号">小</button>
+            <button data-size="md" aria-pressed="true" aria-label="中号">中</button>
+            <button data-size="lg" aria-pressed="false" aria-label="大号">大</button>
+          </div>
+          <button class="source" data-icon="code" aria-label="查看按钮代码" aria-expanded="false">代码</button>
+        </div>
+        <div class="examples" id="buttonExamples" data-sample>
+          <button class="mf3-btn mf3-btn-primary" id="publish">发布更新<i data-icon="arrow"></i></button>
+          <button class="mf3-btn mf3-btn-secondary" id="draft" data-icon="save">保存草稿</button>
+          <button class="mf3-btn mf3-btn-quiet" id="cancelSample">取消</button>
+          <button class="mf3-btn mf3-btn-danger" id="delete" data-icon="trash">删除项目</button>
+          <button class="mf3-btn mf3-btn-secondary" disabled>已禁用</button>
+        </div>
+      </section>
+
+      <section id="status" class="specimen">
+        <div class="section-title"><h2>状态标签 <span>Status Badge</span></h2>
+          <button class="source" data-icon="code" aria-label="查看状态标签代码" aria-expanded="false">代码</button>
+        </div>
+        <div class="examples" data-sample>
+          <span class="mf3-tag success">已完成</span>
+          <span class="mf3-tag info">执行中</span>
+          <span class="mf3-tag warning">待确认</span>
+          <span class="mf3-tag danger">失败</span>
+          <span class="mf3-tag unknown">待核实</span>
+        </div>
+      </section>
+
+      <section id="fields" class="specimen">
+        <div class="section-title"><h2>输入与选择 <span>Form Fields</span></h2>
+          <button class="source" data-icon="code" aria-label="查看输入与选择代码" aria-expanded="false">代码</button>
+        </div>
+        <div class="inputs" data-sample>
+          <div class="mf3-field"><label for="workspace">工作区名称</label>
+            <input class="mf3-input" id="workspace" value="Personal Agent Studio">
+          </div>
+          <div class="mf3-field"><label for="lookup">快速查找</label>
+            <div class="mf3-search" data-icon="search"><input class="mf3-input" id="lookup" type="search" placeholder="搜索工作项或执行者" aria-controls="taskQueue"></div>
+            <span id="searchHint" class="hint" role="status" hidden></span>
+          </div>
+          <div class="mf3-field"><label for="density">默认密度</label>
+            <select id="density" class="mf3-select" aria-controls="taskQueue">
+              <option value="comfortable">舒适</option><option value="compact">紧凑</option><option value="spacious">宽松</option>
+            </select>
+          </div>
+          <div class="mf3-field"><label for="endpoint">Webhook URL</label>
+            <input class="mf3-input" id="endpoint" type="url" value="https://example" aria-invalid="true" aria-describedby="addressHint">
+            <span id="addressHint" class="hint">请输入包含完整域名的地址。</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="switches" class="specimen">
+        <div class="section-title"><h2>开关与分段 <span>Switch / Segmented Control</span></h2>
+          <button class="source" data-icon="code" aria-label="查看开关和分段代码" aria-expanded="false">代码</button>
+        </div>
+        <div class="preferences" data-sample>
+          <div>
+            <label class="mf3-toggle"><input type="checkbox" role="switch" id="autosave" checked>自动保存变更</label>
+            <label class="mf3-toggle"><input type="checkbox" role="switch" id="team">团队协作</label>
+          </div>
+          <div>
+            <div class="mf3-seg" id="densityTabs" role="group" aria-label="任务列表密度">
+              <button data-value="compact" aria-pressed="false" aria-controls="taskQueue">紧凑</button>
+              <button data-value="comfortable" aria-pressed="true" aria-controls="taskQueue">舒适</button>
+              <button data-value="spacious" aria-pressed="false" aria-controls="taskQueue">宽松</button>
+            </div>
+            <p class="mf3-meta" id="densityCopy">舒适布局，适合日常项目管理与阅读。</p>
+            <a href="./density-comparison.html">查看密度交互对照</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="tasks" class="specimen" tabindex="-1" aria-label="任务队列">
+        <div class="section-title"><h2>任务队列 <span>Data Table</span></h2>
+          <button id="allTasks" class="mf3-btn mf3-btn-quiet" data-icon="list">查看全部</button>
+        </div>
+        <div class="metrics">
+          <div>本周交付 <strong class="mf3-num">18 / 21</strong><small>比上周增加 3 项</small></div>
+          <div>自动恢复率 <strong class="mf3-num">94.2%</strong><small>目标 90%</small></div>
+        </div>
+        <table class="mf3-table" id="taskQueue" data-density="comfortable" aria-label="任务队列示例">
+          <thead><tr><th>工作项</th><th>执行者</th><th>状态</th><th class="num">进度</th></tr></thead>
+          <tbody>
+            <tr><td>Token 语义整理</td><td>Agent A</td><td><span class="mf3-tag success">完成</span></td><td class="num">100%</td></tr>
+            <tr><td>组件状态规范</td><td>Agent B</td><td><span class="mf3-tag info">执行中</span></td><td class="num">72%</td></tr>
+            <tr><td>视觉回归检查</td><td>Agent C</td><td><span class="mf3-tag warning">待开始</span></td><td class="num">—</td></tr>
+          </tbody>
+        </table>
+        <p id="matchCount" class="mf3-meta"></p>
+      </section>
+
+      <section id="colors" class="specimen">
+        <div class="section-title"><h2>颜色与材质 <span>Color</span></h2>
+          <a href="./studio.html">试用配色</a></div>
+        <div id="palette"></div>
+      </section>
+      <section id="type" class="specimen">
+        <div class="section-title"><h2>字体与排版 <span>Typography</span></h2></div>
+        <div class="type-scale">
+          <div><span class="mf3-h1">复杂信息，也可以清晰。</span><code>H1</code></div>
+          <div><span class="mf3-h2">区块标题</span><code>H2</code></div>
+          <div><span class="mf3-body">正文承担解释，辅助文字承载上下文。</span><code>Body</code></div>
+          <div><span class="mf3-meta">更新于 10:30</span><code>Meta</code></div>
+          <div><span class="mf3-mono">MF-1042 · 72%</span><code>Mono</code></div>
+        </div>
+      </section>
+      <section id="feedback" class="specimen">
+        <div class="section-title"><h2>动效与状态 <span>Feedback</span></h2></div>
+        <div class="examples">
+          <button id="save" class="mf3-btn mf3-btn-primary">保存工作区设置</button>
+          <button id="notice" class="mf3-btn mf3-btn-secondary">预览通知</button>
+        </div>
+      </section>
+      <footer>Mayf3 设计系统 · 3.2 预览版 <span>示例操作仅在本页生效</span></footer>
+      <div id="toast" class="mf3-toast" role="status" aria-atomic="true"></div>
+    </main>
+  </div>
+
+  <dialog id="menu" class="mf3-dialog" aria-labelledby="menuTitle">
+    <div class="mf3-dialog-head"><h2 id="menuTitle" class="mf3-h2">组件目录</h2>
+      <input class="mf3-input" id="query" type="search" aria-label="搜索组件与示例" placeholder="搜索组件与示例" autofocus>
+    </div>
+    <div class="mf3-dialog-body">
+      <div id="choices"></div>
+      <p id="nothing" role="status" hidden>没有匹配的组件，请更换关键词。</p>
+    </div>
+    <form method="dialog" class="mf3-dialog-actions"><button class="mf3-btn mf3-btn-secondary">关闭</button></form>
+  </dialog>
+  <dialog class="mf3-dialog" id="modal" aria-labelledby="dialogTitle" aria-describedby="dialogDescription">
+    <header class="mf3-dialog-head"><h2 class="mf3-h2" id="dialogTitle"></h2></header>
+    <div class="mf3-dialog-body"><p id="dialogDescription"></p></div>
+    <form method="dialog" class="mf3-dialog-actions">
+      <button value="cancel" id="cancel" class="mf3-btn mf3-btn-secondary" autofocus>稍后</button>
+      <button value="confirm" id="confirm" class="mf3-btn mf3-btn-primary">保存更改</button>
+    </form>
+  </dialog>
+</body>
+</html>

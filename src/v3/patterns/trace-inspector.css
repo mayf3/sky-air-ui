@@ -4,7 +4,7 @@ mf3-trace-inspector {
   min-inline-size: 0;
   color: var(--mf-text-primary);
   background: var(--mf-surface-default);
-  border: 1px solid var(--mf-line);
+  border: var(--mf-stroke) solid var(--mf-line);
   border-radius: var(--mf-radius-panel);
   padding: var(--mf-space-5);
   overflow-wrap: anywhere;
@@ -15,18 +15,21 @@ mf3-trace-inspector .trace-heading {
   align-items: baseline;
   gap: var(--mf-space-3);
   padding-block-end: var(--mf-space-3);
-  border-block-end: 1px solid var(--mf-line);
+  border-block-end: var(--mf-stroke) solid var(--mf-line);
 }
 mf3-trace-inspector .trace-detail-head {
   align-items: start;
   margin-block-start: var(--mf-space-4);
+}
+mf3-trace-inspector .trace-detail-head .mf3-tag {
+  flex: none;
 }
 mf3-trace-inspector [data-focus-role="heading"]:focus-visible {
   outline-offset: var(--mf-space-1);
 }
 mf3-trace-inspector .mf3-row {
   border: 0;
-  border-block-end: 1px solid var(--mf-line);
+  border-block-end: var(--mf-stroke) solid var(--mf-line);
   border-inline-start: var(--mf-radius-hairline) solid transparent;
   text-align: start;
 }
@@ -35,6 +38,7 @@ mf3-trace-inspector .mf3-row-sub {
   white-space: normal;
   overflow-wrap: anywhere;
 }
+mf3-trace-inspector .mf3-row-sub { font-size: var(--mf-text-meta); }
 mf3-trace-inspector .trace-record {
   grid-template-columns: minmax(0, 1fr) auto auto;
   padding-block: var(--mf-space-4);
@@ -60,7 +64,7 @@ mf3-trace-inspector .trace-steps h3 {
 mf3-trace-inspector .trace-evidence {
   align-self: start;
   min-inline-size: 0;
-  border-inline-start: 1px solid var(--mf-line);
+  border-inline-start: var(--mf-stroke) solid var(--mf-line);
   padding-inline-start: var(--mf-space-6);
 }
 mf3-trace-inspector .trace-evidence .mf3-kv {

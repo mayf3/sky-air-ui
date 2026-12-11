@@ -32,12 +32,78 @@
     check(byId('accent-color').value !== '#ffffff', 'separate theme drafts');
     input(byId('theme'), 'light');
     check(byId('accent-color').value === '#ffffff', 'edited light color persists');
-    byId('settings').reset();
-    await Promise.resolve();
+    input(byId('theme'), 'dark');
+    doc.querySelector('button[type="reset"]').click();
+    await new Promise(resolve => doc.defaultView.requestAnimationFrame(resolve));
+    check(byId('theme').value === 'light' && doc.body.dataset.theme === 'light', 'theme and preview both reset');
+    check(byId('specimen').dataset.density === 'comfortable' && byId('specimen').dataset.size === 'standard', 'default typography restored');
     check(byId('ratio-action').textContent === defaultRatio, 'default contrast restored');
     doc.querySelector('[data-task="A-043"]').click();
     byId('evidence-button').click();
     check(!byId('evidence').hidden && byId('evidence').textContent.includes('A-043'), 'selected task evidence');
+  }
+
+  async function gallery(doc) {
+    const byId = id => doc.getElementById(id);
+    const win = doc.defaultView;
+    const publish = byId('publish');
+    const mobile = win.matchMedia('(max-width: 640px)').matches;
+    byId('find').click();
+    check(doc.activeElement === byId('query'), 'component search starts at the input');
+    for (const [term, id] of [['Button', '#buttons'], ['Status Badge', '#status'],
+      ['StatusBadge', '#status'], ['Form Fields', '#fields'], ['字体', '#type']]) {
+      input(byId('query'), term);
+      check(byId('choices').firstElementChild?.hash === id, 'search finds ' + term);
+    }
+    input(byId('query'), '没有这个组件');
+    check(!byId('nothing').hidden, 'empty search result');
+    byId('menu').close();
+    for (const [size, height, font] of [['sm', mobile ? 40 : 32, 13], ['md', 40, 14], ['lg', 48, 14]]) {
+      const choice = doc.querySelector('#sizes [data-size="' + size + '"]');
+      choice.click();
+      const style = win.getComputedStyle(publish);
+      check(choice.getAttribute('aria-pressed') === 'true' && publish.offsetHeight === height, size + ' button height');
+      check(style.fontSize === font + 'px' && style.fontWeight === '600', size + ' button typography');
+    }
+    if (win.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      check(win.getComputedStyle(publish).transitionProperty === 'none', 'reduced button motion');
+      check(win.getComputedStyle(byId('autosave'), '::before').transitionProperty === 'none', 'reduced switch motion');
+    }
+
+    for (const id of ['workspace', 'lookup', 'density', 'endpoint']) {
+      const label = byId(id).labels[0];
+      check(label && label.textContent.trim() && label.offsetHeight, id + ' has a visible label');
+    }
+    input(byId('endpoint'), 'https://example.com');
+    check(byId('endpoint').getAttribute('aria-invalid') === 'false' && byId('addressHint').hidden, 'URL validation clears');
+    const density = byId('density');
+    const row = byId('taskQueue').tBodies[0].rows[0];
+    density.value = 'compact';
+    density.dispatchEvent(new Event('change', { bubbles: true }));
+    const compact = row.offsetHeight;
+    check(doc.querySelector('#densityTabs [data-value="compact"]').getAttribute('aria-pressed') === 'true', 'density select updates tabs');
+    doc.querySelector('#densityTabs [data-value="spacious"]').click();
+    check(density.value === 'spacious' && row.offsetHeight > compact, 'tabs update density select and table layout');
+
+    // Isolate the copy target in this disposable iframe. Never overwrite a reader's clipboard.
+    let copied;
+    Object.defineProperty(win.navigator, 'clipboard', { value: { writeText: async text => { copied = text; } } });
+    doc.querySelector('#fields .source').click();
+    const name = '研发 & "Design"';
+    input(byId('workspace'), name);
+    doc.querySelector('#fields-code button').click();
+    await Promise.resolve();
+    check(copied && copied === doc.querySelector('#fields-code pre').textContent, 'copy matches visible example');
+    const sample = new DOMParser().parseFromString(copied, 'text/html');
+    check(sample.querySelector('.mf3 #workspace').value === name, 'copied field preserves edits and escaping');
+    check(sample.querySelector('#density').value === 'spacious' && !sample.querySelector('[aria-controls]'), 'copied selection is standalone');
+
+    const modal = byId('modal');
+    publish.focus();
+    publish.click();
+    check(modal.open && doc.activeElement === byId('cancel'), 'modal opens on safe action');
+    byId('cancel').click();
+    check(!modal.open && doc.activeElement === publish, 'modal restores focus');
   }
 
   function trace(doc) {
@@ -78,7 +144,7 @@
 
   let failures = 0;
   for (const width of [390, 1440]) {
-    for (const [file, run] of [['studio', studio], ['trace-inspector', trace], ['asset-selection', assets]]) {
+    for (const [file, run] of [['ui-elements-showcase', gallery], ['studio', studio], ['trace-inspector', trace], ['asset-selection', assets]]) {
       const frame = document.createElement('iframe');
       frame.width = String(width);
       frame.height = '844';

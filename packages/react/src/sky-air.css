@@ -1,0 +1,131 @@
+/* Opt in with the V3 foundation on the portal host (usually body).
+   Map existing component roles once. Sky Air never requires the seaside theme. */
+.mf3 {
+  --mf-color-accent-default: var(--mf-accent);
+  --mf-color-accent-hover: var(--mf-accent-strong);
+  --mf-color-accent-soft: var(--mf-accent-soft);
+  --mf-color-border-default: var(--mf-line-strong);
+  --mf-color-border-subtle: var(--mf-line);
+  --mf-color-scrim: var(--mf-scrim);
+  --mf-color-surface-raised: var(--mf-surface-raised);
+  --mf-color-surface-soft: var(--mf-surface-hover);
+  --mf-color-surface-sunken: var(--mf-surface-sunken);
+  --mf-color-text-primary: var(--mf-text-primary);
+  --mf-color-text-secondary: var(--mf-text-secondary);
+  --mf-color-text-muted: var(--mf-text-muted);
+  --mf-color-text-on-accent: var(--mf-text-inverse);
+  --mf-color-status-neutral: var(--mf-unknown);
+  --mf-color-status-neutral-soft: var(--mf-unknown-soft);
+  --mf-color-status-info: var(--mf-info);
+  --mf-color-status-info-soft: var(--mf-info-soft);
+  --mf-color-status-success: var(--mf-success);
+  --mf-color-status-success-soft: var(--mf-success-soft);
+  --mf-color-status-warning: var(--mf-warning);
+  --mf-color-status-warning-soft: var(--mf-warning-soft);
+  --mf-color-status-danger: var(--mf-danger);
+  --mf-color-status-danger-soft: var(--mf-danger-soft);
+  --mf-font-heading: var(--mf-font-body);
+  --mf-font-size-xs: var(--mf-text-label);
+  --mf-font-size-sm: var(--mf-text-body);
+  --mf-font-size-md: var(--mf-text-body-lg);
+  --mf-font-size-xl: var(--mf-text-h2);
+  --mf-line-height-normal: var(--mf-leading-normal);
+  --mf-line-height-tight: var(--mf-leading-tight);
+  --mf-control-height-sm: var(--mf-control-sm);
+  --mf-control-height-lg: var(--mf-control-lg);
+  --mf-density-control-height: var(--mf-control-md);
+  --mf-border-weight: var(--mf-stroke);
+  --mf-border-weight-strong: var(--mf-focus-width);
+  --mf-radius: var(--mf-radius-control);
+  --mf-radius-sm: var(--mf-radius-hairline);
+  --mf-radius-md: var(--mf-radius-pill);
+  --mf-panel-radius: var(--mf-radius-panel);
+  --mf-shadow-floating: var(--mf-shadow-float);
+  --mf-shadow-overlay: var(--mf-shadow-modal);
+  --mf-shadow-soft: none;
+  --mf-color-control-highlight: transparent;
+  --mf-motion-spring: var(--mf-ease);
+}
+
+.mf3[data-density="compact"] { --mf-density-control-height: var(--mf-control-sm); }
+.mf3[data-density="spacious"] { --mf-density-control-height: var(--mf-control-lg); }
+
+.mf3 .mf-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-weight: var(--mf-weight-strong);
+  box-shadow: none;
+}
+
+.mf3 .mf-btn--secondary {
+  background: var(--mf-surface-default);
+  border-color: var(--mf-control-border);
+}
+.mf3 .mf-btn--secondary:is([data-hovered], :hover):not([disabled], [aria-disabled="true"]) {
+  border-color: var(--mf-control-border);
+}
+.mf3 .mf-btn--quiet { padding-inline: var(--mf-space-2); }
+.mf3 .mf-btn--sm {
+  font-size: var(--mf-text-meta);
+  padding-inline: var(--mf-space-2);
+}
+.mf3 .mf-btn--lg {
+  font-size: var(--mf-text-body);
+  padding-inline: var(--mf-space-4);
+}
+.mf3 .mf-btn--danger { background: transparent; }
+.mf3 .mf-btn--danger:is([data-hovered], :hover):not([disabled], [aria-disabled="true"]) {
+  background: var(--mf-danger-soft);
+  color: var(--mf-danger);
+}
+
+.mf3 .mf-field {
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.mf3 .mf-field__label {
+  font-size: var(--mf-text-meta);
+  font-weight: var(--mf-weight-strong);
+  color: var(--mf-text-secondary);
+}
+.mf3 .mf-input, .mf3 .mf-select__trigger {
+  min-inline-size: 0;
+  line-height: var(--mf-leading-tight);
+}
+.mf3 .mf-field__description { font-size: var(--mf-text-meta); color: var(--mf-text-muted); }
+.mf3 .mf-select[data-invalid] .mf-select__trigger { border-color: var(--mf-danger); }
+
+.mf3 .mf-switch { min-block-size: var(--mf-control-md); }
+.mf3 .mf-switch[data-focus-visible] .mf-switch__track {
+  outline: var(--mf-focus-width) solid var(--mf-accent);
+  outline-offset: var(--mf-focus-width);
+}
+.mf3 .mf-switch:not([data-selected]) .mf-switch__track { background: var(--mf-line-strong); }
+.mf3 .mf-switch__thumb { background: var(--mf-text-inverse); }
+.mf3 .mf-tabs__tab:focus-visible { outline-offset: calc(-1 * var(--mf-focus-width)); }
+
+.mf3 .mf-status-badge {
+  font-weight: var(--mf-weight-medium);
+  padding: var(--mf-space-0-5) var(--mf-space-2);
+  gap: var(--mf-space-1-5);
+  overflow-wrap: anywhere;
+}
+.mf3 .mf-status-badge__dot {
+  inline-size: var(--mf-space-1-5);
+  block-size: var(--mf-space-1-5);
+}
+.mf3 .mf-dialog__surface {
+  border-radius: var(--mf-radius-modal);
+  max-block-size: calc(100dvh - 2 * var(--mf-space-5));
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.mf3 .mf-dialog__description { margin-block-start: var(--mf-space-2); }
+
+@media (max-width: 40rem) {
+  .mf3 .mf-field :is(.mf-input, .mf-select__trigger) { font-size: var(--mf-text-body-lg); }
+  .mf3 .mf-btn:not(.mf-btn--lg), .mf3 .mf-field:not(.mf-field--lg) :is(.mf-input, .mf-select__trigger) {
+    min-block-size: max(var(--mf-control-md), var(--mf-density-control-height));
+  }
+}

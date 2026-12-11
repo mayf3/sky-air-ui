@@ -76,23 +76,26 @@ const preview: Preview = {
   decorators: [
     (Story, context) => {
       const { theme, density, expression, dir } = context.globals as Record<string, string>;
+      const skyAir = context.parameters.foundation === "sky-air";
       // Theme axes live on <body>: React Aria portals (Modal, Popover) mount
       // there, so body-level theming is the only way portal content inherits
       // the axes. This mirrors the documented product usage (theme class on
       // the app shell root, typically <body>).
       useLayoutEffect(() => {
         const body = document.body;
-        body.classList.add("mf-theme-seaside", "mf-canvas");
+        body.classList.toggle("mf-theme-seaside", !skyAir);
+        body.classList.toggle("mf-canvas", !skyAir);
+        body.classList.toggle("mf3", skyAir);
         // Inline: Storybook's runtime-injected layout styles fight the
         // stylesheet for body padding; inline wins the cascade deterministically.
-        body.style.padding = "var(--mf-space-6)";
+        body.style.padding = skyAir ? "0" : "var(--mf-space-6)";
         body.style.boxSizing = "border-box";
         body.style.minHeight = "100vh";
         body.dataset.theme = theme;
         body.dataset.density = density;
         body.dataset.expression = expression;
         body.dir = dir;
-      }, [theme, density, expression, dir]);
+      }, [theme, density, expression, dir, skyAir]);
       return <Story />;
     },
   ],

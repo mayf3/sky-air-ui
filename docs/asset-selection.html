@@ -8,48 +8,74 @@
   <link rel="stylesheet" href="../src/v3/patterns/assets.css">
   <script defer src="../src/v3/patterns/capacity-meter.js"></script>
   <script defer src="../src/v3/patterns/asset-selection.js"></script>
+  <link rel="stylesheet" href="preview.css">
+  <script defer src="preview.js"></script>
   <style>
-    body { margin: 0; }
-    .asset-page {
-      max-inline-size: 54rem;
-      margin-inline: auto;
-      padding: var(--mf-space-6) clamp(var(--mf-space-4), 4vw, var(--mf-space-10)) var(--mf-space-10);
-    }
-    .asset-page header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--mf-space-3);
-      border-block-end: 1px solid var(--mf-line);
-      padding-block-end: var(--mf-space-4);
-    }
-    .asset-page h1 { margin-block: var(--mf-space-8) var(--mf-space-2); }
-    .asset-page .asset-panel {
-      margin-block-start: var(--mf-space-5);
-      padding: clamp(var(--mf-space-4), 3vw, var(--mf-space-8));
+    .asset-page h1 { margin-block: var(--mf-space-6) var(--mf-space-2); }
+    .asset-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+      gap: var(--mf-space-8);
+      margin-block-start: var(--mf-space-6);
+      padding: var(--mf-space-8);
       background: var(--mf-surface-default);
-      border: 1px solid var(--mf-line);
+      border: var(--mf-stroke) solid var(--mf-line);
       border-radius: var(--mf-radius-panel);
     }
-    .asset-page h2 { margin-block-end: var(--mf-space-4); }
+    .asset-workspace section + section {
+      padding-inline-start: var(--mf-space-8);
+      border-inline-start: var(--mf-stroke) solid var(--mf-line);
+    }
+    .asset-page h2 { margin-block-end: var(--mf-space-3); }
+    @media (max-width: 60rem) {
+      .asset-workspace {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--mf-space-5);
+        padding: var(--mf-space-5);
+      }
+      .asset-workspace section + section {
+        border-inline-start: 0;
+        padding-inline-start: 0;
+        border-block-start: var(--mf-stroke) solid var(--mf-line);
+        padding-block-start: var(--mf-space-5);
+      }
+    }
+    @media (max-width: 36rem) {
+      .asset-page h1 { margin-block-start: var(--mf-space-3); }
+      .asset-workspace {
+        margin-block-start: var(--mf-space-4);
+        margin-inline: calc(-1 * var(--mf-space-4));
+        border-inline: 0;
+        border-radius: 0;
+        padding: var(--mf-space-4);
+        gap: var(--mf-space-3);
+      }
+      .asset-workspace section + section { padding-block-start: var(--mf-space-4); }
+      .asset-page h2 { margin-block-end: var(--mf-space-2); }
+    }
   </style>
 </head>
 <body class="mf3">
-  <main class="asset-page">
-    <header>
-      <a href="./ui-elements-showcase.html">← 组件展示页</a>
-      <button type="button" class="mf3-btn mf3-btn-secondary mf3-btn-sm" id="appearance">切换到深色</button>
-    </header>
-    <h1 class="mf3-display">素材清单</h1>
-    <p class="mf3-lead">勾选素材查看合计大小。移出和撤销会更新本页示例，磁盘文件不受影响。</p>
-    <section class="asset-panel" aria-labelledby="capacity-heading">
-      <h2 class="mf3-h2" id="capacity-heading">工作区容量</h2>
-      <mf3-capacity-meter id="capacity"></mf3-capacity-meter>
-    </section>
-    <section class="asset-panel" aria-labelledby="assets-heading">
-      <h2 class="mf3-h2" id="assets-heading">工作区文件</h2>
-      <mf3-asset-selection id="assets"></mf3-asset-selection>
-    </section>
+  <main class="asset-page preview-page">
+    <nav class="preview-nav" aria-label="素材清单">
+      <a href="./ui-elements-showcase.html">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3 2 8l5 5M2 8h12"/></svg>
+        组件展示
+      </a>
+      <button type="button" class="mf3-btn mf3-btn-quiet" id="appearance">切换到深色</button>
+    </nav>
+    <h1 class="mf3-h1">素材清单</h1>
+    <p class="mf3-body">勾选素材查看合计大小。移出和撤销会更新本页示例，磁盘文件不受影响。</p>
+    <div class="asset-workspace">
+      <section aria-labelledby="capacity-heading">
+        <h2 class="mf3-h2" id="capacity-heading">工作区容量</h2>
+        <mf3-capacity-meter id="capacity"></mf3-capacity-meter>
+      </section>
+      <section aria-labelledby="assets-heading">
+        <h2 class="mf3-h2" id="assets-heading">工作区文件</h2>
+        <mf3-asset-selection id="assets"></mf3-asset-selection>
+      </section>
+    </div>
   </main>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
@@ -73,12 +99,6 @@
       list.data = { unit: MiB, items };
       updateMeter(items);
       list.addEventListener('mf-assets-change', event => updateMeter(event.detail.items));
-      const appearance = document.getElementById('appearance');
-      appearance.addEventListener('click', () => {
-        const dark = document.body.dataset.theme !== 'dark';
-        document.body.dataset.theme = dark ? 'dark' : 'light';
-        appearance.textContent = dark ? '切换到浅色' : '切换到深色';
-      });
     });
   </script>
 </body>

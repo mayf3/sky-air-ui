@@ -1,11 +1,15 @@
 {
   "schemaVersion": "mayf3-pattern-registry-v3",
-  "version": "3.0.0-draft",
+  "version": "3.2.0-preview.1",
   "status": "preview",
   "note": "V3 includes HTML/CSS previews and native Web Components. Native entries include script and stylesheet paths; browser checks are linked per entry. V3 is a preview.",
   "source": {
     "foundation": "src/v3/foundation.css",
     "tokens": "src/v3/tokens.json",
+    "gallery": "docs/ui-elements-showcase.html",
+    "galleryTests": "tests/interactive-previews.html",
+    "reactTheme": "packages/react/src/sky-air.css",
+    "reactPreview": "workbench/stories/foundation/SkyAir.stories.tsx",
     "preview": "mayf3-hybrid-workbench/workbench/public/candidates",
     "tests": "mayf3-hybrid-workbench/workbench/e2e-design/projection.spec.ts"
   },

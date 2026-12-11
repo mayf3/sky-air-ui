@@ -72,4 +72,4 @@ list.addEventListener("mf-assets-change", event => updateCapacity(event.detail.i
 
 [配色与排版试用](studio.html) 可直接打开。调色仅作用于本页预览。恢复默认会重新读取共享主题。四组数字来自当前样例的文字和背景；浅色和深色试用各自保留本次打开期间的修改。
 
-从仓库根目录启动静态服务器后，打开 [tests/interactive-previews.html](../tests/interactive-previews.html) 运行六组浏览器检查。
+从仓库根目录启动静态服务器后，打开 [tests/interactive-previews.html](../tests/interactive-previews.html) 运行组件目录、试用台、执行追踪和素材清单的桌面与手机检查。

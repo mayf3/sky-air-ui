@@ -2,9 +2,32 @@
 
 以 Learn 当前海景与纸面画风为基准的跨项目视觉仓库。网站代码继续分散维护；背景、视觉变量、基础样式和 agent 使用规范在此统一版本化。
 
-私有源仓库：[mayf3/mayf3-visual-system](https://github.com/mayf3/mayf3-visual-system)。
+私有源仓库为 [mayf3/mayf3-visual-system](https://github.com/mayf3/mayf3-visual-system)。
 
-- `src/`：可编辑的视觉变量与基础 CSS。\n- `packages/react/`：React 组件实现（React Aria Components 行为层 + Mayf3 视觉层）；Button、TextField、SelectField、Dialog、Tabs、Switch、StatusBadge 七个组件已通过构建、单元测试、浏览器与可访问性验收，标记为 stable；package 本身不发布，消费由各项目显式决定。
+## 试用 Sky Air 3.2
+
+这次更新的版本为 `3.2.0-preview.1`。直接打开[交互组件目录](docs/ui-elements-showcase.html)即可离线浏览。按 ⌘K 或 Ctrl K 搜索中英文组件名，调整尺寸和表单状态后展开代码。复制的 HTML 需要加载 V3 样式，示例页的交互逻辑留给消费方实现。
+
+- **原生页面** 按[接入说明](docs/native-patterns.md)同步到项目内的固定目录，按需包含执行追踪、容量条和批量选择。升级前核对本地差异。
+- **React** 本地运行 `pnpm --filter @mayf3/workbench dev`，在 Foundation / Sky Air / Workspace 打开课程邀请函。七个组件复用 React Aria 和 [Sky Air 样式映射](packages/react/README.md#sky-air--v3-预览)。默认外观保持原样，包未发布到 npm。
+- **评审** [设计取舍](docs/PRODUCT.md)记录了参考来源与原始问题。此版本供项目单独试用，已固定的 `0.1.0` 发布包和生产站点保持原样。
+
+### 本地核对
+
+```sh
+pnpm install --frozen-lockfile
+pnpm verify
+python3 -m unittest discover -s tests
+pnpm build:workbench
+pnpm --filter @mayf3/workbench test --update-snapshots=none
+```
+
+使用已有系统 Chrome 时，在最后一条命令前加 `MF_CHROME=1` 启用软件渲染。另可在仓库根目录启动本地静态服务器，打开 [原生交互检查页](tests/interactive-previews.html) 查看手机和桌面下的行为检查。
+
+## 仓库目录
+
+- `src/`：可编辑的视觉变量与基础 CSS。
+- `packages/react/`：React 组件实现（React Aria Components 行为层 + Mayf3 视觉层）；Button、TextField、SelectField、Dialog、Tabs、Switch、StatusBadge 七个组件已通过构建、单元测试、浏览器与可访问性验收，标记为 stable；package 本身不发布，消费由各项目显式决定。
 - `workbench/`：组件工作台（Storybook 10）。`pnpm --filter @mayf3/workbench dev` 本地启动；`pnpm build:workbench` 产出静态站。Playwright 键盘/A11y/视觉回归测试位于 `workbench/e2e/`。
 - `tools/`：发布打包、消费同步、token 生成（`generate-theme-css.mjs`）、token 完整性检查（`check-tokens.mjs`）、package exports 冒烟（`check-exports.mjs`）。
 - `assets/seaside-hero.jpg`：沿用 Learn 原图，保留其原有使用范围。
