@@ -1,16 +1,41 @@
 # Mayf3 统一视觉
 
-以 Learn 当前海景与纸面画风为基准的跨项目视觉仓库。网站代码继续分散维护；背景、视觉变量、基础样式和 agent 使用规范在此统一版本化。
+**Sky Air 3.3 · Mac 海景版** 是一套可跨项目复用的 Web 组件库。原生 HTML 和 React 共用一套配色、排版和交互样式，从桌面窗口到手机单栏都能使用。
 
-私有源仓库为 [mayf3/mayf3-visual-system](https://github.com/mayf3/mayf3-visual-system)。
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/views/sky-air-3.3/overview-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/views/sky-air-3.3/overview.png">
+  <img src="docs/views/sky-air-3.3/overview.png" width="100%" alt="Sky Air 组件目录，左侧按用途导航，右侧展示海岸灯塔、按钮、状态标签和表单">
+</picture>
+
+[日间海岸](docs/views/sky-air-3.3/overview.png) · [月夜灯塔](docs/views/sky-air-3.3/overview-dark.png) · [分享长图](docs/views/sky-air-3.3/Mayf3-Sky-Air-3.3.png) · [接入指南](#选择接入方式)
+
+## 手机上的组件与应用
+
+目录收进工具栏，表单排成单列。下面依次是深色组件目录、React 下拉菜单和课程邀请函编辑器。
+
+<p align="center">
+  <a href="docs/views/sky-air-3.3/mobile-dark.png"><img width="32%" src="docs/views/sky-air-3.3/mobile-dark.png" alt="深色组件目录，月光照在海岸灯塔上"></a>
+  <a href="docs/views/sky-air-3.3/mobile-controls.png"><img width="32%" src="docs/views/sky-air-3.3/mobile-controls.png" alt="React 下拉菜单展开，已选中研究方法"></a>
+  <a href="docs/views/sky-air-3.3/mobile-invitation.png"><img width="32%" src="docs/views/sky-air-3.3/mobile-invitation.png" alt="课程邀请函编辑器，表单下方显示带海景封面的邀请函"></a>
+</p>
+
+## 桌面工作区
+
+在配色试用台调整主色、字号和行距，实时查看任务列表与文字对比度。在素材清单中按类型筛选文件，勾选后查看合计大小。
+
+<p align="center">
+  <a href="docs/views/sky-air-3.3/studio.png"><img width="49%" src="docs/views/sky-air-3.3/studio.png" alt="浅色配色与排版试用台，预览青绿主色和文字对比度"></a>
+  <a href="docs/views/sky-air-3.3/assets.png"><img width="49%" src="docs/views/sky-air-3.3/assets.png" alt="深色素材清单，侧栏按文件类型展示容量，右侧已选中两个文件"></a>
+</p>
+
+截图来自 3.3 预览版，使用演示数据。点击图片查看原图，或前往[交互示例](#可交互示例)了解操作方式。
 
 ## Sky Air 3.3 · Mac 海景版
 
-`3.3.0-preview.1` 供各项目独立选择。克隆后直接打开[组件总览](docs/ui-elements-showcase.html)，按 ⌘K 或 Ctrl K 搜索中英文组件名。切换尺寸、密度或外观，展开“代码”即可取用 HTML。示例需要 V3 基础样式，接入方负责交互和业务数据。
+克隆仓库后在浏览器打开[组件总览](docs/ui-elements-showcase.html)。按 ⌘K 或 Ctrl K 搜索组件，切换尺寸、密度或外观，展开“代码”即可取用 HTML。示例需要 V3 基础样式，接入方负责交互和业务数据。
 
-![Sky Air 岬角灯塔与帆船](docs/coast.svg)
-
-桌面目录和工具栏常驻，正文单独滚动。海景来自仓库内的[原图](assets/seaside-hero.jpg)与[昼夜灯塔插画](docs/coast.svg)。窄屏收起侧栏和窗外壁纸，保留正文里的海岸。两张图均不随基础样式同步。
+当前预览版本为 `3.3.0-preview.1`。每个项目可独立选择版本，保留自己的页面结构和内容。演示中的[海景照片](assets/seaside-hero.jpg)和[昼夜灯塔插画](docs/coast.svg)不会随基础样式自动引入。
 
 ### 选择接入方式
 
@@ -33,6 +58,8 @@ pnpm --filter @mayf3/workbench test --update-snapshots=none
 使用已有系统 Chrome 时，在最后一条命令前加 `MF_CHROME=1` 启用软件渲染。另可在仓库根目录启动本地静态服务器，打开 [原生交互检查页](tests/interactive-previews.html) 查看手机和桌面下的行为检查。
 
 ## 仓库目录
+
+私有源仓库为 [mayf3/mayf3-visual-system](https://github.com/mayf3/mayf3-visual-system)。
 
 - `src/`：可编辑的视觉变量与基础 CSS。
 - `packages/react/`：React 组件实现（React Aria Components 行为层 + Mayf3 视觉层）；Button、TextField、SelectField、Dialog、Tabs、Switch、StatusBadge 七个组件已通过构建、单元测试、浏览器与可访问性验收，标记为 stable；package 本身不发布，消费由各项目显式决定。
