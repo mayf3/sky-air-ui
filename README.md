@@ -45,6 +45,10 @@
 
 此预览未改动 `0.1.0` 发布包，未自动升级任何消费项目或部署网站。
 
+React 共享源码由本仓提供；Hybrid 工作台保留自己的本地组件副本。两者虽然都标为
+`@mayf3/ui-react@0.1.0`，导出内容并不相同，也没有可按此版本直接安装的 npm 发布。
+采用方式和固定出处见 [React 源码身份说明](packages/react/README.md#source-identity-and-adoption)。
+
 ### 本地核对
 
 ```sh
