@@ -1,6 +1,6 @@
 {
   "schemaVersion": "mayf3-pattern-registry-v3",
-  "version": "3.2.0-preview.1",
+  "version": "3.3.0-preview.1",
   "status": "preview",
   "note": "V3 includes HTML/CSS previews and native Web Components. Native entries include script and stylesheet paths; browser checks are linked per entry. V3 is a preview.",
   "source": {

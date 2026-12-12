@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>配色与排版试用 · Mayf3 视觉系统</title>
+  <title>配色与排版试用 · Mayf3 设计系统</title>
   <link rel="stylesheet" href="../src/v3/foundation.css">
   <link rel="stylesheet" href="preview.css">
   <link rel="stylesheet" href="studio.css">
@@ -24,51 +24,103 @@
       <h1 class="mf3-h1">配色与排版试用</h1>
       <p class="mf3-body">在同一组中文任务中比较配色、字体和行距。</p>
     </header>
-    <form id="settings" aria-label="预览设置">
-      <label>外观<select id="theme" class="mf3-select"><option value="light">浅色 · Sky Air</option><option value="dark">深色 · V3</option></select></label>
-      <label>画布色<span class="color-field"><input id="canvas-color" type="color"><span id="canvas-value"></span></span></label>
-      <label>主操作色<span class="color-field"><input id="accent-color" type="color"><span id="accent-value"></span></span></label>
-      <label>正文字号<select class="mf3-select" id="type-size"><option value="standard">标准</option><option value="large">大字</option></select></label>
-      <label>标题字体<select class="mf3-select" id="typeface"><option value="sans">黑体</option><option value="serif">宋体</option></select></label>
-      <label>列表密度<select class="mf3-select" id="density"><option value="compact">紧凑</option><option selected value="comfortable">舒适</option><option value="spacious">宽松</option></select></label>
-    </form>
-
-    <section id="specimen" data-size="standard" data-face="sans" data-density="comfortable" aria-label="实时预览">
-      <h2 class="mf3-h2" id="sample-heading">任务审阅</h2>
-      <div class="workspace">
-        <section class="queue" aria-labelledby="queue-title">
-          <h3 class="mf3-h3" id="queue-title">任务列表</h3>
-          <div id="tasks" class="mf3-rows">
-            <button type="button" class="mf3-row is-selected" aria-pressed="true" aria-controls="detail" data-task="A-042">
-              <span class="row-content"><span class="row-id">A-042</span><span class="row-title">核对移动端长任务标题与证据入口的换行</span></span><span class="mf3-tag danger">失败</span>
-            </button>
-            <button type="button" class="mf3-row" aria-pressed="false" aria-controls="detail" data-task="A-043">
-              <span class="row-content"><span class="row-id">A-043</span><span class="row-title">抽查键盘焦点顺序</span></span><span class="mf3-tag info">执行中</span>
-            </button>
-            <button type="button" class="mf3-row" aria-pressed="false" aria-controls="detail" data-task="A-044">
-              <span class="row-content"><span class="row-id">A-044</span><span class="row-title">校验浅色主题的颜色映射</span></span><span class="mf3-tag success">完成</span>
-            </button>
+    <div class="editor">
+      <form id="settings" aria-label="预览设置">
+        <div class="setting-group" role="group" aria-labelledby="color-title">
+          <h2 id="color-title" class="mf3-h3">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path fill="currentColor" stroke="none" d="M10 2V18a8 8 0 0 1 0-16Z"/></svg>
+            外观与配色
+          </h2>
+          <label for="theme">外观
+            <select id="theme" class="mf3-select">
+              <option value="light">浅色</option><option value="dark">深色</option>
+            </select>
+          </label>
+          <label for="canvas-color">画布色
+            <span class="color-field">
+              <input id="canvas-color" type="color">
+              <span id="canvas-value" aria-hidden="true"></span>
+            </span>
+          </label>
+          <label for="accent-color">主操作色
+            <span class="color-field">
+              <input id="accent-color" type="color">
+              <span id="accent-value" aria-hidden="true"></span>
+            </span>
+          </label>
+          <div class="swatches" role="group" aria-label="快速选择主操作色">
+            <button type="button" data-tone="accent" aria-label="海蓝" title="海蓝"></button>
+            <button type="button" data-tone="chart-2" aria-label="青绿" title="青绿"></button>
+            <button type="button" data-tone="chart-3" aria-label="紫色" title="紫色"></button>
+            <button type="button" data-tone="danger" aria-label="红色" title="红色"></button>
+            <button type="button" data-tone="attention" aria-label="橘棕" title="橘棕"></button>
+            <button type="button" data-tone="success" aria-label="松绿" title="松绿"></button>
+            <button type="button" data-tone="unknown" aria-label="蓝灰" title="蓝灰"></button>
           </div>
-        </section>
-        <section id="detail" aria-labelledby="detail-title">
-          <p id="detail-id"></p>
-          <h3 id="detail-title"></h3>
-          <p id="detail-body"></p>
-          <button type="button" id="evidence-button" class="mf3-btn mf3-btn-primary" aria-expanded="false" aria-controls="evidence">查看样例记录</button>
-          <p id="evidence" hidden></p>
-        </section>
-      </div>
-    </section>
+        </div>
+        <div class="setting-group" role="group" aria-labelledby="type-title">
+          <h2 id="type-title" class="mf3-h3">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m1 16 5-13 5 13m-8-4h6m3-4h7m-3.5 0v8"/></svg>
+            字体与间距
+          </h2>
+          <label for="type-size">正文字号
+            <select class="mf3-select" id="type-size">
+              <option value="standard">标准</option><option value="large">大字</option>
+            </select>
+          </label>
+          <label for="typeface">标题字体
+            <select class="mf3-select" id="typeface">
+              <option value="sans">黑体</option><option value="serif">宋体</option>
+            </select>
+          </label>
+          <label for="density">列表密度
+            <select class="mf3-select" id="density">
+              <option value="compact">紧凑</option><option selected value="comfortable">舒适</option><option value="spacious">宽松</option>
+            </select>
+          </label>
+        </div>
+      </form>
 
-    <section class="measurements" aria-labelledby="metrics-title">
-      <div class="metrics-heading"><h2 class="mf3-h2" id="metrics-title">文字对比度</h2><p>按当前前景和背景计算，常规文字以 4.5∶1 为参考。</p></div>
-      <dl id="metrics" aria-live="polite" aria-atomic="true">
-        <div><dt>标题 / 画布</dt><dd id="ratio-canvas"></dd></div>
-        <div><dt>正文 / 面板</dt><dd id="ratio-body"></dd></div>
-        <div><dt>任务名 / 选中底</dt><dd id="ratio-selected"></dd></div>
-        <div><dt>按钮文字 / 主操作色</dt><dd id="ratio-action"></dd></div>
-      </dl>
-    </section>
+      <section id="specimen" data-size="standard" data-face="sans" data-density="comfortable" aria-label="实时预览">
+        <div class="sample-bar">
+          <h2 class="mf3-h2" id="sample-heading">任务审阅</h2>
+          <span id="preview-description"></span>
+        </div>
+        <div class="workspace">
+          <section class="queue" aria-labelledby="queue-title">
+            <h3 class="mf3-h3" id="queue-title">任务列表</h3>
+            <div id="tasks" class="mf3-rows">
+              <button type="button" class="mf3-row is-selected" aria-pressed="true" aria-controls="detail" data-task="A-042">
+                <span class="row-content"><span class="row-id">A-042</span><span class="row-title">核对移动端长任务标题与证据入口的换行</span></span><span class="mf3-tag danger">失败</span>
+              </button>
+              <button type="button" class="mf3-row" aria-pressed="false" aria-controls="detail" data-task="A-043">
+                <span class="row-content"><span class="row-id">A-043</span><span class="row-title">抽查键盘焦点顺序</span></span><span class="mf3-tag info">执行中</span>
+              </button>
+              <button type="button" class="mf3-row" aria-pressed="false" aria-controls="detail" data-task="A-044">
+                <span class="row-content"><span class="row-id">A-044</span><span class="row-title">校验浅色主题的颜色映射</span></span><span class="mf3-tag success">完成</span>
+              </button>
+            </div>
+          </section>
+          <section id="detail" aria-labelledby="detail-title" aria-live="polite">
+            <p id="detail-id"></p>
+            <h3 id="detail-title"></h3>
+            <p id="detail-body"></p>
+            <button type="button" id="evidence-button" class="mf3-btn mf3-btn-primary" aria-expanded="false" aria-controls="evidence">查看样例记录</button>
+            <p id="evidence" hidden></p>
+          </section>
+        </div>
+      </section>
+
+      <section class="measurements" aria-labelledby="metrics-title">
+        <div class="metrics-heading"><h2 class="mf3-h2" id="metrics-title">文字对比度</h2><p>常规文字的参考值为 4.5∶1。</p></div>
+        <dl id="metrics" aria-live="polite" aria-atomic="true">
+          <div><dt>标题 / 画布</dt><dd id="ratio-canvas"></dd></div>
+          <div><dt>正文 / 面板</dt><dd id="ratio-body"></dd></div>
+          <div><dt>任务名 / 选中底</dt><dd id="ratio-selected"></dd></div>
+          <div><dt>按钮文字 / 主操作色</dt><dd id="ratio-action"></dd></div>
+        </dl>
+      </section>
+    </div>
   </main>
   <script src="studio.js"></script>
 </body>

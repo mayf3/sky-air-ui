@@ -1,6 +1,8 @@
 # Mayf3 Layout Grammar
 
-Status: **Draft for design acceptance** · Version 3.2.0-preview.1
+**Sky Air · Mac 海景版** · 3.3.0-preview.1 · 待设计验收
+
+[3.2 历史尺寸](https://github.com/mayf3/mayf3-visual-system/blob/4873c84c152533afadef74a5ea5f5d92501dcf7c/docs/layout-grammar.md)保留在原提交中。
 Companion to `docs/product-archetypes.md`. This file defines the reusable spatial language; it does not define page templates.
 
 ---
@@ -13,11 +15,9 @@ Companion to `docs/product-archetypes.md`. This file defines the reusable spatia
   - `gap-group: 12`（同一组内的行、字段）
   - `gap-section: 32`（区块之间）
   - `gap-page: 56–72`（页面主区块之间）
-- **圆角**：`2`（规则线）、`8`（控件）、`12`（面板）、`16`（模态）。不使用胶囊（999）作为默认按钮。
-- **描边**：1px；只用于控件边界、可点击整块对象、浮层。分隔线 1px，颜色低于边框。
-- **阴影**：只有两级——
-  - `shadow-float: 0 8px 24px rgba(20,24,21,.08), 0 1px 2px rgba(20,24,21,.06)`
-  - `shadow-modal: 0 24px 64px rgba(20,24,21,.18)`
+- **圆角**　行 9、输入框 10、面板 18、模态 24、预览窗口 26px。按钮和分段使用 `--mf-radius-button` 的胶囊轮廓。
+- **描边**　1px。字段用 `--mf-field-border`，次要按钮用 `--mf-control-border`，分隔线用 `--mf-line`。
+- **阴影与材质**　按钮、主操作、输入框、开关滑块和分段选中项分别使用 `--mf-shadow-button`、`--mf-shadow-primary`、`--mf-shadow-field`、`--mf-shadow-thumb` 和 `--mf-shadow-selected`。浮层、模态和窗口使用独立阴影。导航可用 `--mf-material-bar`、`--mf-material-sidebar` 与 `--mf-blur`。正文保持实色，海景壁纸限于演示环境。
 - **层级**：`z-sticky 100 / z-toast 500 / z-modal 600 / z-dropdown 610`。
 - **内容宽度**：阅读 60–72ch；工作台主列不限宽但需有最大 1440–1600 容器；表单 520–640；检查器 320–420。
 
@@ -37,17 +37,17 @@ Companion to `docs/product-archetypes.md`. This file defines the reusable spatia
 └──────────┴──────────────────────────────────────────────────┘
 ```
 
-- Topbar 不是导航；导航在 Rail。Topbar 最多 4 个动作，其中最多 1 个实心。
-- Rail 分组不超过 3 组；当前项用左侧 2px 强调条 + 浅底，不用整块高亮。
-- 移动端：Rail → 顶部横向标签或底部 Sheet；Topbar 保留品牌 + 状态 + 更多。
+- Topbar 放章节切换、搜索与低频操作，按用途分组。全局导航在 Rail。
+- Rail 分组不超过 3 组；当前页用选中底和加粗文字，并标记 `aria-current`。
+- 移动端优先收起侧栏。组件总览在宽度不超过 57rem 或高度不超过 33rem 时使用目录弹窗。
 
 ### 1.2 三分区（决策/内容工作台）
 
 ```
-grid-template-columns: var(--rail) minmax(0,1fr) var(--inspector);
+grid-template-columns: var(--mf-rail) minmax(0,1fr) var(--mf-inspector);
 ```
 
-- `rail: 240–280px`；`inspector: 320–420px`；主列 `minmax(0,1fr)`。
+- 默认侧栏 226px，检查器 380px；主列 `minmax(0,1fr)`。
 - 1200px 以下：inspector 变覆盖抽屉（宽 min(420px, 92vw)）。
 - 768px 以下：单列；列表与详情切换；动作条 `position: sticky; bottom: 0`。
 
@@ -57,7 +57,7 @@ grid-template-columns: var(--rail) minmax(0,1fr) var(--inspector);
 grid-template-columns: minmax(320px, 420px) minmax(0,1fr);
 ```
 
-- 列表行高 48–64；选中行左侧 2px 条；列表与阅读面之间 1px 线，不用卡片。
+- 列表行高 48–64；选中行使用浅色底；列表与阅读面之间 1px 线，不用卡片。
 - 阅读面内容宽度 60–72ch，左对齐；动作条固定在阅读面底部。
 
 ### 1.4 内容包 + 矩阵（发布工作台）
@@ -83,7 +83,7 @@ grid-template-areas: "queue package matrix";
 - 主标题 14–15px，500–600；辅助 12–13px，次级色。
 - 状态点 6px，只作为冗余；状态文字必须在。
 - 行内最多 2 个操作；更多进 `…` 菜单。
-- hover 背景 `surface-hover`；选中背景 `surface-selected` + 左条。
+- hover 背景 `surface-hover`；选中背景 `surface-selected`，表格可加侧条。
 - 数字列右对齐，使用 `font-variant-numeric: tabular-nums`。
 
 ---
@@ -145,7 +145,7 @@ EP59                                   [状态: 待审批]
 ## 6. 表格（Matrix / Ledger）
 
 - 表头 12px，次级色，`text-transform` 不强制大写。
-- 行高 44–52；单元格 padding 12 16。
+- 单元格默认水平内边距 12px。紧凑、舒适、宽松分别使用 8、12、20px 的上下内边距，行高随内容增长。
 - 状态列：文字 + 6px 点；证据列：`已回读 / 未验证 / 未知`。
 - 表格不外包卡片；用通栏 + 1px 上下线。
 - 窄屏优先保留可读的短表，列数过多时转为定义列表，保留状态和进度。
@@ -155,7 +155,7 @@ EP59                                   [状态: 待审批]
 ## 7. 表单
 
 - 标签在输入上方，13px，500；必填用 `*` + `aria-required`。
-- 输入框默认高 40px，边框 1px，焦点环 2px，下方错误文字 13px。
+- 输入框桌面最小高度 34px，640px 及以下至少 40px。边框 1px，聚焦时使用 `--mf-focus-ring`，下方错误文字 13px。
 - 一行最多 3 个字段；主表单宽度 520–640。
 - 主提交与取消同一行，主在右；危险操作不在同一行。
 
@@ -165,13 +165,13 @@ EP59                                   [状态: 待审批]
 
 | 层级 | 用途 | 视觉 |
 |---|---|---|
-| Primary | 当前范围唯一主操作 | 实心品牌色，1px 同色边，反色文字 |
+| Primary | 当前范围唯一主操作 | 实心海蓝底，反色文字，主操作阴影 |
 | Secondary | 次要但明确 | 默认面 + 1px 边 |
 | Quiet | 低优先/行内 | 纯文字，hover 浅底 |
-| Danger | 不可逆/高风险 | 透明底 + 危险色文字和描边，确认时保留危险语义 |
+| Danger | 不可逆/高风险 | 浅危险色底与危险色文字，确认时保留危险语义 |
 
-- 高度使用 `--mf-control-sm/md/lg`，依次为 32、40、48px，窄屏最小 40px。
-- 圆角 8px，字重 500–600，字号 13–14px。
+- 高度使用 `--mf-control-sm`、`--mf-control-md`、`--mf-control-lg`，依次为 28、34、42px，640px 及以下最小 40px。
+- 胶囊轮廓，字重 500–600，字号 13–14px。开关轨道 38 × 22px，滑块 18px，标签一起响应点击。
 - 同屏实心按钮 ≤ 1/操作范围；跨区域各 1 个可以。
 - 图标按钮必须有 `aria-label` + tooltip；图标 16px，描边 1.5。
 
@@ -219,6 +219,8 @@ EP59                                   [状态: 待审批]
 
 ## 10. 响应式断点
 
+下表是多栏工作台的布局建议。基础控件的触控断点为 640px。文档窗口在宽度不超过 44rem 或高度不超过 33rem 时铺满视口，隐藏窗外壁纸。
+
 | 断点 | 行为 |
 |---|---|
 | ≥1440 | 三分区，容器 1440–1600 |
@@ -244,9 +246,9 @@ EP59                                   [状态: 待审批]
 
 ## 12. 动效
 
-- 时长：`120ms`（hover/press）、`180ms`（展开/切换）、`240ms`（浮层/模态）。
+- 时长：`100ms`（hover/press）、`170ms`（展开/切换）、`230ms`（浮层/模态）。
 - 缓动：`cubic-bezier(.2,.8,.2,1)`；不使用 bounce/elastic。
-- 只动 `transform/opacity`；不动 layout 属性。
+- 优先使用位移和透明度，控件状态可过渡颜色、阴影和亮度，避免改变布局。
 - 一个产品一个记忆点：例如“批准后状态条从待决策滑入已完成”，其余克制。
 - `prefers-reduced-motion`: 全部降为 0ms。
 
@@ -258,35 +260,35 @@ EP59                                   [状态: 待审批]
 
 | 语义 | Token | 亮色 | 暗色 |
 |---|---|---|---|
-| 画布 | `--mf-surface-canvas` | `#eef7ff` | `#0d131f` |
-| 默认面 | `--mf-surface-default` | `#ffffff` | `#131b29` |
-| 抬升面 | `--mf-surface-raised` | `#ffffff` | `#1a2434` |
-| 凹陷面 | `--mf-surface-sunken` | `#edf1f7` | `#0b101b` |
-| 悬停 | `--mf-surface-hover` | `rgba(34, 89, 209, 0.055)` | `rgba(157, 190, 255, 0.09)` |
-| 选中 | `--mf-surface-selected` | `#e8f0ff` | `#1f355a` |
-| 主文字 | `--mf-text-primary` | `#152239` | `#eef3fc` |
-| 次文字 | `--mf-text-secondary` | `#45546c` | `#c2cedf` |
-| 弱文字 | `--mf-text-muted` | `#5e6c80` | `#9eaec6` |
-| 线 | `--mf-line` | `#e0e6ee` | `#2b374c` |
-| 强线 | `--mf-line-strong` | `#8291a6` | `#7385a0` |
-| 品牌 | `--mf-accent` | `#205bd7` | `#91b7ff` |
-| 品牌深 | `--mf-accent-strong` | `#1749b3` | `#b6d1ff` |
-| 品牌浅底 | `--mf-accent-soft` | `#e8f0ff` | `#1f355a` |
-| 注意 | `--mf-attention` | `#9a4b22` | `#ffbb8e` |
-| 成功 | `--mf-success` | `#10734e` | `#76dbad` |
-| 警告 | `--mf-warning` | `#92530a` | `#f6c36c` |
-| 危险 | `--mf-danger` | `#b82d44` | `#ff9fb2` |
-| 信息 | `--mf-info` | `#1b57b5` | `#92bcff` |
-| 待核实 | `--mf-unknown` | `#4d6176` | `#c1ccde` |
-| 次要控件边界 | `--mf-control-border` | `#c7d1df` | `#50607b` |
+| 画布 | `--mf-surface-canvas` | `#f1f6fa` | `#111417` |
+| 默认面 | `--mf-surface-default` | `#ffffff` | `#1e1f22` |
+| 抬升面 | `--mf-surface-raised` | `#ffffff` | `#303136` |
+| 凹陷面 | `--mf-surface-sunken` | `#ededf0` | `#17181c` |
+| 悬停 | `--mf-surface-hover` | `rgba(24, 37, 54, 0.055)` | `rgba(226, 236, 255, 0.09)` |
+| 选中 | `--mf-surface-selected` | `#e2efff` | `#153f6c` |
+| 主文字 | `--mf-text-primary` | `#1b1d21` | `#f4f5f7` |
+| 次文字 | `--mf-text-secondary` | `#494e56` | `#c6c9cf` |
+| 弱文字 | `--mf-text-muted` | `#636871` | `#a7abb4` |
+| 线 | `--mf-line` | `#e2e4e8` | `#393b40` |
+| 强线 | `--mf-line-strong` | `#8b929c` | `#868c96` |
+| 品牌 | `--mf-accent` | `#0068d9` | `#79baff` |
+| 品牌深 | `--mf-accent-strong` | `#0059bd` | `#a0d1ff` |
+| 品牌浅底 | `--mf-accent-soft` | `#e1efff` | `#153f6c` |
+| 注意 | `--mf-attention` | `#964623` | `#ffb580` |
+| 成功 | `--mf-success` | `#087044` | `#7de8ac` |
+| 警告 | `--mf-warning` | `#924b05` | `#ffcb7b` |
+| 危险 | `--mf-danger` | `#bc2936` | `#ff9d9e` |
+| 信息 | `--mf-info` | `#075bc0` | `#94caff` |
+| 待核实 | `--mf-unknown` | `#505963` | `#c7cfda` |
+| 次要控件边界 | `--mf-control-border` | `rgba(10, 23, 46, 0.10)` | `rgba(248, 251, 255, 0.13)` |
 
 字体：
 
 | 角色 | Token | 值 |
 |---|---|---|
-| 展示 | `--mf-font-display` | `"Source Han Serif SC","Noto Serif SC","Songti SC",Georgia,serif` |
-| 正文 | `--mf-font-body` | `"PingFang SC","Noto Sans SC","Source Han Sans SC",system-ui,sans-serif` |
-| 等宽 | `--mf-font-mono` | `"SF Mono","JetBrains Mono",ui-monospace,Menlo,monospace` |
+| 展示 | `--mf-font-display` | `"Source Han Serif SC", "Noto Serif SC", "Songti SC", Georgia, serif` |
+| 正文 | `--mf-font-body` | `-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Source Han Sans SC", system-ui, sans-serif` |
+| 等宽 | `--mf-font-mono` | `ui-monospace, "SF Mono", Menlo, Consolas, monospace` |
 
 ---
 

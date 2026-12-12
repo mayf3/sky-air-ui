@@ -53,6 +53,17 @@
     #stepId = null;
     #lastRowId = null;
 
+    constructor() {
+      super();
+      this.addEventListener("keydown", event => {
+        if (event.defaultPrevented || event.isComposing || event.key !== "Escape") return;
+        const reader = event.target.closest(".trace-reader");
+        if (!reader) return;
+        event.preventDefault();
+        this.#returnToList(reader.dataset.recordId);
+      });
+    }
+
     connectedCallback() {
       // Upgrade records assigned by a host before this element was defined.
       if (Object.hasOwn(this, "records")) {
@@ -81,13 +92,16 @@
       const active = this.contains(document.activeElement) ? document.activeElement : null;
       const focusRole = active?.dataset.focusRole;
       const focusKey = active?.dataset.key;
+      const readerId = active?.closest(".trace-reader")?.dataset.recordId;
       this.#records = records;
       if (!this.isConnected) return;
       this.#render();
       if (focusRole) {
         const targets = [...this.querySelectorAll("[data-focus-role]")];
-        const target = targets.find(el => el.dataset.focusRole === focusRole &&
-          el.dataset.key === focusKey) ?? targets.find(el => el.dataset.focusRole === "heading");
+        const visible = targets.filter(el => el.getClientRects().length);
+        const target = visible.find(el => el.dataset.focusRole === focusRole &&
+          el.dataset.key === focusKey && el.closest(".trace-reader")?.dataset.recordId === readerId)
+          ?? visible.find(el => el.dataset.focusRole === "heading");
         target?.focus();
       }
     }
@@ -100,16 +114,32 @@
     }
 
     #render() {
-      const record = this.#records.find(item => item.id === this.#recordId);
-      if (record) this.#detail(record);
-      else {
+      const active = this.#records.find(item => item.id === this.#recordId);
+      if (!active) {
         this.#recordId = null;
         this.#stepId = null;
-        this.#list();
       }
+      // At desktop widths the reader previews the most urgent item. On a
+      // narrow screen it opens only when the user activates a record.
+      const preview = active ?? this.#records.find(item => item.id === this.#lastRowId)
+        ?? preferredStep(this.#records);
+      const split = node("div", "trace-split");
+      split.classList.toggle("has-detail", Boolean(active));
+      split.append(this.#list(preview));
+      if (preview) split.append(this.#detail(preview));
+      this.replaceChildren(split);
     }
 
-    #list() {
+    #returnToList(id) {
+      this.#recordId = null;
+      this.#stepId = null;
+      this.#render();
+      [...this.querySelectorAll('[data-focus-role="record"]')]
+        .find(row => row.dataset.key === id)?.focus();
+    }
+
+    #list(preview) {
+      const rail = node("div", "trace-rail");
       const heading = this.#heading("执行记录");
       const head = node("div", "trace-heading");
       head.append(heading, node("span", "mf3-meta", this.#records.length + " 条"));
@@ -120,48 +150,48 @@
         button.type = "button";
         button.dataset.focusRole = "record";
         button.dataset.key = record.id;
-        button.classList.toggle("is-selected", record.id === this.#lastRowId);
+        if (record === preview) button.classList.add("is-preview");
+        if (record.id === this.#recordId) button.setAttribute("aria-current", "true");
+        if (record.id === this.#lastRowId) button.classList.add("is-selected");
         const copy = node("span", "mf3-row-main");
         copy.append(node("span", "mf3-row-title", record.title),
           node("span", "mf3-row-sub mf3-mono", record.id));
-        const arrow = node("span", "trace-arrow", "→");
+        const arrow = node("span", "trace-arrow");
         arrow.setAttribute("aria-hidden", "true");
         button.append(copy, badge(record), arrow);
         button.addEventListener("click", () => {
           this.#recordId = record.id;
           this.#lastRowId = record.id;
           this.#stepId = null;
-          this.#detail(record);
-          this.querySelector('[data-focus-role="heading"]').focus();
+          this.#render();
+          this.querySelector('.trace-reader [data-focus-role="heading"]').focus();
         });
         li.append(button);
         rows.append(li);
       }
-      this.replaceChildren(head, this.#records.length ? rows :
+      rail.append(head, this.#records.length ? rows :
         node("p", "trace-empty", "当前没有执行记录。"));
+      return rail;
     }
 
     #detail(record) {
-      const back = node("button", "mf3-btn mf3-btn-quiet mf3-btn-sm", "← 返回执行记录");
+      const reader = node("div", "trace-reader");
+      reader.dataset.recordId = record.id;
+      const back = node("button", "mf3-btn mf3-btn-quiet mf3-btn-sm trace-back", "返回执行记录");
       back.type = "button";
       back.dataset.focusRole = "back";
-      back.addEventListener("click", () => {
-        this.#recordId = null;
-        this.#stepId = null;
-        this.#list();
-        [...this.querySelectorAll('[data-focus-role="record"]')]
-          .find(row => row.dataset.key === record.id)?.focus();
-      });
-      const head = node("header", "trace-heading trace-detail-head");
-      const titles = node("div", "mf3-stack-sm");
-      titles.append(this.#heading(record.title), node("span", "mf3-mono mf3-meta", record.id));
-      if (record.summary) titles.append(node("p", "mf3-secondary", record.summary));
-      head.append(titles, badge(record));
-      this.replaceChildren(back, head);
+      back.addEventListener("click", () => this.#returnToList(record.id));
+      const head = node("header", "trace-detail-head");
+      const heading = this.#heading(record.title);
+      const meta = node("div", "trace-meta");
+      meta.append(node("span", "mf3-mono mf3-meta", record.id), badge(record));
+      head.append(meta, heading);
+      if (record.summary) head.append(node("p", "mf3-secondary", record.summary));
+      reader.append(back, head);
       if (!record.steps.length) {
         this.#stepId = null;
-        this.append(node("p", "trace-empty", "这次执行尚无步骤记录。"));
-        return;
+        reader.append(node("p", "trace-empty", "这次执行尚无步骤记录。"));
+        return reader;
       }
       const selectedStep = record.steps.find(step => step.id === this.#stepId) ??
         preferredStep(record.steps);
@@ -184,6 +214,13 @@
         mark.setAttribute("aria-hidden", "true");
         button.append(mark, node("span", "mf3-row-title", step.title), badge(step));
         button.addEventListener("click", () => {
+          // Choosing a step in the wide preview opens that record too. Keep it
+          // open if the container narrows or a fresh snapshot arrives.
+          if (!this.#recordId) {
+            this.#recordId = this.#lastRowId = record.id;
+            reader.parentElement.classList.add("has-detail");
+            this.querySelector(".trace-record.is-preview").setAttribute("aria-current", "true");
+          }
           this.#stepId = step.id;
           for (const b of items.querySelectorAll("button")) {
             b.setAttribute("aria-pressed", String(b === button));
@@ -197,7 +234,8 @@
       rail.append(items);
       this.#evidence(evidence, selectedStep);
       layout.append(rail, evidence);
-      this.append(layout, message);
+      reader.append(layout, message);
+      return reader;
     }
 
     #evidence(panel, step) {

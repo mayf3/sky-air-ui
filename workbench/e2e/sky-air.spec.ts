@@ -18,9 +18,12 @@ test("React Sky Air uses only the V3 foundation and package styles", () => {
   expect(alias).not.toMatch(/#[\da-f]{3,8}\b|\brgba?\(/i);
 });
 
-for (const theme of ["light", "dark"] as const) {
+for (const { theme, width, height } of [
+  { theme: "light", width: 1440, height: "34px" },
+  { theme: "dark", width: 390, height: "40px" },
+] as const) {
   test(`Sky Air: themed controls and portals, ${theme}`, async ({ page }) => {
-    await page.setViewportSize({ width: theme === "light" ? 1440 : 390, height: 844 });
+    await page.setViewportSize({ width, height: 844 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await openStory(page, story, { theme });
     const primary = page.getByRole("button", { name: "导出邀请文字" });
@@ -30,19 +33,21 @@ for (const theme of ["light", "dark"] as const) {
     const surface = await body.evaluate(el => getComputedStyle(el).getPropertyValue("--mf-surface-raised").trim());
     await expect(primary).toHaveCSS("font-size", "14px");
     await expect(primary).toHaveCSS("font-weight", "600");
-    await expect(primary).toHaveCSS("border-radius", "8px");
-    await expect(primary).toHaveCSS("height", "40px");
+    await expect(primary).toHaveCSS("border-radius", "999px");
+    await expect(primary).toHaveCSS("height", height);
     await expect(primary).toHaveCSS("padding-inline-start", "16px");
-    // Compare the rendered native and React buttons, not copied colour values.
-    const nativeColor = await body.evaluate(el => {
+    const [actual, native] = await primary.evaluate(el => {
       const sample = document.createElement("button");
       sample.className = "mf3-btn mf3-btn-primary";
-      el.append(sample);
-      const color = getComputedStyle(sample).backgroundColor;
+      document.body.append(sample);
+      const styles = [el, sample].map(button => {
+        const { backgroundColor, backgroundImage, boxShadow, height, borderRadius } = getComputedStyle(button);
+        return { backgroundColor, backgroundImage, boxShadow, height, borderRadius };
+      });
       sample.remove();
-      return color;
+      return styles;
     });
-    await expect(primary).toHaveCSS("background-color", nativeColor);
+    expect(actual).toEqual(native);
     const scan = async () => {
       const audit = await new AxeBuilder({ page }).analyze();
       expect(audit.violations.filter(v => v.impact === "serious" || v.impact === "critical")).toEqual([]);
@@ -66,6 +71,7 @@ for (const theme of ["light", "dark"] as const) {
     await select.press("Enter");
     const popover = page.locator(".mf-select__popover");
     await expect(popover).toBeVisible();
+    await scan();
     expect(await popover.evaluate(el => getComputedStyle(el).getPropertyValue("--mf-color-surface-raised").trim())).toBe(surface);
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("Enter");
@@ -97,3 +103,44 @@ for (const theme of ["light", "dark"] as const) {
     await expect(title).toHaveValue("从一个好问题开始");
   });
 }
+
+test("Sky Air: control states, dialog actions and mirrored switch", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await openStory(page, "foundation-sky-air--controls", { dir: "rtl", theme: "dark" });
+  const button = (name: string) => page.getByRole("button", { name, exact: true });
+  const dialog = page.getByRole("dialog");
+  const title = page.getByRole("textbox", { name: /课程标题/ });
+  const toggle = page.getByRole("switch", { name: "附上课前提示" });
+  await expect(button("已禁用")).toBeDisabled();
+  await expect(button("载入中")).toHaveAttribute("aria-busy", "true");
+  await expect(page.getByRole("switch", { name: "同步到云端" })).toBeDisabled();
+  await expect(page.locator(".mf-status-badge")).toHaveCount(5);
+  const thumb = page.locator(".mf-switch__thumb").first();
+  const selected = await thumb.boundingBox();
+  await toggle.press("Space");
+  await expect(toggle).not.toBeChecked();
+  expect((await thumb.boundingBox())!.x).toBeGreaterThan(selected!.x);
+
+  await title.fill("海岸与潮汐");
+  await page.getByRole("tab", { name: "对话框" }).click();
+  await button("打开对话框").press("Enter");
+  await expect(dialog).toContainText("海岸与潮汐");
+  await expect(dialog).not.toContainText("带上一个");
+  await page.keyboard.press("Escape");
+  await expect(button("打开对话框")).toBeFocused();
+
+  await button("清空标题").press("Enter");
+  await expect(dialog.locator("footer").getByRole("button", { name: "取消" })).toBeFocused();
+  await button("清空").click();
+  await expect(title).toBeFocused();
+  await expect(title).toHaveAttribute("aria-invalid", "true");
+  await expect(button("预览邀请函")).toBeDisabled();
+  await button("重置").click();
+  await expect(title).toHaveValue("从一个好问题开始");
+  await expect(toggle).toBeChecked();
+  await expect(button("预览邀请函")).toBeEnabled();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+  const audit = await new AxeBuilder({ page }).analyze();
+  expect(audit.violations.filter(v => v.impact === "serious" || v.impact === "critical")).toEqual([]);
+});

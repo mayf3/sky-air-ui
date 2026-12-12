@@ -10,20 +10,25 @@
   <link rel="stylesheet" href="preview.css">
   <script defer src="preview.js"></script>
   <style>
-    .trace-demo mf3-trace-inspector { padding: var(--mf-space-8); }
     .trace-demo .page-intro {
-      display: grid;
-      gap: var(--mf-space-2);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--mf-space-1) var(--mf-space-4);
       margin-block: var(--mf-space-6);
+    }
+    .trace-demo .page-intro h1 {
+      display: flex;
+      align-items: center;
+      gap: var(--mf-space-3);
+    }
+    .trace-demo .page-intro svg {
+      inline-size: var(--mf-space-10);
+      color: var(--mf-accent);
     }
     @media (max-width: 36rem) {
       .trace-demo .page-intro { margin-block: var(--mf-space-3) var(--mf-space-4); }
-      .trace-demo mf3-trace-inspector {
-        margin-inline: calc(-1 * var(--mf-space-4));
-        padding: var(--mf-space-4);
-        border-inline: 0;
-        border-radius: 0;
-      }
+      .trace-demo .page-intro svg { inline-size: var(--mf-space-8); }
     }
   </style>
 </head>
@@ -37,7 +42,14 @@
       <button type="button" class="mf3-btn mf3-btn-quiet" id="appearance">切换到深色</button>
     </nav>
     <header class="page-intro">
-      <h1 class="mf3-h1">任务执行追踪</h1>
+      <h1 class="mf3-h1">
+        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="8" cy="8" r="4.5"/>
+          <circle cx="28" cy="28" r="4.5"/>
+          <path d="M13 8h13a5 5 0 0 1 0 10H10a5 5 0 0 0 0 10h13"/>
+        </svg>
+        任务执行追踪
+      </h1>
       <p class="mf3-secondary">选择一条示例记录，查看对应步骤和回执。</p>
     </header>
     <mf3-trace-inspector aria-label="任务执行追踪" role="region"></mf3-trace-inspector>

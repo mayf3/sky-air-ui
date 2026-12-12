@@ -20,9 +20,9 @@ Import the styles once at the application entry point, **after** the theme CSS:
 import "@mayf3/ui-react/styles.css";
 ```
 
-## Sky Air · V3 预览
+## Sky Air · Mac 海景预览
 
-如需让七个 React 控件和原生页面共用 V3 的颜色、字号、圆角和焦点样式，先固定一份 V3 `3.2.0-preview.1` 样式副本，再按以下顺序加载。第一行路径替换为项目内的实际位置。
+如需让七个 React 控件和原生页面共用 V3 的颜色、字号、圆角和焦点样式，先固定一份 V3 `3.3.0-preview.1` 样式副本，再按以下顺序加载。第一行路径替换为项目内的实际位置。
 
 ```ts
 import "./v3/foundation.css";
@@ -30,11 +30,16 @@ import "@mayf3/ui-react/styles.css";
 import "@mayf3/ui-react/sky-air.css";
 ```
 
-在 `body` 设置 `class="mf3"` 和 `data-theme="light"` 或 `data-theme="dark"`。React Aria 的弹窗与下拉列表默认挂在这里。需要改变中号控件的高度时，使用 `data-density="compact|comfortable|spacious"` 其中一个值。窄屏上控件至少高 40px。
+在 `body` 设置 `class="mf3"` 和 `data-theme="light"` 或 `data-theme="dark"`。React Aria 的弹窗与下拉列表默认挂在这里。中号按钮与表单默认高 34px，可在同一元素上设置 `data-density="compact"` 或 `data-density="spacious"`，分别调整为 28px 或 42px。宽度不超过 640px 或使用粗指针时，按钮、表单、标签页和开关的点击区域至少高 40px。
 
 映射文件 `src/sky-air.css` 只在 `.mf3` 内生效，直接使用 V3 变量。此路径无需旧版主题和变量生成步骤。保留原有海景主题的项目无须改动。
 
-在 Storybook 选择 **Foundation / Sky Air / Workspace** 可编辑一份 Learn 课程邀请函，核对明暗外观和文本下载。示例使用本地数据，不连接 Learn 服务。对应测试见 `workbench/e2e/sky-air.spec.ts`。
+在 Storybook 的 **Foundation / Sky Air** 下切换两个示例，用工具栏切换明暗外观。
+
+- **Workspace** 可编辑 Learn 课程邀请函，实时查看海景版式，导出纯文本。
+- **Controls** 展示七个组件。用方向键选择所属系列、切换标签页，按空格键操作开关。点击「预览邀请函」或「清空标题」检查对话框，按 Esc 取消。
+
+示例使用本地数据，不连接 Learn 服务。对应测试见 `workbench/e2e/sky-air.spec.ts`。
 
 ## Seaside theme contract
 

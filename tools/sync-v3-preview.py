@@ -25,7 +25,7 @@ SOURCE = {
     "foundation.css": ROOT / "src" / "v3" / "foundation.css",
     "tokens.json": ROOT / "src" / "v3" / "tokens.json",
 }
-VERSION = "3.2.0-preview.1"
+VERSION = "3.3.0-preview.1"
 
 
 def sha256(path: Path) -> str:

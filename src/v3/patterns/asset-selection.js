@@ -5,6 +5,29 @@
   'use strict';
   if (customElements.get('mf3-asset-selection')) return;
 
+  const fileMarks = {
+    audio: 'M8 17v-4m3 7V10m3 8v-6m3 4v-2',
+    video: 'M10 11l7 4-7 4z',
+    file: 'M7 12h10M7 15h10M7 18h6'
+  };
+
+  function fileIcon(name) {
+    const type = /\.(wav|aiff?|flac|m4a|mp3|ogg)$/i.test(name) ? 'audio'
+      : /\.(mov|mp4|webm|mkv|avi|m4v)$/i.test(name) ? 'video' : 'file';
+    const mark = document.createElement('span');
+    mark.className = 'mf3-file-mark mf3-file-' + type;
+    mark.setAttribute('aria-hidden', 'true');
+    // Only fixed path data is interpolated. Names and categories are text nodes.
+    mark.innerHTML = `<svg viewBox="0 0 24 26" fill="none" stroke="currentColor"
+        stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 1.5h9l7 7V22a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 22V4a2.5 2.5 0 0 1 2-2.5Z"
+        fill="currentColor" fill-opacity=".1" stroke-opacity=".55"/>
+      <path d="M14 1.5V7a1.5 1.5 0 0 0 1.5 1.5H21Z" fill="currentColor" opacity=".3"/>
+      <path d="${fileMarks[type]}" stroke-width="1.5" fill="${type === 'video' ? 'currentColor' : 'none'}"/>
+    </svg>`;
+    return mark;
+  }
+
   class Mayf3AssetSelection extends HTMLElement {
     #items = [];
     #unit = 'MB';
@@ -69,6 +92,9 @@
             <button class="mf3-btn mf3-btn-quiet" data-part="undo" type="button">撤销移出</button>
             <button class="mf3-btn mf3-btn-primary" data-part="remove" type="button">移出清单</button>
           </div>
+          <div class="mf3-assets-columns" aria-hidden="true">
+            <span>名称</span><span>分类</span><span>大小</span>
+          </div>
         </div>
         <p class="mf3-assets-message" data-part="status" role="status"></p>
         <ul class="mf3-assets-list" data-part="rows"></ul>
@@ -120,7 +146,7 @@
         const size = document.createElement('span');
         size.className = 'mf3-asset-size';
         size.textContent = item.size.toLocaleString('zh-CN') + ' ' + this.#unit;
-        label.append(box, info, size);
+        label.append(box, fileIcon(item.name), info, size);
         row.append(label);
         box.addEventListener('change', () => {
           this.#refs.status.textContent = '';

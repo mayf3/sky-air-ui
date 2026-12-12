@@ -1,66 +1,189 @@
-/* Example layout only. Controls use the package without visual overrides. */
+/* A document and inspector. The controls themselves use the package CSS. */
 .sky-demo {
-  max-inline-size: calc(var(--mf-container) * .7);
-  margin-inline: auto;
-  padding: var(--mf-space-14) var(--mf-space-8);
+  --demo-gap: clamp(var(--mf-space-6), 3vw, var(--mf-space-12));
+  max-inline-size: calc(var(--mf-container) * .74);
+  margin: clamp(var(--mf-space-6), 8vh, var(--mf-space-18)) auto;
+  inline-size: calc(100% - 2 * var(--mf-space-8));
+  border: var(--mf-stroke) solid var(--mf-line);
+  border-radius: var(--mf-radius-modal);
+  box-shadow: var(--mf-shadow-window);
+  background: var(--mf-surface-default);
+  overflow: clip;
+  overflow-wrap: anywhere;
 }
 
-.sky-demo-header {
+.sky-demo-header, .sky-demo-tools, .sky-demo-actions, .sky-demo-track,
+.sky-demo-legend, .sky-example-row {
   display: flex;
   align-items: center;
-  gap: var(--mf-space-4);
-  padding-block-end: var(--mf-space-5);
+  gap: var(--mf-space-3);
+}
+.sky-demo-header {
+  min-block-size: var(--mf-topbar);
+  padding: var(--mf-space-3) var(--mf-space-6);
+  background: var(--mf-material-bar);
   border-block-end: var(--mf-stroke) solid var(--mf-line);
+}
+.sky-demo-tools { margin-inline-start: auto; }
+.sky-demo-icon {
+  flex: none;
+  inline-size: var(--mf-control-sm);
+  block-size: var(--mf-control-sm);
+  color: var(--mf-accent);
+}
+.sky-demo h1 {
+  font-size: var(--mf-text-h2);
+  font-weight: var(--mf-weight-strong);
+  line-height: var(--mf-leading-tight);
 }
 
 .sky-demo-layout {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: var(--mf-space-14);
-  align-items: start;
-  margin-block-start: var(--mf-space-8);
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 30%);
+  grid-template-areas: "canvas tools";
 }
-
+.sky-demo-inspector {
+  grid-area: tools;
+  border-inline-start: var(--mf-stroke) solid var(--mf-line);
+  background: var(--mf-surface-subtle);
+  padding: var(--mf-space-6);
+  min-inline-size: 0;
+}
+.sky-demo-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--mf-space-5);
+  padding-block-start: var(--mf-space-2);
+}
+.sky-demo-actions {
+  flex-wrap: wrap;
+  padding-block-start: var(--mf-space-5);
+  border-block-start: var(--mf-stroke) solid var(--mf-line);
+}
+.sky-demo-canvas {
+  grid-area: canvas;
+  min-inline-size: 0;
+  padding: var(--mf-space-6) var(--demo-gap) var(--demo-gap);
+}
+.sky-demo-legend {
+  justify-content: space-between;
+  color: var(--mf-text-secondary);
+  font-size: var(--mf-text-meta);
+  margin-block-end: var(--mf-space-4);
+}
 .sky-demo-preview {
-  background: var(--mf-surface-default);
-  border-radius: var(--mf-radius-panel);
+  border-radius: var(--mf-radius-control);
+  background: var(--mf-surface-raised);
+  border: var(--mf-stroke) solid var(--mf-line);
+  box-shadow: var(--mf-shadow-button);
   overflow: hidden;
 }
-
 .sky-demo-sea {
-  aspect-ratio: 12 / 5;
-  background: url("../../../assets/seaside-hero.jpg") center 70% / cover;
+  aspect-ratio: 2 / 1;
+  background: url("../../../assets/seaside-hero.jpg") center 69% / cover;
 }
-
 .sky-demo-copy {
-  padding: var(--mf-space-8);
+  padding: var(--mf-space-8) var(--mf-space-6) var(--mf-space-10);
   display: grid;
-  gap: var(--mf-space-4);
-  overflow-wrap: anywhere;
+  gap: var(--mf-space-3);
+  text-align: center;
 }
-
-.sky-demo-copy .mf3-between {
-  color: var(--mf-accent);
+.sky-demo-track {
+  color: var(--mf-accent-strong);
   font-size: var(--mf-text-meta);
-  border-block-end: var(--mf-stroke) solid var(--mf-line);
-  padding-block-end: var(--mf-space-3);
+  justify-content: center;
 }
-
+.sky-demo-track span {
+  padding-inline-start: var(--mf-space-3);
+  border-inline-start: var(--mf-stroke) solid var(--mf-control-border);
+}
 .sky-demo-copy h2 {
   font: var(--mf-weight-strong) var(--mf-text-h1)/var(--mf-leading-tight) var(--mf-font-display);
   text-wrap: balance;
 }
-
 .sky-demo-copy p { color: var(--mf-text-secondary); text-wrap: pretty; }
 .sky-demo-text { white-space: pre-wrap; }
+.sky-demo .mf3-pre { white-space: pre-wrap; min-inline-size: 0; }
 
-@media (max-width: 48rem) {
-  .sky-demo { padding: var(--mf-space-5) var(--mf-space-4); }
-  .sky-demo-layout {
-    grid-template-columns: minmax(0, 1fr);
-    margin-block-start: var(--mf-space-4);
-    gap: var(--mf-space-6);
-  }
-  .sky-demo-copy { padding: var(--mf-space-5); }
+/* The comparison board keeps content and order constant across both themes. */
+.sky-samples { max-inline-size: calc(var(--mf-container) * .62); }
+.sky-examples { padding-inline: var(--demo-gap); }
+.sky-example {
+  display: grid;
+  grid-template-columns: minmax(9rem, 22%) minmax(0, 1fr);
+  gap: var(--mf-space-6);
+  align-items: start;
+  padding-block: var(--mf-space-6);
+}
+.sky-example + .sky-example { border-block-start: var(--mf-stroke) solid var(--mf-line); }
+.sky-example h2 {
+  font-size: var(--mf-text-h3);
+  font-weight: var(--mf-weight-strong);
+}
+.sky-example h2 span {
+  display: block;
+  color: var(--mf-text-secondary);
+  font-weight: normal;
+  font-size: var(--mf-text-meta);
+}
+.sky-example-row { flex-wrap: wrap; }
+.sky-example-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: var(--mf-space-4);
+}
+.sky-example-note {
+  padding-block-start: var(--mf-space-2);
+  color: var(--mf-text-secondary);
+  font-size: var(--mf-text-meta);
+}
+.sky-draft strong {
+  font-size: var(--mf-text-h3);
+  font-weight: var(--mf-weight-strong);
+}
+.sky-draft span {
+  margin-inline-start: var(--mf-space-3);
+  color: var(--mf-text-secondary);
+  font-size: var(--mf-text-meta);
+}
+.sky-draft p { padding-block-start: var(--mf-space-1); }
+
+@media (max-width: 56rem) {
+  .sky-demo { margin-block: var(--mf-space-5); inline-size: calc(100% - 2 * var(--mf-space-4)); }
+  .sky-demo-inspector { padding: var(--mf-space-5); }
   .sky-demo-copy h2 { font-size: var(--mf-text-h2); }
+  .sky-demo-copy { padding: var(--mf-space-6); }
+  .sky-demo-sea { aspect-ratio: 3 / 2; }
+}
+@media (max-width: 44rem) {
+  .sky-demo {
+    margin: 0;
+    inline-size: 100%;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    min-block-size: 100dvh;
+  }
+  .sky-demo-header { padding: var(--mf-space-2) var(--mf-space-4); gap: var(--mf-space-2); }
+  .sky-demo-tools { gap: var(--mf-space-2); }
+  .sky-demo-layout { display: block; }
+  .sky-demo-inspector { border-inline-start: 0; padding: var(--mf-space-4); }
+  .sky-demo-fields { padding-block-start: 0; gap: var(--mf-space-3); }
+  .sky-demo-actions { padding-block-start: var(--mf-space-3); }
+  .sky-demo-canvas { padding: var(--mf-space-4); }
+  .sky-demo-legend { margin-block-end: var(--mf-space-3); }
+  .sky-demo-sea { aspect-ratio: 12 / 5; }
+  .sky-demo-copy { padding: var(--mf-space-5) var(--mf-space-3); gap: var(--mf-space-2); }
+  .sky-examples { padding-inline: var(--mf-space-4); }
+  .sky-example, .sky-example-fields { grid-template-columns: minmax(0, 1fr); gap: var(--mf-space-3); }
+  .sky-example { padding-block: var(--mf-space-4); }
+  .sky-example h2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--mf-space-2); }
+  .sky-example-row { gap: var(--mf-space-2); }
+}
+@media (max-width: 24rem) {
+  .sky-example-badges {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    justify-items: start;
+  }
 }

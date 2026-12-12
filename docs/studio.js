@@ -9,6 +9,7 @@
   const evidence = byId("evidence");
   const rows = Array.from(byId("tasks").querySelectorAll("[data-task]"));
   const edits = { light: {}, dark: {} };
+  const swatches = form.querySelectorAll("[data-tone]");
   let selected = rows[0];
 
   const records = {
@@ -88,9 +89,18 @@
       byId(label).textContent = color.toUpperCase();
     }
     specimen.toggleAttribute("data-custom-accent", Boolean(values.accent));
+    for (const swatch of swatches) {
+      const token = "--mf-" + swatch.dataset.tone;
+      const value = tokens.getPropertyValue(token).trim();
+      swatch.setAttribute("aria-pressed", String(value.toLowerCase() === accentPicker.value));
+      swatch.style.setProperty("--tone", "var(" + token + ")");
+      swatch.title = swatch.getAttribute("aria-label") + " · " + value.toUpperCase();
+    }
     specimen.dataset.size = byId("type-size").value;
     specimen.dataset.face = byId("typeface").value;
     specimen.dataset.density = byId("density").value;
+    byId("preview-description").textContent = ["theme", "typeface", "density"]
+      .map(id => byId(id).selectedOptions[0].textContent).join(" · ");
     refreshMetrics();
   }
 
@@ -112,6 +122,16 @@
     evidence.textContent = records[id].evidence;
     setEvidence(false);
     refreshMetrics();
+  }
+
+  for (const swatch of swatches) {
+    swatch.addEventListener("click", () => {
+      const tone = swatch.dataset.tone;
+      // Default blue uses the foundation's matching hover and selection tokens.
+      edits[theme.value].accent = tone === "accent" ? null :
+        getComputedStyle(swatch).getPropertyValue("--mf-" + tone).trim();
+      applySettings();
+    });
   }
 
   form.addEventListener("input", event => {

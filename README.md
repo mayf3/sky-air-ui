@@ -4,13 +4,21 @@
 
 私有源仓库为 [mayf3/mayf3-visual-system](https://github.com/mayf3/mayf3-visual-system)。
 
-## 试用 Sky Air 3.2
+## Sky Air 3.3 · Mac 海景版
 
-这次更新的版本为 `3.2.0-preview.1`。直接打开[交互组件目录](docs/ui-elements-showcase.html)即可离线浏览。按 ⌘K 或 Ctrl K 搜索中英文组件名，调整尺寸和表单状态后展开代码。复制的 HTML 需要加载 V3 样式，示例页的交互逻辑留给消费方实现。
+`3.3.0-preview.1` 供各项目独立选择。克隆后直接打开[组件总览](docs/ui-elements-showcase.html)，按 ⌘K 或 Ctrl K 搜索中英文组件名。切换尺寸、密度或外观，展开“代码”即可取用 HTML。示例需要 V3 基础样式，接入方负责交互和业务数据。
 
-- **原生页面** 按[接入说明](docs/native-patterns.md)同步到项目内的固定目录，按需包含执行追踪、容量条和批量选择。升级前核对本地差异。
-- **React** 本地运行 `pnpm --filter @mayf3/workbench dev`，在 Foundation / Sky Air / Workspace 打开课程邀请函。七个组件复用 React Aria 和 [Sky Air 样式映射](packages/react/README.md#sky-air--v3-预览)。默认外观保持原样，包未发布到 npm。
-- **评审** [设计取舍](docs/PRODUCT.md)记录了参考来源与原始问题。此版本供项目单独试用，已固定的 `0.1.0` 发布包和生产站点保持原样。
+![Sky Air 岬角灯塔与帆船](docs/coast.svg)
+
+桌面目录和工具栏常驻，正文单独滚动。海景来自仓库内的[原图](assets/seaside-hero.jpg)与[昼夜灯塔插画](docs/coast.svg)。窄屏收起侧栏和窗外壁纸，保留正文里的海岸。两张图均不随基础样式同步。
+
+### 选择接入方式
+
+- **原生 Web**　按[同步和升级说明](docs/native-patterns.md)把样式固定在消费项目内。需要执行追踪、容量条与批量选择时，加 `--with-patterns`。只在目标区域加 `.mf3`，可在同一节点设置 `data-theme="dark"`。
+- **React**　运行 `pnpm --filter @mayf3/workbench dev`，在 **Foundation / Sky Air** 下打开 **Controls** 或 **Workspace**，分别试用七个组件或编辑课程邀请函。按 [React 接入说明](packages/react/README.md)显式加载 V3、组件样式与 Sky Air 映射。默认 React 外观不变，包未发布到 npm。
+- **从 3.2 升级**　[3.2.0-preview.1 基线](https://github.com/mayf3/mayf3-visual-system/tree/4873c84c152533afadef74a5ea5f5d92501dcf7c)保留旧版交互目录。3.3 桌面按钮最小高度由 32 / 40 / 48 调为 28 / 34 / 42 px，640 px 及以下保留至少 40 px。核对固定行高、表单、焦点环和暗色覆盖后，再更新项目副本与锁文件。详见[设计取舍](docs/PRODUCT.md)和[尺寸与语义变量](docs/layout-grammar.md)。
+
+此预览未改动 `0.1.0` 发布包，未自动升级任何消费项目或部署网站。
 
 ### 本地核对
 
@@ -54,17 +62,18 @@ V3 不是新主题，而是一套面向 Coding Agent 的设计操作系统。发
 - `docs/release-and-consumption-v3.md`：版本、不可变发布、消费者升级与安全边界。
 - `docs/research/`：第三方设计工程研究与机器可读能力矩阵；`ATTRIBUTION.md` 记录来源与许可。
 - `skills/mayf3-design/`：短入口 + 8 个按任务加载的模块，替换“给 body 加海景类”的旧工作方式。
-- `src/v3/`：V3 语义 Token 与 Foundation CSS，浅色默认采用 Sky Air 的浅天蓝画布、白色面板和蓝色操作态；`tools/sync-v3-preview.py` 写入消费者并生成 lock。
+- `src/v3/`：V3 语义 Token 与 Foundation CSS，浅色默认采用 Sky Air 的冷灰画布、白色面板和海蓝操作态；`tools/sync-v3-preview.py` 写入消费者并生成 lock。
 - `registry/patterns-v3.json`：V3 模式注册表，状态严格区分 preview/planned；不把预览说成稳定实现。
 
 [组件展示页](docs/ui-elements-showcase.html) 和[任务列表密度对照](docs/density-comparison.html) 直接加载 V3 样式。
 
 ### 可交互示例
 
-从仓库根目录打开以下 HTML 即可试用。三个示例共用 V3 主题。
+从仓库根目录打开以下 HTML 即可试用。各页共用 V3 主题。
 
 | 示例 | 可以验证的交互 |
 | --- | --- |
+| [任务列表密度对照](docs/density-comparison.html) | A 保留原始行距，B 联动控件与行高。切换档位可查看实测值。 |
 | [配色与排版试用](docs/studio.html) | 用中文任务切换画布、主操作色、标题字体、字号与密度，查看四组文字对比度。 |
 | [任务执行追踪](docs/trace-inspector.html) | 从一条执行记录打开步骤证据，返回原记录或切换其他任务。 |
 | [素材容量与批量选择](docs/asset-selection.html) | 按分类筛选、勾选并移出示例素材，核对容量变化并撤销。 |

@@ -49,6 +49,12 @@
       const limit = document.createElement('span');
       limit.textContent = '已用 / 总量 ' + amount(capacity);
       summary.append(total, ' ', limit);
+      if (capacity) {
+        const percentage = document.createElement('span');
+        percentage.className = 'mf3-capacity-percent';
+        percentage.textContent = (used / capacity).toLocaleString('zh-CN', { style: 'percent', maximumFractionDigits: 1 });
+        summary.append(percentage);
+      }
 
       const bar = document.createElement('div');
       bar.className = 'mf3-capacity-track';
@@ -68,9 +74,11 @@
         button.type = 'button';
         button.dataset.category = entry.label;
         button.className = 'mf3-capacity-key';
+        const name = document.createElement('span');
+        name.textContent = entry.label;
         const count = document.createElement('span');
         count.textContent = amount(entry.amount);
-        button.append(swatch, entry.label, count);
+        button.append(swatch, name, count);
         button.addEventListener('click', () => {
           this.#activeLabel = this.#activeLabel === entry.label ? null : entry.label;
           this.#highlight();

@@ -1,17 +1,19 @@
 # V3 原生交互组件接入
 
-[组件展示页](ui-elements-showcase.html) 提供三个可交互入口。配色与排版试用是设计工具，执行追踪、容量分解与批量选择是可以嵌入产品的独立 Web 组件。当前状态为 preview，示例使用本地数据。
+[组件展示页](ui-elements-showcase.html) 提供 Sky Air 3.3 Mac 海景版的交互入口。[试用台](studio.html)和[密度对照](density-comparison.html)是设计工具，执行追踪、容量分解与批量选择是可以嵌入产品的独立 Web 组件。当前状态为 preview，示例使用本地数据。
 
 ## 加载
 
-在共享仓库运行以下命令，其中 `public` 为使用方的静态目录。
+当前预览为 `3.3.0-preview.1`。在共享仓库运行以下命令，其中 `public` 为消费方的静态目录。首次只需样式时省略 `--with-patterns`。
 
 ```sh
 python3 tools/sync-v3-preview.py --public ../my-product/public --with-patterns
 python3 tools/sync-v3-preview.py --public ../my-product/public --check
 ```
 
-静态资源写入 `public/v3/`。默认同步仅包含主题。已选择组件的副本会在后续同步时保留组件，并通过同一份 lock 校验。各组件使用原生脚本，在 `.mf3` 主题节点下加载，可按需选用。已有深色主题通过 `data-theme="dark"` 生效。
+静态资源写入 `public/v3/`。默认同步仅包含主题。已选择组件的副本会在后续同步时保留组件，并通过同一份 lock 校验。各组件使用原生脚本，在 `.mf3` 主题节点下加载，可按需选用。在同一主题节点设置 `data-theme="dark"` 可启用深色。脚本不复制文档页、海景图或灯塔插画，不改动项目入口。
+
+从 3.2 升级时，先在独立静态目录试用，比较原副本与新文件。已有文件不同会拒绝覆盖，确认保留了项目定制后才在同步命令中追加 `--force`。随后运行 `--check` 核对版本与文件哈希，将 `v3/lock.json` 和对应文件一起纳入消费项目的版本管理。回退时一并恢复旧文件和旧锁。
 
 ```html
 <link rel="stylesheet" href="./v3/foundation.css">

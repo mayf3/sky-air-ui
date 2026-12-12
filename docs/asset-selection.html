@@ -11,47 +11,61 @@
   <link rel="stylesheet" href="preview.css">
   <script defer src="preview.js"></script>
   <style>
-    .asset-page h1 { margin-block: var(--mf-space-6) var(--mf-space-2); }
     .asset-workspace {
       display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
       gap: var(--mf-space-8);
-      margin-block-start: var(--mf-space-6);
-      padding: var(--mf-space-8);
-      background: var(--mf-surface-default);
-      border: var(--mf-stroke) solid var(--mf-line);
+      padding-block-start: var(--mf-space-6);
+    }
+    .asset-workspace > * { min-inline-size: 0; }
+    .asset-workspace aside {
+      align-self: start;
+      background: var(--mf-surface-subtle);
+      padding: var(--mf-space-6);
       border-radius: var(--mf-radius-panel);
     }
-    .asset-workspace section + section {
-      padding-inline-start: var(--mf-space-8);
-      border-inline-start: var(--mf-stroke) solid var(--mf-line);
+    .asset-title {
+      display: flex;
+      align-items: center;
+      gap: var(--mf-space-3);
     }
-    .asset-page h2 { margin-block-end: var(--mf-space-3); }
+    .asset-title svg {
+      inline-size: var(--mf-space-12);
+      color: var(--mf-chart-1);
+    }
+    #capacity-heading { margin-block: var(--mf-space-6) var(--mf-space-1); }
+    #assets-heading { margin-block-end: var(--mf-space-2); }
+    .asset-page .asset-note {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--mf-space-2);
+      color: var(--mf-text-secondary);
+      font-size: var(--mf-text-meta);
+      margin-block-start: var(--mf-space-4);
+    }
+    .asset-note svg { margin-block-start: var(--mf-space-0-5); }
+    @media (width > 60rem) and (height > 34rem) {
+      .asset-workspace aside { position: sticky; inset-block-start: var(--mf-space-4); }
+    }
+    @media (max-width: 72rem) {
+      .asset-workspace { gap: var(--mf-space-5); grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); }
+      .asset-workspace aside { padding: var(--mf-space-4); }
+    }
     @media (max-width: 60rem) {
       .asset-workspace {
         grid-template-columns: minmax(0, 1fr);
-        gap: var(--mf-space-5);
-        padding: var(--mf-space-5);
+        gap: var(--mf-space-4);
+        padding-block-start: var(--mf-space-4);
       }
-      .asset-workspace section + section {
-        border-inline-start: 0;
-        padding-inline-start: 0;
-        border-block-start: var(--mf-stroke) solid var(--mf-line);
-        padding-block-start: var(--mf-space-5);
-      }
-    }
-    @media (max-width: 36rem) {
-      .asset-page h1 { margin-block-start: var(--mf-space-3); }
-      .asset-workspace {
-        margin-block-start: var(--mf-space-4);
-        margin-inline: calc(-1 * var(--mf-space-4));
-        border-inline: 0;
+      .asset-workspace aside {
+        background: transparent;
         border-radius: 0;
-        padding: var(--mf-space-4);
-        gap: var(--mf-space-3);
+        padding: 0 0 var(--mf-space-2);
+        border-block-end: var(--mf-stroke) solid var(--mf-line);
       }
-      .asset-workspace section + section { padding-block-start: var(--mf-space-4); }
-      .asset-page h2 { margin-block-end: var(--mf-space-2); }
+      .asset-title svg { inline-size: var(--mf-space-10); }
+      #capacity-heading { margin-block-start: var(--mf-space-4); }
+      #assets-heading { margin-block-end: 0; }
     }
   </style>
 </head>
@@ -64,16 +78,27 @@
       </a>
       <button type="button" class="mf3-btn mf3-btn-quiet" id="appearance">切换到深色</button>
     </nav>
-    <h1 class="mf3-h1">素材清单</h1>
-    <p class="mf3-body">勾选素材查看合计大小。移出和撤销会更新本页示例，磁盘文件不受影响。</p>
     <div class="asset-workspace">
-      <section aria-labelledby="capacity-heading">
-        <h2 class="mf3-h2" id="capacity-heading">工作区容量</h2>
+      <aside aria-labelledby="capacity-heading">
+        <div class="asset-title">
+          <svg viewBox="0 0 48 40" aria-hidden="true">
+            <path fill="currentColor" d="M1 34V7q0-5 5-5h9q2 0 4 2l3 3h20q5 0 5 5v22q0 4-4 4H5q-4 0-4-4Z"/>
+            <rect x="4" y="9.5" width="40" height="25" rx="3" fill="var(--mf-surface-default)"/>
+            <rect x="1" y="12" width="46" height="26" rx="4" fill="color-mix(in srgb, currentColor 52%, var(--mf-surface-default))"/>
+            <path fill="currentColor" opacity=".45" d="M1 16c0-4 4-4 4-4h38c4 0 4 4 4 4v18q0 4-4 4H5q-4 0-4-4Z"/>
+          </svg>
+          <h1 class="mf3-h1">素材清单</h1>
+        </div>
+        <h2 class="mf3-h3" id="capacity-heading">工作区容量</h2>
         <mf3-capacity-meter id="capacity"></mf3-capacity-meter>
-      </section>
+      </aside>
       <section aria-labelledby="assets-heading">
         <h2 class="mf3-h2" id="assets-heading">工作区文件</h2>
         <mf3-asset-selection id="assets"></mf3-asset-selection>
+        <p class="asset-note">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v4m0-6v.2"/></svg>
+          勾选素材查看合计大小。移出和撤销会更新本页示例，磁盘文件不受影响。
+        </p>
       </section>
     </div>
   </main>
@@ -98,6 +123,23 @@
       const list = document.getElementById('assets');
       list.data = { unit: MiB, items };
       updateMeter(items);
+      // The example links two independent native controls. A standalone legend
+      // still highlights the capacity bar without filtering a host's files.
+      const filter = list.querySelector('[data-part="filter"]');
+      meter.addEventListener('click', event => {
+        const key = event.target.closest('button[data-category]');
+        if (!key) return;
+        const next = key.getAttribute('aria-pressed') === 'true' ? key.dataset.category : '';
+        if (filter.value === next) return;
+        filter.value = next;
+        filter.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      filter.addEventListener('change', () => {
+        const keys = [...meter.querySelectorAll('button[data-category]')];
+        const active = keys.find(key => key.getAttribute('aria-pressed') === 'true');
+        const match = keys.find(key => key.dataset.category === filter.value);
+        if (match !== active) (match || active)?.click();
+      });
       list.addEventListener('mf-assets-change', event => updateMeter(event.detail.items));
     });
   </script>

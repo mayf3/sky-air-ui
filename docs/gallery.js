@@ -2,7 +2,10 @@
   const byId = id => document.getElementById(id);
   const all = selector => [...document.querySelectorAll(selector)];
   const paths = {
-    menu: 'M3 6h18M3 12h18M3 18h18',
+    sidebar: 'M5 4h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3ZM9 4v16M5 8h1M5 11h1M5 14h1',
+    back: 'm15 6-6 6 6 6',
+    waves: 'M2 8q2 2 5 0t5 0 5 0 5 0M2 12q2 2 5 0t5 0 5 0 5 0M2 16q2 2 5 0t5 0 5 0 5 0',
+    settings: 'M9 4 10 2h4l1 2 2 1 2-.3 2.2 3.6-1.6 2.2v3l1.6 2.2-2.2 3.6-2-.3-2 1-1 2h-4l-1-2-2-1-2 .3-2.2-3.6 1.6-2.2v-3L2.8 8.3 5 4.7 7 5 9 4Zm6.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z',
     next: 'm9 6 6 6-6 6', arrow: 'M4 12h16m-6-6 6 6-6 6',
     out: 'M6 18 18 6M7 6h11v11',
     search: 'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5',
@@ -38,36 +41,7 @@
   }
   all('[data-icon]').forEach(el => drawIcon(el, el.dataset.icon));
 
-  // A static engraving: shared control points fan out into the crests.
-  const sea = byId('waves');
-  function wave(first, last, lines, color, opacity) {
-    for (let i = 0; i < lines; i++) {
-      const path = document.createElementNS(sea.namespaceURI, 'path');
-      const t = i / (lines - 1);
-      const p = first.map((v,j) => (v + (last[j]-v)*t).toFixed(2));
-      path.setAttribute('d', 'M' + p.slice(0,2).join(' ') + ' C' + p.slice(2).join(' '));
-      path.setAttribute('stroke', color);
-      path.setAttribute('opacity', opacity);
-      path.setAttribute('stroke-width', narrow.matches ? '2.5' : '1.1');
-      sea.append(path);
-    }
-  }
-  const narrow = matchMedia('(max-width: 44rem)');
-  function drawSea() {
-    sea.replaceChildren();
-    wave([3,138,115,142,147,36,257,68,353,96,403,160,577,134],
-         [3,138,123,141,164,163,258,149,364,133,416,138,577,134],
-         narrow.matches ? 9 : 25,'var(--mf-chart-2)',.42);
-    wave([3,150,127,154,165,89,278,113,405,140,425,-43,577,134],
-         [3,150,126,151,181,183,278,163,397,138,427,139,577,134],
-         narrow.matches ? 14 : 36,'currentColor',.64);
-    wave([73,155,193,173,249,90,337,63,439,31,463,164,577,134],
-         [73,155,192,175,228,199,336,150,429,108,453,156,577,134],
-         narrow.matches ? 9 : 26,'currentColor',.72);
-  }
-  narrow.addEventListener('change', drawSea);
-  drawSea();
-
+  drawIcon(document.querySelector('.sheet-icon'), 'waves');
   let timeout;
   function notify(message) {
     clearTimeout(timeout);
@@ -115,7 +89,9 @@
     toggle.replaceChildren();
     drawIcon(toggle, dark ? 'sun' : 'moon');
     refreshPalette();
-    notify(dark ? '已切换深色外观' : '已切换浅色外观');
+    for (const transition of document.getAnimations()) {
+      if (transition.transitionProperty?.endsWith('color')) transition.finish();
+    }
   };
   const measure = () => all('.type-scale code').forEach(el => {
     el.dataset.role ||= el.textContent;
@@ -128,21 +104,56 @@
   const menu = byId('menu'), query = byId('query');
   const links = all('#directory a');
   const anchors = links.filter(link => link.hash);
+  const surface = document.querySelector('main');
+  const windowFrame = document.querySelector('.gallery-window');
+  const previous = byId('previous'), next = byId('next');
+  const compact = matchMedia('(max-width: 57rem), (max-height: 33rem)');
+  const directory = byId('openDirectory');
+  let collapsed = false;
+  function updateRail() {
+    const small = compact.matches;
+    const label = small ? '打开目录' : collapsed ? '展开侧栏' : '收起侧栏';
+    directory.title = label;
+    directory.setAttribute('aria-label', label);
+    directory.setAttribute('aria-controls', small ? 'menu' : 'desktopRail');
+    if (small) {
+      directory.removeAttribute('aria-expanded');
+      directory.setAttribute('aria-haspopup', 'dialog');
+    } else {
+      directory.removeAttribute('aria-haspopup');
+      directory.setAttribute('aria-expanded', String(!collapsed));
+    }
+    windowFrame.classList.toggle('no-rail', !small && collapsed);
+  }
+  compact.addEventListener('change', updateRail);
+  updateRail();
+  let activeIndex = 0;
   function scrollSpy() {
-    const limit = document.querySelector('.mast').offsetHeight + 24;
-    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 1;
+    const top = surface.getBoundingClientRect().top;
+    const atEnd = surface.scrollTop + surface.clientHeight >= surface.scrollHeight - 1;
     const target = anchors.find(link => link.hash === location.hash);
-    const nearEnd = target && document.querySelector(target.hash).getBoundingClientRect().top >= limit - 24;
+    const nearEnd = target && document.querySelector(target.hash).getBoundingClientRect().top >= top - 1;
     const active = atEnd ? (nearEnd ? target : anchors.at(-1)) : anchors.filter(link =>
-      document.querySelector(link.hash).getBoundingClientRect().top <= limit).at(-1) || anchors[0];
+      document.querySelector(link.hash).getBoundingClientRect().top <= top + 8).at(-1) || anchors[0];
+    if (!active) return;
+    activeIndex = anchors.indexOf(active);
+    previous.disabled = activeIndex === 0;
+    next.disabled = activeIndex === anchors.length - 1;
     for (const link of anchors) {
       if (link === active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
-    byId('current').textContent = active.textContent;
+    byId('current').textContent = activeIndex ? active.textContent : '组件库';
   }
-  document.addEventListener('scroll', scrollSpy, { passive: true });
-  window.addEventListener('hashchange', scrollSpy);
+  previous.onclick = () => anchors[activeIndex - 1]?.click();
+  next.onclick = () => anchors[activeIndex + 1]?.click();
+  surface.addEventListener('scroll', scrollSpy, { passive: true });
+  // History navigation can restore the outer document without moving the inner pane.
+  window.addEventListener('hashchange', () => {
+    const hash = location.hash || '#overview';
+    if (anchors.some(link => link.hash === hash)) document.querySelector(hash).scrollIntoView();
+    scrollSpy();
+  });
   window.addEventListener('resize', scrollSpy);
   scrollSpy();
   const normalize = value => value.toLowerCase().replace(/[\s/-]/g, '');
@@ -177,7 +188,13 @@
       menu.close();
     }
   };
-  byId('find').onclick = byId('openDirectory').onclick = showMenu;
+  byId('find').onclick = showMenu;
+  directory.onclick = () => {
+    if (compact.matches) return showMenu();
+    collapsed = !collapsed;
+    updateRail();
+    scrollSpy();
+  };
   document.addEventListener('keydown', e => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' && !document.querySelector('dialog[open]')) {
       e.preventDefault();
@@ -187,6 +204,10 @@
 
   const modal = byId('modal');
   function confirmSample(title, detail, label, result, danger = false) {
+    modal.classList.toggle('is-danger', danger);
+    const icon = modal.querySelector('.sheet-icon');
+    icon.replaceChildren();
+    drawIcon(icon, danger ? 'trash' : label === '保存更改' ? 'settings' : 'waves');
     byId('dialogTitle').textContent = title;
     byId('dialogDescription').textContent = detail;
     byId('confirm').textContent = label;
@@ -196,7 +217,11 @@
     modal.onclose = () => { if (modal.returnValue === 'confirm') notify(result); };
     modal.showModal();
   }
-  byId('save').onclick = byId('preferences').onclick = () => {
+  byId('preferences').onclick = () => {
+    anchors.find(link => link.hash === '#switches').click();
+    byId('autosave').focus({ preventScroll: true });
+  };
+  byId('save').onclick = () => {
     const current = [byId('density').selectedOptions[0].textContent + '布局',
       byId('autosave').checked ? '自动保存' : '手动保存',
       byId('team').checked ? '团队协作' : '个人使用'];
@@ -298,7 +323,7 @@
     fragment.querySelectorAll('[data-icon]').forEach(el => el.removeAttribute('data-icon'));
     fragment.querySelectorAll('[aria-controls]').forEach(el => el.removeAttribute('aria-controls'));
     fragment.querySelectorAll('a, #searchHint').forEach(el => el.remove());
-    const layout = container.classList.contains('examples') ? 'mf3-row-flex' : 'mf3-stack';
+    const layout = container.classList.contains('examples') ? 'mf3-row-flex' : 'mf3-form-grid';
     return '<div class="mf3 ' + layout + '">\n  ' + fragment.innerHTML.trim().replace(/\n        /g, '\n') + '\n</div>';
   }
   const samples = [];

@@ -5,28 +5,47 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>组件总览 · Mayf3 设计系统</title>
   <link rel="stylesheet" href="../src/v3/foundation.css">
+  <link rel="stylesheet" href="preview.css">
   <link rel="stylesheet" href="gallery.css">
   <script defer src="gallery.js"></script>
 </head>
 <body class="mf3 gallery" data-theme="light">
   <a class="skip" href="#overview">跳到组件总览</a>
-  <header class="mast">
-    <a class="identity" href="#overview" aria-label="Mayf3 设计系统 组件总览">
-      <svg viewBox="0 0 42 32" width="37" height="30" aria-hidden="true" fill="currentColor">
-        <path d="M1 25 10 7Q13 1 18 7L23 15 28 7Q31 1 35 7L42 23Q38 30 32 24L29 18 25 25Q22 30 18 25L13 16 9 25Q5 30 1 25Z"/>
-      </svg>
-      <span>Mayf3</span><small>设计系统</small>
-    </a>
-    <div class="tools">
-      <button id="openDirectory" class="mf3-icon-btn" aria-label="打开目录" title="打开目录" data-icon="menu"></button>
-      <div class="crumb"><span>组件库</span><i data-icon="next"></i><strong id="current">组件总览</strong></div>
-      <button id="find" class="search-trigger" aria-keyshortcuts="Meta+k Control+k" aria-label="搜索组件" title="搜索组件" data-icon="search"><span>搜索组件</span><kbd aria-hidden="true" data-shortcut="⌘ K"></kbd></button>
-      <button id="themeBtn" class="mf3-icon-btn" aria-label="切换到深色" title="切换到深色" data-icon="moon"></button>
-      <button id="preferences" class="avatar" aria-label="MF 工作区设置" title="工作区设置">MF</button>
-    </div>
-  </header>
-
-  <div class="layout">
+  <div class="gallery-window">
+    <header class="mast">
+      <a class="identity" href="#overview" aria-label="Mayf3 组件总览">
+        <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+          <defs>
+            <linearGradient id="daybreak" x2="0" y2="1">
+              <stop stop-color="#2277ef"/><stop offset="1" stop-color="#74dcf7"/>
+            </linearGradient>
+            <clipPath id="mark"><rect width="40" height="40" rx="11"/></clipPath>
+          </defs>
+          <g clip-path="url(#mark)">
+            <rect width="40" height="40" fill="url(#daybreak)"/>
+            <circle cx="27" cy="12" r="5.7" fill="#fff6cc"/>
+            <path fill="#e6faff" d="M0 24Q6 15 11 15T25 24Q34 28 40 16V40H0"/>
+            <path fill="#098fd5" d="M0 27Q10 17 19 22T40 24V40H0"/>
+            <path fill="#0f61d4" d="M0 24Q14 35 27 27T40 22V40H0"/>
+            <rect x=".7" y=".7" width="38.6" height="38.6" rx="10.5" stroke="white" stroke-opacity=".44" fill="none"/>
+          </g>
+        </svg>
+        <span>Mayf3</span>
+      </a>
+      <div class="tools">
+        <button id="openDirectory" class="mf3-icon-btn" aria-controls="desktopRail" aria-expanded="true" aria-label="收起侧栏" title="收起侧栏" data-icon="sidebar"></button>
+        <div class="stepper" role="group" aria-label="浏览章节">
+          <button id="previous" class="mf3-icon-btn" title="上一节" aria-label="上一节" data-icon="back"></button>
+          <button id="next" class="mf3-icon-btn" title="下一节" aria-label="下一节" data-icon="next"></button>
+        </div>
+        <strong id="current">组件库</strong>
+        <button id="find" class="search-trigger" aria-keyshortcuts="Meta+k Control+k" aria-label="搜索组件" title="搜索组件" data-icon="search"><span>搜索组件</span><kbd aria-hidden="true" data-shortcut="⌘ K"></kbd></button>
+        <div class="appearance-tools" role="group" aria-label="外观与设置">
+          <button id="themeBtn" class="mf3-icon-btn" aria-label="切换到深色" title="切换到深色" data-icon="moon"></button>
+          <button id="preferences" class="mf3-icon-btn" aria-label="工作区设置" title="工作区设置" data-icon="settings"></button>
+        </div>
+      </div>
+    </header>
     <aside class="rail" id="desktopRail">
       <nav id="directory" aria-label="组件目录">
         <a class="mf3-nav-item" href="#overview" aria-current="location" data-icon="grid">组件总览</a>
@@ -51,21 +70,16 @@
           <a class="mf3-nav-item" href="./studio.html" data-icon="adjust" data-keywords="配色与排版试用">主题试用台<i data-icon="out"></i></a>
         </div>
       </nav>
-      <div class="rail-footer"><span class="sample-dot"></span>Sky Air <span>v3.2 预览</span></div>
+      <div class="rail-footer"><span data-icon="waves"></span>Sky Air <span>3.3 预览</span></div>
     </aside>
-    <main id="overview" tabindex="-1">
-      <header class="intro">
+    <main aria-label="组件总览">
+      <header class="intro" id="overview" tabindex="-1">
         <div>
           <h1>组件总览</h1>
           <p>试用控件、查看状态，复制示例代码。</p>
-          <a href="./studio.html" data-icon="sliders">配色与排版试用<i data-icon="arrow"></i></a>
+          <a href="./studio.html" data-icon="sliders">试用配色与排版<i data-icon="next"></i></a>
         </div>
-        <svg id="sea" aria-hidden="true" viewBox="0 0 580 195" fill="none" preserveAspectRatio="xMaxYMid meet">
-          <circle cx="116" cy="58" r="26" class="daylight"/>
-          <path class="moonlight" d="M121 33a26 26 0 1 0 20 38 26 26 0 0 1-20-38Z"/>
-          <path d="M172 36q7 -1 11 4q1 -5 8 -6M200 22q4 -1 6 2q1 -3 5 -4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          <g id="waves"></g>
-        </svg>
+        <div id="cape" aria-hidden="true"></div>
       </header>
 
       <section id="buttons" class="specimen">
@@ -104,7 +118,7 @@
         <div class="section-title"><h2>输入与选择 <span>Form Fields</span></h2>
           <button class="source" data-icon="code" aria-label="查看输入与选择代码" aria-expanded="false">代码</button>
         </div>
-        <div class="inputs" data-sample>
+        <div class="mf3-form-grid" data-sample>
           <div class="mf3-field"><label for="workspace">工作区名称</label>
             <input class="mf3-input" id="workspace" value="Personal Agent Studio">
           </div>
@@ -124,16 +138,16 @@
         </div>
       </section>
 
-      <section id="switches" class="specimen">
+      <section id="switches" class="specimen" tabindex="-1">
         <div class="section-title"><h2>开关与分段 <span>Switch / Segmented Control</span></h2>
           <button class="source" data-icon="code" aria-label="查看开关和分段代码" aria-expanded="false">代码</button>
         </div>
-        <div class="preferences" data-sample>
-          <div>
+        <div class="mf3-form-grid" data-sample>
+          <div class="mf3-stack-sm">
             <label class="mf3-toggle"><input type="checkbox" role="switch" id="autosave" checked>自动保存变更</label>
             <label class="mf3-toggle"><input type="checkbox" role="switch" id="team">团队协作</label>
           </div>
-          <div>
+          <div class="mf3-stack-sm">
             <div class="mf3-seg" id="densityTabs" role="group" aria-label="任务列表密度">
               <button data-value="compact" aria-pressed="false" aria-controls="taskQueue">紧凑</button>
               <button data-value="comfortable" aria-pressed="true" aria-controls="taskQueue">舒适</button>
@@ -186,11 +200,11 @@
           <button id="notice" class="mf3-btn mf3-btn-secondary">预览通知</button>
         </div>
       </section>
-      <footer>Mayf3 设计系统 · 3.2 预览版 <span>示例操作仅在本页生效</span></footer>
-      <div id="toast" class="mf3-toast" role="status" aria-atomic="true"></div>
+      <footer>Mayf3 设计系统 · 3.3 预览版 <span>示例操作仅在本页生效</span></footer>
     </main>
   </div>
 
+  <div id="toast" class="mf3-toast" role="status" aria-atomic="true"></div>
   <dialog id="menu" class="mf3-dialog" aria-labelledby="menuTitle">
     <div class="mf3-dialog-head"><h2 id="menuTitle" class="mf3-h2">组件目录</h2>
       <input class="mf3-input" id="query" type="search" aria-label="搜索组件与示例" placeholder="搜索组件与示例" autofocus>
@@ -202,7 +216,7 @@
     <form method="dialog" class="mf3-dialog-actions"><button class="mf3-btn mf3-btn-secondary">关闭</button></form>
   </dialog>
   <dialog class="mf3-dialog" id="modal" aria-labelledby="dialogTitle" aria-describedby="dialogDescription">
-    <header class="mf3-dialog-head"><h2 class="mf3-h2" id="dialogTitle"></h2></header>
+    <header class="mf3-dialog-head"><div class="sheet-icon" aria-hidden="true"></div><h2 class="mf3-h2" id="dialogTitle"></h2></header>
     <div class="mf3-dialog-body"><p id="dialogDescription"></p></div>
     <form method="dialog" class="mf3-dialog-actions">
       <button value="cancel" id="cancel" class="mf3-btn mf3-btn-secondary" autofocus>稍后</button>

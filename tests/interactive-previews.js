@@ -18,7 +18,7 @@
     const defaultColor = byId('canvas-color').value;
     const defaultRatio = byId('ratio-action').textContent;
     const style = node => doc.defaultView.getComputedStyle(node);
-    check(defaultColor === '#eef7ff', 'Sky Air canvas');
+    check(defaultColor === '#f1f6fa', 'Sky Air canvas');
     input(byId('density'), 'compact');
     const compact = position.getBoundingClientRect().height;
     input(byId('density'), 'spacious');
@@ -48,6 +48,23 @@
     const win = doc.defaultView;
     const publish = byId('publish');
     const mobile = win.matchMedia('(max-width: 640px)').matches;
+    const main = doc.querySelector('main');
+    const jump = async id => {
+      doc.querySelector('#directory a[href="#' + id + '"]').click();
+      await new Promise(resolve => win.requestAnimationFrame(resolve));
+    };
+    if (!mobile) {
+      byId('openDirectory').click();
+      check(!byId('desktopRail').offsetWidth, 'sidebar collapses');
+      byId('openDirectory').click();
+      check(byId('desktopRail').offsetWidth, 'sidebar expands');
+    }
+    await jump('fields');
+    check(main.scrollTop > 0, 'directory scrolls the workspace');
+    await jump('overview');
+    check(main.scrollTop === 0, 'overview returns to the top of the workspace');
+    byId('preferences').click();
+    check(doc.activeElement === byId('autosave'), 'settings opens editable controls');
     byId('find').click();
     check(doc.activeElement === byId('query'), 'component search starts at the input');
     for (const [term, id] of [['Button', '#buttons'], ['Status Badge', '#status'],
@@ -58,7 +75,7 @@
     input(byId('query'), '没有这个组件');
     check(!byId('nothing').hidden, 'empty search result');
     byId('menu').close();
-    for (const [size, height, font] of [['sm', mobile ? 40 : 32, 13], ['md', 40, 14], ['lg', 48, 14]]) {
+    for (const [size, height, font] of [['sm', mobile ? 40 : 28, 13], ['md', mobile ? 40 : 34, 14], ['lg', 42, 14]]) {
       const choice = doc.querySelector('#sizes [data-size="' + size + '"]');
       choice.click();
       const style = win.getComputedStyle(publish);
@@ -77,6 +94,7 @@
     input(byId('endpoint'), 'https://example.com');
     check(byId('endpoint').getAttribute('aria-invalid') === 'false' && byId('addressHint').hidden, 'URL validation clears');
     const density = byId('density');
+    check(density.offsetHeight >= (mobile ? 40 : 34), 'native select keeps its target height');
     const row = byId('taskQueue').tBodies[0].rows[0];
     density.value = 'compact';
     density.dispatchEvent(new Event('change', { bubbles: true }));
@@ -95,6 +113,7 @@
     await Promise.resolve();
     check(copied && copied === doc.querySelector('#fields-code pre').textContent, 'copy matches visible example');
     const sample = new DOMParser().parseFromString(copied, 'text/html');
+    check(sample.querySelector('.mf3-form-grid'), 'field layout is part of the exported example');
     check(sample.querySelector('.mf3 #workspace').value === name, 'copied field preserves edits and escaping');
     check(sample.querySelector('#density').value === 'spacious' && !sample.querySelector('[aria-controls]'), 'copied selection is standalone');
 
