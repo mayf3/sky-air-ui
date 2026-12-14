@@ -1,6 +1,6 @@
 # @mayf3/ui-react
 
-React implementation of the Mayf3 UI Foundation. React Aria Components owns accessible interaction behavior; Mayf3 owns the visual layer, which consumes shared `--mf-*` semantic tokens only.
+React components for Sky Air UI. React Aria Components provides accessible interactions. Sky Air UI styles the controls using the shared `--mf-*` semantic tokens.
 
 ## Status
 
@@ -57,7 +57,7 @@ Choose theme axes at the product boundary; the axes are orthogonal:
 - `data-density`: `compact | comfortable | spacious`
 - `data-expression`: `quiet | neutral | expressive`
 
-The default expression is `quiet`/neutral unless set; the Mayf3 visual baseline is `expressive + comfortable`. Component CSS never hardcodes colors — dark mode, density and expression come entirely from tokens.
+The default expression is `quiet`/neutral unless set; the Sky Air UI visual baseline is `expressive + comfortable`. Component CSS never hardcodes colors — dark mode, density and expression come entirely from tokens.
 
 ## Components
 

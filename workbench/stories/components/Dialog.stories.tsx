@@ -10,7 +10,7 @@ const meta: Meta<typeof Dialog> = {
     docs: {
       description: {
         component:
-          "模态对话框。React Aria Modal/ModalOverlay/Dialog 负责焦点圈闭与恢复、Escape、滚动锁、模态语义；Mayf3 负责遮罩层次与出现动效。\n\n" +
+          "模态对话框。React Aria Modal/ModalOverlay/Dialog 负责焦点圈闭与恢复、Escape、滚动锁、模态语义；Sky Air UI 负责遮罩层次与出现动效。\n\n" +
           "**API**：`isOpen/onOpenChange`（受控）、`title`（aria-labelledby 目标）、`description`、`children`、`footer`（操作行，调用方提供按钮）、" +
           "`isDismissable`（默认 true：Escape/点遮罩关闭）、`size`（sm|md|lg）。\n\n" +
           "**适用**：确认操作、短表单、需要用户明确决策的打断。\n" +

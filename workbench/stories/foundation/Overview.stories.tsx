@@ -14,8 +14,8 @@ export default meta;
 export const Overview = {
   render: () => (
     <div className="mf-demo-section" style={{ maxWidth: 720 }}>
-      <h1 className="mf-demo-title">Mayf3 UI Foundation 工作台</h1>
-      <p className="mf-demo-label">React Aria 行为层 + Mayf3 视觉层 + 共享 Semantic Tokens</p>
+      <h1 className="mf-demo-title">Sky Air UI 工作台</h1>
+      <p className="mf-demo-label">React Aria 提供交互行为，Sky Air UI 使用共享语义变量定义外观。</p>
 
       <div className="mf-demo-panel">
         <h2 className="mf-demo-title">CSS 加载顺序</h2>

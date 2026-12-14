@@ -1,8 +1,8 @@
-# Mayf3 Layout Grammar
+# Sky Air UI Layout Grammar
 
 **Sky Air · Mac 海景版** · 3.3.0-preview.1 · 待设计验收
 
-[3.2 历史尺寸](https://github.com/mayf3/mayf3-visual-system/blob/4873c84c152533afadef74a5ea5f5d92501dcf7c/docs/layout-grammar.md)保留在原提交中。
+[3.2 历史尺寸](https://github.com/mayf3/sky-air-ui/blob/4873c84c152533afadef74a5ea5f5d92501dcf7c/docs/layout-grammar.md)保留在原提交中。
 Companion to `docs/product-archetypes.md`. This file defines the reusable spatial language; it does not define page templates.
 
 ---

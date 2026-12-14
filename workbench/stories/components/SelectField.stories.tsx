@@ -17,7 +17,7 @@ const meta: Meta<typeof SelectField> = {
     docs: {
       description: {
         component:
-          "下拉选择。React Aria Select/ListBox/Popover 负责弹出层定位、键盘选择（上下键、Enter、Escape、首字母跳转）、焦点返回；Mayf3 负责视觉。\n\n" +
+          "下拉选择。React Aria Select/ListBox/Popover 负责弹出层定位、键盘选择（上下键、Enter、Escape、首字母跳转）、焦点返回；Sky Air UI 负责视觉。\n\n" +
           "**API**：`label`（必填）、`items: {id,label}[]`、`value/defaultValue/onChange(null|string)`（受控值可为 null 表示清除）、" +
           "`placeholder`、`isRequired`、`isDisabled`、`isInvalid + errorMessage`、`description`、`size`、`emptyMessage`。\n\n" +
           "**适用**：互斥的单选项 ≤ 20 项；更多项考虑搜索式选择。\n" +

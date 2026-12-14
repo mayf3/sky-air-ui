@@ -9,7 +9,7 @@ const meta: Meta<typeof Button> = {
     docs: {
       description: {
         component:
-          "操作按钮。React Aria 提供键盘激活（Enter/Space）、焦点与按压语义；Mayf3 只负责视觉。\n\n" +
+          "操作按钮。React Aria 提供键盘激活（Enter/Space）、焦点与按压语义；Sky Air UI 只负责视觉。\n\n" +
           "**API**：`intent`（primary 主操作 / secondary 次级 / quiet 低强调 / danger 破坏性）、`size`（sm|md|lg，md 跟随密度轴）、" +
           "`loading`（禁止重复触发 + aria-busy + 保留 accessible name）、`isDisabled`，其余原生 button / React Aria 属性透传。\n\n" +
           "**适用**：一个视图只放一个 primary；表单提交、确认、入口跳转。\n" +

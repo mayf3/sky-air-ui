@@ -1,9 +1,9 @@
 # React UI Foundation 本地实施交接单
 
 日期：2026-11-27
-仓库：`mayf3/mayf3-visual-system`
+仓库：`mayf3/sky-air-ui`
 目标分支：`codex/react-components-v1`
-当前 PR：[#2 feat(react): add accessible expressive component package](https://github.com/mayf3/mayf3-visual-system/pull/2)
+当前 PR：[#2 feat(react): add accessible expressive component package](https://github.com/mayf3/sky-air-ui/pull/2)
 
 ## 0. 任务目标
 

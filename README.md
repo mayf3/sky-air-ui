@@ -1,6 +1,6 @@
-# Mayf3 统一视觉
+# Sky Air UI
 
-**Sky Air 3.3 · Mac 海景版** 是一套可跨项目复用的 Web 组件库。原生 HTML 和 React 共用一套配色、排版和交互样式，从桌面窗口到手机单栏都能使用。
+**Sky Air UI** 是一套可跨项目复用的 Web 组件库。原生 HTML 和 React 共用一套配色、排版和交互样式，从桌面窗口到手机单栏都能使用。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/views/sky-air-3.3/overview-dark.png">
@@ -8,7 +8,7 @@
   <img src="docs/views/sky-air-3.3/overview.png" width="100%" alt="Sky Air 组件目录，左侧按用途导航，右侧展示海岸灯塔、按钮、状态标签和表单">
 </picture>
 
-[日间海岸](docs/views/sky-air-3.3/overview.png) · [月夜灯塔](docs/views/sky-air-3.3/overview-dark.png) · [分享长图](docs/views/sky-air-3.3/Mayf3-Sky-Air-3.3.png) · [接入指南](#选择接入方式)
+[日间海岸](docs/views/sky-air-3.3/overview.png) · [月夜灯塔](docs/views/sky-air-3.3/overview-dark.png) · [分享长图](docs/views/sky-air-3.3/Sky-Air-UI-3.3.png) · [接入指南](#选择接入方式)
 
 ## 手机上的组件与应用
 
@@ -41,7 +41,7 @@
 
 - **原生 Web**　按[同步和升级说明](docs/native-patterns.md)把样式固定在消费项目内。需要执行追踪、容量条与批量选择时，加 `--with-patterns`。只在目标区域加 `.mf3`，可在同一节点设置 `data-theme="dark"`。
 - **React**　运行 `pnpm --filter @mayf3/workbench dev`，在 **Foundation / Sky Air** 下打开 **Controls** 或 **Workspace**，分别试用七个组件或编辑课程邀请函。按 [React 接入说明](packages/react/README.md)显式加载 V3、组件样式与 Sky Air 映射。默认 React 外观不变，包未发布到 npm。
-- **从 3.2 升级**　[3.2.0-preview.1 基线](https://github.com/mayf3/mayf3-visual-system/tree/4873c84c152533afadef74a5ea5f5d92501dcf7c)保留旧版交互目录。3.3 桌面按钮最小高度由 32 / 40 / 48 调为 28 / 34 / 42 px，640 px 及以下保留至少 40 px。核对固定行高、表单、焦点环和暗色覆盖后，再更新项目副本与锁文件。详见[设计取舍](docs/PRODUCT.md)和[尺寸与语义变量](docs/layout-grammar.md)。
+- **从 3.2 升级**　[3.2.0-preview.1 基线](https://github.com/mayf3/sky-air-ui/tree/4873c84c152533afadef74a5ea5f5d92501dcf7c)保留旧版交互目录。3.3 桌面按钮最小高度由 32 / 40 / 48 调为 28 / 34 / 42 px，640 px 及以下保留至少 40 px。核对固定行高、表单、焦点环和暗色覆盖后，再更新项目副本与锁文件。详见[设计取舍](docs/PRODUCT.md)和[尺寸与语义变量](docs/layout-grammar.md)。
 
 此预览未改动 `0.1.0` 发布包，未自动升级任何消费项目或部署网站。
 
@@ -59,10 +59,10 @@ pnpm --filter @mayf3/workbench test --update-snapshots=none
 
 ## 仓库目录
 
-私有源仓库为 [mayf3/mayf3-visual-system](https://github.com/mayf3/mayf3-visual-system)。
+公开仓库为 [mayf3/sky-air-ui](https://github.com/mayf3/sky-air-ui)。
 
 - `src/`：可编辑的视觉变量与基础 CSS。
-- `packages/react/`：React 组件实现（React Aria Components 行为层 + Mayf3 视觉层）；Button、TextField、SelectField、Dialog、Tabs、Switch、StatusBadge 七个组件已通过构建、单元测试、浏览器与可访问性验收，标记为 stable；package 本身不发布，消费由各项目显式决定。
+- `packages/react/`：React 组件实现（React Aria Components 行为层 + Sky Air UI 视觉层）；Button、TextField、SelectField、Dialog、Tabs、Switch、StatusBadge 七个组件已通过构建、单元测试、浏览器与可访问性验收，标记为 stable；package 本身不发布，消费由各项目显式决定。
 - `workbench/`：组件工作台（Storybook 10）。`pnpm --filter @mayf3/workbench dev` 本地启动；`pnpm build:workbench` 产出静态站。Playwright 键盘/A11y/视觉回归测试位于 `workbench/e2e/`。
 - `tools/`：发布打包、消费同步、token 生成（`generate-theme-css.mjs`）、token 完整性检查（`check-tokens.mjs`）、package exports 冒烟（`check-exports.mjs`）。
 - `assets/seaside-hero.jpg`：沿用 Learn 原图，保留其原有使用范围。

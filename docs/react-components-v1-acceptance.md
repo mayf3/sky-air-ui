@@ -98,7 +98,7 @@ eslint.config.js / package.json / pnpm-workspace.yaml / pnpm-lock.yaml
 
 ## 8. PR 状态
 
-- PR #2：https://github.com/mayf3/mayf3-visual-system/pull/2
+- PR #2：https://github.com/mayf3/sky-air-ui/pull/2
 - 分支 `codex/react-components-v1`，head 以 push 后 GitHub 显示为准（见 PR 描述中的验证证据）
 - 状态：**Ready for review（非 Draft）**——全部 DoD 项通过；**未 merge**，等待独立审阅
 

@@ -1,10 +1,10 @@
-# Mayf3 组件展示与试用
+# Sky Air UI 组件展示与试用
 
 这份记录只覆盖仓库内的设计工具。使用者要在桌面或手机上为其他项目挑选控件并检验实际交互。依据为本次需求、README、组件注册表、现有 HTML 和浏览器检查。接入频率、各消费者的框架版本及真实设备覆盖未知。
 
 ## Sky Air 3.3 · Mac 海景版
 
-`3.3.0-preview.1` 是由各项目主动接入的 Web 预览。原生 HTML、Web 组件与 React 共用 V3 的尺寸、颜色和状态语义。这里的尺寸是 Mayf3 在浏览器中的选择。
+`3.3.0-preview.1` 是由各项目主动接入的 Web 预览。原生 HTML、Web 组件与 React 共用 V3 的尺寸、颜色和状态语义。这里的尺寸是 Sky Air UI 在浏览器中的选择。
 
 - 参考 Apple 的 [macOS 设计指南](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos) 和[侧栏指南](https://developer.apple.com/design/human-interface-guidelines/sidebars)，[组件总览](ui-elements-showcase.html)把可折叠目录、搜索和章节导航留在视野内，正文单独滚动。手机上用同一份目录打开搜索对话框。
 - 参考 [Apple 材质指南](https://developer.apple.com/design/human-interface-guidelines/materials)，导航层可以透出背景，正文保持实色。桌面窗外沿用[海景原图](../assets/seaside-hero.jpg)，标题旁用[本地昼夜插画](coast.svg)画出灯塔、帆船和岬角。两者均由演示页按需加载，组件本身不依赖图片。
@@ -32,7 +32,7 @@
 
 ## 3.2 历史与三种构图草案
 
-[3.2.0-preview.1](https://github.com/mayf3/mayf3-visual-system/tree/4873c84c152533afadef74a5ea5f5d92501dcf7c) 采用第一种草案的细线海浪和通栏目录。3.3 保留其阅读次序与代码入口，把目录和正文放在同一个窗口中。旧版记录如下。
+[3.2.0-preview.1](https://github.com/mayf3/sky-air-ui/tree/4873c84c152533afadef74a5ea5f5d92501dcf7c) 采用第一种草案的细线海浪和通栏目录。3.3 保留其阅读次序与代码入口，把目录和正文放在同一个窗口中。旧版记录如下。
 
 - 目录｜样本正文｜行内代码。取设计手册的阅读次序，用中文黑体、钴蓝细线海面和定宽数字。尺寸选择直接改动样本，代码按需展开。选择此方向，低干扰且无需构建即可使用。
 - 横向目录／全宽样本／脚注。取印刷字样册的跨页顺序，宋体标题、暖白和赭色，靠大字样定位。顺序翻阅适合字体比对，频繁切换不同控件要反复找位置。
