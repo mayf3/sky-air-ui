@@ -6,7 +6,7 @@ and any opted-in native patterns, write a lock with hashes, refuse to overwrite 
 changed copy unless --force, and support --check.
 
 Usage:
-  python3 tools/sync-v3-preview.py --public <consumer>/public [--with-patterns] [--check] [--force]
+  python3 tools/sync-v3-preview.py --public <consumer>/public [--with-patterns] [--with-controls] [--check] [--force]
 
 The script never touches product entrypoints or business code.
 """
@@ -26,6 +26,7 @@ SOURCE = {
     "tokens.json": ROOT / "src" / "v3" / "tokens.json",
 }
 VERSION = "3.3.0-preview.1"
+CONTROL_FILE = "controls-3.4.css"
 
 
 def sha256(path: Path) -> str:
@@ -48,6 +49,8 @@ def main() -> int:
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--with-patterns", action="store_true",
                         help="include native V3 pattern scripts and styles")
+    parser.add_argument("--with-controls", action="store_true",
+                        help="include opt-in Sky Air 3.4 preview controls")
     args = parser.parse_args()
 
     public = Path(args.public).expanduser().resolve()
@@ -57,6 +60,10 @@ def main() -> int:
     current = json.loads(lock_path.read_text()) if lock_path.is_file() else {}
     locked_files = current.get("files", {})
     sources = dict(SOURCE)
+    # The version identifies the unchanged foundation. Track the optional
+    # layer separately, including on later --check runs without flags.
+    if args.with_controls or CONTROL_FILE in locked_files or (target / CONTROL_FILE).is_file():
+        sources[CONTROL_FILE] = ROOT / "packages" / "react" / "src" / CONTROL_FILE
     if args.with_patterns or any(name.startswith("patterns/") for name in locked_files):
         folder = ROOT / "src" / "v3" / "patterns"
         for path in sorted(folder.iterdir()):

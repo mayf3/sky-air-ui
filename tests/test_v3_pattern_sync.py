@@ -25,6 +25,17 @@ class PatternSyncTest(unittest.TestCase):
 
             sync()
             self.assertFalse((target / "patterns").exists())
+            layer = target / "controls-3.4.css"
+            self.assertFalse(layer.exists())
+            sync("--with-controls", "--check", ok=False)
+            sync("--with-controls")
+            self.assertEqual(layer.read_bytes(), (ROOT / "packages/react/src" / layer.name).read_bytes())
+            sync("--check")
+            layer.write_text("locally modified")
+            sync("--check", ok=False)
+            sync(ok=False)
+            sync("--force")
+            sync("--check")
             sync("--with-patterns", "--check", ok=False)
             sync("--with-patterns")
             sync("--check")

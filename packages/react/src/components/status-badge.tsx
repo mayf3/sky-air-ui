@@ -5,7 +5,7 @@ export type StatusIntent = "success" | "info" | "warning" | "danger" | "neutral"
 export interface StatusBadgeProps {
   /** Semantic status; maps to shared status tokens in both light and dark. */
   intent?: StatusIntent;
-  /** Status text is required — the dot is a redundant visual cue only. */
+  /** Status text is required — the visual mark is redundant. */
   children: React.ReactNode;
   className?: string;
 }

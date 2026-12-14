@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { useState } from "react";
+import { createRef, useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { TextField } from "./text-field";
 
@@ -9,6 +9,41 @@ describe("TextField", () => {
     render(<TextField label="课程名称" />);
     const input = screen.getByLabelText("课程名称");
     expect(input).toBeInstanceOf(HTMLInputElement);
+    expect(input.parentElement).toHaveClass("mf-field");
+    expect(input).not.toHaveAttribute("aria-describedby");
+  });
+
+  it("keeps the icon decorative and the native input directly focusable by ref", async () => {
+    const ref = createRef<HTMLInputElement>();
+    render(<TextField label="关键词" leadingIcon={<svg aria-label="查找" />} inputRef={ref} />);
+    const input = screen.getByRole("textbox", { name: "关键词" });
+    expect(input.parentElement).toHaveClass("mf-field__frame");
+    expect(screen.getByLabelText("查找").parentElement).toHaveAttribute("aria-hidden", "true");
+    expect(ref.current).toBe(input);
+    await userEvent.setup().tab();
+    expect(input).toHaveFocus();
+  });
+
+  it("announces the unit alongside existing hints and errors without changing the value", async () => {
+    render(<>
+      <p id="outside">外部提示</p>
+      <TextField label="时长" leadingIcon={<svg />} suffix="分钟" description="可留空"
+        aria-describedby="outside" errorMessage="时长过短" />
+    </>);
+    const input = screen.getByRole("textbox", { name: "时长" });
+    const ids = input.getAttribute("aria-describedby")?.split(/\s+/);
+    for (const hint of ["分钟", "可留空", "外部提示", "时长过短"]) {
+      expect(ids).toContain(screen.getByText(hint).id);
+    }
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    await userEvent.setup().type(input, "15");
+    expect(input).toHaveValue("15");
+  });
+
+  it("keeps unit-only fields independent when repeated", () => {
+    render(<><TextField label="下限" suffix="分钟" /><TextField label="上限" suffix="小时" /></>);
+    expect(screen.getByLabelText("下限")).toHaveAccessibleDescription("分钟");
+    expect(screen.getByLabelText("上限")).toHaveAccessibleDescription("小时");
   });
 
   it("associates description via aria-describedby", () => {

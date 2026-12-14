@@ -1,8 +1,9 @@
 import type { Meta } from "@storybook/react-vite";
-import { useRef, useState, type ReactNode } from "react";
-import { Button, Dialog, SelectField, StatusBadge, Switch, Tabs, TextField } from "@mayf3/ui-react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Button, Dialog, SegmentedControl, SelectField, StatusBadge, Switch, Tabs, TextField } from "@mayf3/ui-react";
 import "../../../src/v3/foundation.css";
 import "@mayf3/ui-react/sky-air.css";
+import "@mayf3/ui-react/controls-3.4.css";
 import "./sky-air-demo.css";
 
 export default {
@@ -130,13 +131,29 @@ function Sample({ title, name, children }: { title: string; name: string; childr
   );
 }
 
+function ActionIcon({ name }: { name: "preview" | "reset" | "clear" }) {
+  const paths = {
+    preview: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z",
+    reset: "M4 4v6h6M4 10a8.5 8.5 0 1 1 .5 6",
+    clear: "M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7",
+  };
+  return (
+    <svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d={paths[name]} />
+    </svg>
+  );
+}
+
+const controlsInitial = { ...initial, duration: "45" };
+
 /** Each example uses the public API and the same in-memory draft. */
-function ControlsDemo({ tools }: DemoProps) {
-  const [draft, setDraft] = useState(initial);
+function ControlsDemo({ tools, showComposition }: DemoProps & { showComposition?: boolean }) {
+  const [draft, setDraft] = useState(controlsInitial);
   const [dialog, setDialog] = useState<"preview" | "clear" | null>(null);
   const [message, setMessage] = useState("");
   const titleInput = useRef<HTMLInputElement>(null);
-  function updateDraft(changes: Partial<typeof initial>) {
+  function updateDraft(changes: Partial<typeof controlsInitial>) {
     setDraft({ ...draft, ...changes });
     setMessage("");
   }
@@ -145,7 +162,7 @@ function ControlsDemo({ tools }: DemoProps) {
   const preview = (
     <div className="sky-draft">
       <strong>{title || "请填写课程标题"}</strong>
-      <span>{track}</span>
+      <span>{track}{showComposition && draft.duration.trim() && ` · ${draft.duration.trim()} 分钟`}</span>
       {draft.showPrompt && <p>{prompt}</p>}
     </div>
   );
@@ -155,26 +172,42 @@ function ControlsDemo({ tools }: DemoProps) {
       <div className="sky-examples">
         <Sample title="操作按钮" name="Button">
           <div className="sky-example-row">
-            <Button onPress={() => setDialog("preview")} isDisabled={!title}>预览邀请函</Button>
+            <Button onPress={() => setDialog("preview")} isDisabled={!title}>
+              {showComposition && <ActionIcon name="preview" />}预览邀请函
+            </Button>
             <Button intent="secondary" onPress={() => {
-              setDraft(initial);
+              setDraft(controlsInitial);
               setMessage("已恢复初始内容。");
-            }}>重置</Button>
+            }}>{showComposition && <ActionIcon name="reset" />}重置</Button>
             <Button intent="quiet" isDisabled>已禁用</Button>
             <div className="sky-example-row">
               <Button intent="secondary" loading>载入中</Button>
-              <Button intent="danger" onPress={() => setDialog("clear")} isDisabled={!title}>清空标题</Button>
+              <Button intent="danger" onPress={() => setDialog("clear")} isDisabled={!title}>
+                {showComposition && <ActionIcon name="clear" />}清空标题
+              </Button>
             </div>
           </div>
           <p className="sky-example-note" role="status">{message || "调整下方控件，预览会同步变化。"}</p>
         </Sample>
         <Sample title="输入与选择" name="TextField · SelectField">
-          <div className="sky-example-fields">
+          <div className={showComposition ? "sky-example-fields sky-example-duration" : "sky-example-fields"}>
             <TextField label="课程标题" inputRef={titleInput} isRequired value={draft.title}
               onChange={value => updateDraft({ title: value })}
               errorMessage={title ? undefined : "标题不能为空，请输入课程名称。"} />
             <SelectField label="所属系列" items={tracks} value={draft.track}
               onChange={id => { if (id) updateDraft({ track: id }); }} />
+            {showComposition && (
+              <TextField
+                label="课程时长" inputMode="numeric" suffix="分钟"
+                leadingIcon={
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>
+                }
+                value={draft.duration} onChange={duration => updateDraft({ duration })}
+              />
+            )}
           </div>
         </Sample>
         <Sample title="开关" name="Switch">
@@ -228,5 +261,30 @@ function ControlsDemo({ tools }: DemoProps) {
   );
 }
 
+function ControlsVersion() {
+  const [version, setVersion] = useState("3.4");
+  // Switch the portal host without remounting the controls or changing Storybook's theme.
+  useLayoutEffect(() => {
+    const { dataset } = document.body;
+    const previous = dataset.controls;
+    if (version === "3.4") dataset.controls = version;
+    else delete dataset.controls;
+    return () => {
+      if (previous === undefined) delete dataset.controls;
+      else dataset.controls = previous;
+    };
+  }, [version]);
+
+  return (
+    <SegmentedControl
+      aria-label="控件版本"
+      items={[{ id: "3.3", label: "3.3" }, { id: "3.4", label: "3.4" }]}
+      value={version}
+      onChange={setVersion}
+    />
+  );
+}
+
 export const Workspace = { render: () => <WorkspaceDemo /> };
 export const Controls = { render: () => <ControlsDemo /> };
+export const ControlsPreview = { render: () => <ControlsDemo tools={<ControlsVersion />} showComposition /> };

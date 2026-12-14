@@ -1,0 +1,262 @@
+/* Sky Air controls 3.4 preview. Load after native V3 and, if used, the React
+   adapter. Set the attribute on the theme host so portals inherit it too.
+   Keep the document surface, navigation and artwork independent. */
+.mf3[data-controls="3.4"] {
+  --mf-action-fill: var(--mf-accent);
+  --mf-action-secondary: color-mix(in srgb, var(--mf-text-primary) 7%, var(--mf-surface-default));
+  --mf-action-hover: color-mix(in srgb, var(--mf-text-primary) 12%, var(--mf-surface-default));
+  --mf-input-fill: color-mix(in srgb, var(--mf-surface-canvas) 62%, var(--mf-surface-default));
+  --mf-input-edge: color-mix(in srgb, var(--mf-field-border) 44%, var(--mf-surface-default));
+  --mf-choice-selected: var(--mf-surface-selected);
+  --mf-choice-edge: inset 0 0 0 var(--mf-stroke) var(--mf-accent);
+  --mf-choice-corner: var(--mf-radius-hairline);
+  --mf-control-press: scale(.975);
+  --mf-thumb-rest: scale(.76);
+  --mf-indicator-size: var(--mf-icon);
+  --mf-indicator-success: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M10 1a9 9 0 1 0 0 18 9 9 0 1 0 0-18M5 10l1.4-1.4L9 11.2l4.7-5L15.2 7.6 9 14.1Z'/%3E%3C/svg%3E");
+  --mf-indicator-progress: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='8' fill='none' stroke='black' stroke-width='2'/%3E%3Cpath d='M10 4a6 6 0 0 1 0 12Z'/%3E%3C/svg%3E");
+  --mf-indicator-waiting: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='8'/%3E%3Cpath d='M10 5v5l3 2'/%3E%3C/svg%3E");
+  --mf-indicator-failed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M6 1h8l5 5v8l-5 5H6l-5-5V6ZM9 5h2v7H9ZM9 13h2v2H9Z'/%3E%3C/svg%3E");
+  --mf-indicator-unknown: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7.9' stroke='black' fill='none' stroke-width='2.1' stroke-linecap='round' stroke-dasharray='2.2 4'/%3E%3C/svg%3E");
+}
+
+/* Actions share height and baseline. A single saturated surface expresses
+   priority. Destructive actions keep their tone even during a press. */
+.mf3[data-controls="3.4"] :is(.mf3-btn, .mf-btn) {
+  border-radius: var(--mf-radius-control);
+  border-color: transparent;
+  box-shadow: none;
+  transition: background-color var(--mf-duration-fast) var(--mf-ease),
+              color var(--mf-duration-fast) var(--mf-ease),
+              transform var(--mf-duration-fast) var(--mf-ease);
+}
+.mf3[data-controls="3.4"] :is(.mf3-btn-primary, .mf-btn--primary) {
+  background: var(--mf-action-fill);
+  color: var(--mf-text-inverse);
+}
+.mf3[data-controls="3.4"] :is(.mf3-btn-secondary, .mf-btn--secondary) {
+  background: var(--mf-action-secondary);
+}
+.mf3[data-controls="3.4"] :is(.mf3-btn-danger, .mf-btn--danger) {
+  color: var(--mf-danger);
+  background: transparent;
+}
+.mf3[data-controls="3.4"] :is(.mf3-btn, .mf-btn):not(:disabled,[aria-disabled="true"]) {
+  &:is(:hover,[data-hovered]) { filter: none; }
+  &:is(:active,[data-pressed]) { transform: var(--mf-control-press); }
+  &:is(:hover,[data-hovered],:active,[data-pressed]) {
+    &:is(.mf3-btn-primary, .mf-btn--primary) { background: var(--mf-accent-strong); }
+    &:is(.mf3-btn-secondary, .mf-btn--secondary) { background: var(--mf-action-hover); }
+    &:is(.mf3-btn-danger, .mf-btn--danger) {
+      background: var(--mf-danger-soft);
+      color: var(--mf-danger);
+      border-color: transparent;
+    }
+  }
+}
+.mf3[data-controls="3.4"] :is(.mf3-btn,.mf-btn):is(:disabled,[aria-disabled="true"]) {
+  background: var(--mf-surface-subtle);
+  color: var(--mf-text-muted);
+  opacity: 1;
+}
+
+.mf3[data-controls="3.4"] :is(.mf3-btn, .mf-btn)[aria-busy="true"] {
+  cursor: progress;
+  color: var(--mf-text-secondary);
+  background: var(--mf-action-secondary);
+}
+.mf3[data-controls="3.4"] .mf-btn.is-loading .mf-btn__content { opacity: 1; }
+.mf3[data-controls="3.4"] .mf-btn.is-loading .mf-spinner { color: var(--mf-accent-strong); }
+
+/* Fields retain native select chevrons, including when direction changes. */
+.mf3[data-controls="3.4"] :is(.mf3-input,.mf3-textarea,.mf3-select,.mf-input,.mf-select__trigger) {
+  background-color: var(--mf-input-fill);
+  border-color: var(--mf-input-edge);
+  /* Keep a contrasting baseline even when the side edges are quiet. */
+  border-block-end-color: var(--mf-field-border);
+  box-shadow: none;
+  &:not(:disabled,[readonly],[aria-invalid="true"]):is(:hover,[data-hovered]) {
+    border-color: var(--mf-field-border);
+  }
+  &:is(:focus,[data-focus-visible],[aria-expanded="true"]):not(:disabled,[aria-invalid="true"]) {
+    border-color: var(--mf-accent);
+    background-color: var(--mf-surface-default);
+  }
+  &:is(:disabled,[readonly]) {
+    background-color: var(--mf-surface-sunken);
+    border-color: transparent;
+  }
+  &[aria-invalid="true"]:not(:disabled,[readonly]) {
+    background-color: color-mix(in srgb, var(--mf-danger-soft) 44%, var(--mf-surface-default));
+    border-color: var(--mf-danger);
+  }
+}
+.mf3[data-controls="3.4"] :is(.mf3-input,.mf3-textarea,.mf-input)::placeholder {
+  color: var(--mf-text-muted);
+  opacity: 1;
+}
+.mf3[data-controls="3.4"] .mf-select__option[data-focused] {
+  background: var(--mf-choice-selected);
+  color: var(--mf-accent-strong);
+}
+.mf3[data-controls="3.4"] .mf-select__option[data-selected]::before {
+  color: var(--mf-accent-strong);
+}
+
+/* A connected set changes one parameter. Tabs navigate between views. */
+.mf3[data-controls="3.4"] :is(.mf3-seg,.mf-segmented) {
+  background: transparent;
+  gap: var(--mf-space-0-5);
+  padding: 0;
+  flex-wrap: wrap;
+}
+.mf3[data-controls="3.4"] :is(.mf3-seg button,.mf-segmented__item) {
+  border-radius: var(--mf-choice-corner);
+  background: var(--mf-action-secondary);
+  &:first-child {
+    border-start-start-radius: var(--mf-radius-row);
+    border-end-start-radius: var(--mf-radius-row);
+  }
+  &:last-child {
+    border-start-end-radius: var(--mf-radius-row);
+    border-end-end-radius: var(--mf-radius-row);
+  }
+  &:is(:hover,[data-hovered]):not([data-disabled],:disabled,[aria-pressed="true"],[data-selected],.is-active) {
+    background: var(--mf-action-hover);
+  }
+  &:is([aria-pressed="true"],.is-active,[data-selected]) {
+    border-radius: var(--mf-radius-row);
+    background: var(--mf-choice-selected);
+    color: var(--mf-accent-strong);
+    box-shadow: var(--mf-choice-edge);
+  }
+}
+.mf3[data-controls="3.4"] .mf-tabs__list {
+  background: transparent;
+  border-radius: 0;
+  border-block-end: var(--mf-stroke) solid var(--mf-line);
+  padding: 0;
+}
+.mf3[data-controls="3.4"] .mf-tabs__tab {
+  flex: 0 0 auto;
+  min-block-size: var(--mf-control-md);
+  border-radius: var(--mf-radius-row);
+  background: transparent;
+  box-shadow: none;
+  &:is([data-hovered],[data-selected]) { color: var(--mf-accent-strong); }
+  &[data-selected]::after { content: none; }
+}
+.mf3[data-controls="3.4"] .mf-tabs__label {
+  position: relative;
+  display: grid;
+  align-items: center;
+  block-size: 100%;
+}
+.mf3[data-controls="3.4"] .mf-tabs__tab[data-selected] .mf-tabs__label::after {
+  content: "";
+  position: absolute;
+  inset-inline: calc(-1 * var(--mf-space-1));
+  inset-block-end: 0;
+  block-size: var(--mf-focus-width);
+  background: currentColor;
+  border-radius: var(--mf-radius-hairline);
+}
+
+/* Off has a smaller thumb. The centers stay anchored during a toggle. */
+.mf3[data-controls="3.4"] :is(.mf3-toggle input,.mf-switch__track) {
+  background: var(--mf-field-border);
+  transition: background-color var(--mf-duration-fast) var(--mf-ease);
+}
+.mf3[data-controls="3.4"] .mf3-toggle input:checked,
+.mf3[data-controls="3.4"] .mf-switch[data-selected] .mf-switch__track {
+  background: var(--mf-action-fill);
+}
+.mf3[data-controls="3.4"] .mf3-toggle input::before,
+.mf3[data-controls="3.4"] .mf-switch .mf-switch__thumb {
+  box-shadow: none;
+  transform: var(--mf-thumb-rest);
+  transition: inset-inline-start var(--mf-duration-normal) var(--mf-ease),
+              transform var(--mf-duration-normal) var(--mf-ease);
+}
+.mf3[data-controls="3.4"] .mf3-toggle input:checked::before,
+.mf3[data-controls="3.4"] .mf-switch[data-selected] .mf-switch__thumb {
+  transform: none;
+}
+
+/* Match native tags and React badges without adding text to their names. */
+.mf3[data-controls="3.4"] :is(.mf3-tag,.mf-status-badge) {
+  font-size: var(--mf-text-meta);
+  padding: var(--mf-space-0-5);
+  gap: var(--mf-space-1);
+  color: var(--mf-text-secondary);
+  background: transparent;
+  --mf-mark: var(--mf-indicator-unknown);
+  --mf-mark-color: var(--mf-text-muted);
+  &:is(.success,.mf-status-badge--success) {
+    --mf-mark: var(--mf-indicator-success);
+    --mf-mark-color: var(--mf-success);
+  }
+  &:is(.info,.mf-status-badge--info) {
+    --mf-mark: var(--mf-indicator-progress);
+    --mf-mark-color: var(--mf-info);
+  }
+  &:is(.warning,.mf-status-badge--warning,.attention) {
+    --mf-mark: var(--mf-indicator-waiting);
+    --mf-mark-color: var(--mf-warning);
+    color: var(--mf-warning);
+  }
+  &:is(.danger,.mf-status-badge--danger) {
+    --mf-mark: var(--mf-indicator-failed);
+    --mf-mark-color: var(--mf-danger);
+    background: var(--mf-danger-soft);
+    color: var(--mf-danger);
+    padding-inline: var(--mf-space-2);
+  }
+}
+.mf3[data-controls="3.4"] .mf3-tag::before,
+.mf3[data-controls="3.4"] .mf-status-badge__dot {
+  inline-size: var(--mf-indicator-size);
+  block-size: var(--mf-indicator-size);
+  border-radius: 0;
+  background-color: var(--mf-mark-color);
+  mask: var(--mf-mark) center / contain no-repeat;
+}
+
+.mf3[data-controls="3.4"] :is(.mf3-btn,.mf-btn,.mf-input,.mf-select__trigger,.mf3-input,
+  .mf3-select,.mf3-textarea,.mf3-seg button,.mf-tabs__tab):focus-visible {
+  outline: var(--mf-focus-width) solid var(--mf-focus-color);
+  outline-offset: var(--mf-focus-offset);
+  box-shadow: none;
+}
+.mf3[data-controls="3.4"] .mf-segmented__item[data-focus-visible] {
+  outline: var(--mf-focus-width) solid var(--mf-focus-color);
+  outline-offset: calc(-1 * var(--mf-focus-width));
+}
+.mf3[data-controls="3.4"] .mf-tabs__tab:focus-visible {
+  outline-offset: calc(-1 * var(--mf-focus-width));
+}
+@media (max-width: 40rem), (pointer: coarse) {
+  .mf3[data-controls="3.4"] .mf-tabs__tab { flex-grow: 1; }
+  .mf3[data-controls="3.4"] :is(.mf-tabs__tab,.mf3-seg button,.mf-segmented__item) {
+    min-block-size: var(--mf-control-touch);
+    min-inline-size: var(--mf-control-touch);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mf3[data-controls="3.4"] { --mf-control-press: none; }
+}
+@media (prefers-contrast: more) {
+  .mf3[data-controls="3.4"] { --mf-input-edge: var(--mf-field-border); }
+}
+@media (forced-colors: active) {
+  .mf3[data-controls="3.4"] :is(.mf-btn,.mf3-btn,.mf3-seg button,.mf-input,.mf-select__trigger,
+    .mf3-input,.mf3-select,.mf3-textarea) { border-color: ButtonText; }
+  .mf3[data-controls="3.4"] :is(.mf3-seg button[aria-pressed="true"],.mf-segmented__item[data-selected],.mf-tabs__tab[data-selected]) {
+    text-decoration: underline;
+  }
+  .mf3[data-controls="3.4"] .mf3-tag::before,
+  .mf3[data-controls="3.4"] .mf-status-badge__dot {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}

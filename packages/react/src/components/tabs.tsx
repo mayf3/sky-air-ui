@@ -33,7 +33,7 @@ export function Tabs({ items, selectedKey, defaultSelectedKey, onSelectionChange
       <TabList className="mf-tabs__list" {...ariaProps}>
         {items.map(item => (
           <Tab key={item.id} id={item.id} className="mf-tabs__tab">
-            {item.label}
+            <span className="mf-tabs__label">{item.label}</span>
           </Tab>
         ))}
       </TabList>
