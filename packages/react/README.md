@@ -6,6 +6,10 @@ React components for Sky Air UI. React Aria Components provides accessible inter
 
 Seven components are **stable** (implemented, unit-tested, browser-tested, accessibility-scanned, visually regression-checked): Button, TextField, SelectField, Dialog, Tabs, Switch, StatusBadge. See `docs/react-components-v1-acceptance.md` for the verification evidence. The package itself is **not published**; consumers adopt it by explicit decision.
 
+## Optional controls preview
+
+[Sky Air 3.4 controls](../../docs/controls-3.4.md) adds a `SegmentedControl` for one setting, optional `leadingIcon` and `suffix` slots on `TextField`, and a scoped style layer. Import `@mayf3/ui-react/controls-3.4.css` after the Sky Air adapter and set `data-controls="3.4"` on the `.mf3` theme host. Remove the attribute to restore 3.3 styling.
+
 ## Install (future consumers)
 
 ```bash

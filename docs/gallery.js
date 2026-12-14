@@ -1,4 +1,14 @@
 (() => {
+  // Preview the control layer independently of the artwork and the theme.
+  const version = new URLSearchParams(location.search).get("controls");
+  if (version === "3.4") {
+    const controls = document.createElement("link");
+    controls.rel = "stylesheet";
+    controls.href = "../packages/react/src/controls-3.4.css";
+    document.head.append(controls);
+    document.body.dataset.controls = version;
+    document.querySelector(".rail-footer span:last-child").textContent = "3.4 控件预览";
+  }
   const byId = id => document.getElementById(id);
   const all = selector => [...document.querySelectorAll(selector)];
   const paths = {

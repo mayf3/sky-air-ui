@@ -1,6 +1,7 @@
 export * from "./components/button";
 export * from "./components/text-field";
 export * from "./components/select-field";
+export * from "./components/segmented-control";
 export * from "./components/dialog";
 export * from "./components/tabs";
 export * from "./components/switch";

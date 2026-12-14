@@ -37,8 +37,9 @@
       "require": "./dist/index.cjs"
     },
     "./styles.css": "./src/styles.css",
-    "./sky-air.css": "./src/sky-air.css"
+    "./sky-air.css": "./src/sky-air.css",
+    "./controls-3.4.css": "./src/controls-3.4.css"
   },
-  "files": ["dist", "src/styles.css", "src/sky-air.css"],
+  "files": ["dist", "src/styles.css", "src/sky-air.css", "src/controls-3.4.css"],
   "license": "MIT"
 }

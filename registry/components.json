@@ -35,6 +35,8 @@
       "status": "stable",
       "api": {
         "label": "string (required)",
+        "leadingIcon": "decorative ReactNode (optional)",
+        "suffix": "short unit included in the accessible description (optional)",
         "size": [
           "sm",
           "md",
@@ -125,6 +127,18 @@
       "behavior": "approved accessible primitive adapter required"
     },
     {
+      "name": "SegmentedControl",
+      "category": "form",
+      "status": "preview",
+      "api": {
+        "items": "readonly { id, label, isDisabled? }[]",
+        "control": "value/defaultValue/onChange",
+        "labelling": "aria-label or aria-labelledby"
+      },
+      "behavior": "React Aria RadioGroup and Radio for a single parameter",
+      "a11y": ["radio semantics", "arrow keys change the value", "disabled items skipped"]
+    },
+    {
       "name": "Tabs",
       "category": "navigation",
       "status": "stable",
@@ -193,7 +207,7 @@
         "children": "status text (required)"
       },
       "a11y": [
-        "text label plus redundant visual dot",
+        "text label plus redundant visual mark",
         "status token contrast in light and dark"
       ]
     }
@@ -242,6 +256,7 @@
       "SelectField",
       "Dialog",
       "Tabs",
+      "SegmentedControl",
       "Switch",
       "StatusBadge"
     ]

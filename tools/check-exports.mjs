@@ -36,6 +36,7 @@ const expected = [
   "Button",
   "TextField",
   "SelectField",
+  "SegmentedControl",
   "Dialog",
   "Tabs",
   "Switch",
