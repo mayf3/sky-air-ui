@@ -6,11 +6,26 @@ React components for Sky Air UI. React Aria Components provides accessible inter
 
 Seven components are **stable** (implemented, unit-tested, browser-tested, accessibility-scanned, visually regression-checked): Button, TextField, SelectField, Dialog, Tabs, Switch, StatusBadge. See `docs/react-components-v1-acceptance.md` for the verification evidence. The package itself is **not published**; consumers adopt it by explicit decision.
 
-## Install (future consumers)
+## Source identity and adoption
 
-```bash
-pnpm add @mayf3/ui-react react-aria-components
-```
+This directory in `mayf3/mayf3-visual-system` is the shared component source
+provider. The source baseline reviewed for this clarification is
+[`9154df48fd406d2627f3c786f39ff03a2340036d:packages/react`](https://github.com/mayf3/mayf3-visual-system/tree/9154df48fd406d2627f3c786f39ff03a2340036d/packages/react).
+The package is **not published to npm** and is marked `private: true`.
+
+[`mayf3-hybrid-workbench/packages/react`](https://github.com/mayf3/mayf3-hybrid-workbench/tree/21ef42bd6ab6a58a24307477608eb0c47ee8c612/packages/react)
+is a local workbench copy with the same `@mayf3/ui-react@0.1.0` label, not a
+second provider release. It does not export this provider's `./sky-air.css`.
+The matching label is not evidence of identical content or compatibility.
+
+Consumers explicitly select a source snapshot or a locally built package.
+Record the repository, full commit, `packages/react` path and the checksum of
+the selected package/archive alongside the existing consumer lock. A future
+registry publication needs its own immutable release and consumer upgrade;
+the source label does not provide an installable npm release. Existing
+workspace names, imports, versions and consumer locks are retained.
+
+## Workspace usage
 
 Peer requirements: `react` / `react-dom` `>=18.2 <20`, `react-aria-components` `>=1.12 <2`.
 
