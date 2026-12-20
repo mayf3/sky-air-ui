@@ -41,6 +41,7 @@ If the task is a named copy/color/spacing change, do it directly; do not run the
 - Fixed action bars reserve safe-area space and never cover the last evidence/consequence line.
 - QA missing is UNKNOWN, never pass; only verified readback is published; binding is not send authorization.
 - Human UI shows business meaning; raw enums/errors/hashes stay in folded, copyable evidence.
+- Shareable editorial/project pages stay Reader-First (compact summary, hero visual, ≤4-col spec); fold >4-col engineering tables, raw repo paths, and audit logs into `<details>` or subpages; never use `display: flex` on mixed inline task items or let `.mf3 a` override inverse CTA text.
 - One action scope has one primary action; duplicate new/refresh/navigation entries are removed.
 - Desktop decision inspector selects a real handoff/conflict or collapses; it never leaves a large empty panel.
 - A selected mobile item keeps its primary action reachable; missing cover must not push QA blockers away.

@@ -349,6 +349,15 @@ V3.1 不新增视觉风格，只把 V3 的七个判断变成可执行、可验�
 
 详细规则与消费者映射见 `content-presentation-v3.md`。这八条是 preview，不得写成 stable。
 
+### 12.4 V3.2 消费者落地规则（2026-12-18）
+
+以下四条来自静态内容消费者（`map.mayf3.com`）在 Sky Air 3.2.0 上的真实上线与 390px 实测，配套样式与脚本沉淀在 `src/v3/patterns/editorial-index.css` 与 `src/v3/patterns/term-popover.js`（当前状态：`implemented` / `preview`，未纳入冻结发布包）：
+
+1. **Badge / Pill Budget（徽章预算）**：列表项的元数据（分类、难度、日期、相关工具）优先压缩为单行静默文本（点号分隔），每行不超过 1–2 个语义标签；避免每条卡片堆叠 4+ 个彩色胶囊。
+2. **Full-Bleed Canvas Shell（通栏画布壳层）**：高密度静态阅读/索引页采用顶部轻渐变 Sky Air 通栏画布 + 吸顶毛玻璃顶栏，去除外层固定宽度白盒子（`page-sheet`），避免“页框套卡片”的双层边框噪声。
+3. **Grid / Flex `min-width: 0` 移动端防溢出守卫**：双栏网格（如左侧筛选栏 + 右侧主内容）或含横滚芯片条的侧栏，必须对直接子项声明 `min-width: 0`（并给侧栏补 `max-width: 100%`），防止 `1fr` 轨道在 390px 视口被横向滚动子项撑爆。
+4. **Editorial Accordion + Concept Card（编辑式手风琴与概念浮层）**：长问答/目录页优先使用“左栏吸顶筛选 + 右栏无框细线手风琴”（零嵌套卡片）；正文术语采用虚线下划线 + 悬停/点击浮层概念卡（`term-popover.js`），点击术语时必须拦截冒泡，防止误触父级 `<summary>` 折叠。
+
 ---
 
 ## 13. 生效方式
