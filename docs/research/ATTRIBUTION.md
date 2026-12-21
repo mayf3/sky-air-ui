@@ -25,6 +25,10 @@ MotionGod share archive (2026-12-06) supplied the following interaction referenc
 | [Headroom by Keshav Bagaade](https://www.kshv.me/experiments/headroom) | Categorized storage usage, numeric breakdown and available space. |
 | [Clove by Keshav Bagaade](https://github.com/keshav-exe/clove/tree/17e8916cece6a1001910f88b3ed5c7ccfdb96e39) | Filter a group of items, preview the selected amount and reverse a local edit. |
 
+## VersionReview (V3 preview)
+
+The version-specific comparison pattern originated in the local workbench-os-audit foundation inspector. Its new Web Component uses Mayf3 foundation tokens, native controls and synthetic examples. No consumer data, business rules, third-party code or assets were imported.
+
 ## Notes
 
 - MIT/Apache-2.0 permit adaptation with attribution; this file records the source and scope.

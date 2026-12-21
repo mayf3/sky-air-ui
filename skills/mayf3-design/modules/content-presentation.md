@@ -26,9 +26,20 @@ hierarchy when a human label exists.
 - Reset only the main content scroll after an episode switch and after data render.
 - No optimistic translation, no fabricated readback, no QA/approval bypass.
 
+## Shareable editorial & project pages (Reader-First vs. Maker/Audit)
+
+When a page is meant to be shared with outside readers (project showcase, tutorial landing page, case study), separate human-readable storytelling from maker/audit engineering details into two layers:
+
+1. **Reader-First surface (default visible)** — 1-sentence value summary, 1 hero visual, a compact spec table (≤ 4 columns, ≤ 4–6 rows), and ≤ 3 highlight bullets or a short step list. Sidebar metadata fields (such as budget, duration, or status) stay scannable (≤ 40 characters; never multi-line parameter dumps).
+2. **Maker/Audit layer (folded or subpage)** — Engineering cutaways, > 4-column parameter tables, multi-decimal print/build logs, raw repository paths (`source-data/...`), and troubleshooting matrices belong inside `<details class="mf3-disclosure">` or dedicated workflow/evidence subpages.
+
+Never delete engineering provenance; fold it so the first screen stays calm and scannable while makers can still expand every parameter.
+
 ## Verification
 
 - Playwright: no duplicate primary actions, no orphan separator, human label present,
   raw value present and copyable, inspector selected/collapsed correctly, mobile action
   reachable, fixed bar clearance, and release switch resets the content pane.
+- Editorial prose: zero horizontal page overflow at 1440 and 390, table cells ≥ 65px wide on 390,
+  anchor primary CTA text color distinct from background (WCAG ≥ 4.5:1), and task-list items use block flow.
 - Check 1440, 1024, 768 and 390; light/dark; normal/zero/busy/blocked/UNKNOWN/error.

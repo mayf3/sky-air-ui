@@ -19,6 +19,9 @@ Screenshots must come from a real browser rendering the current source. A design
 
 - Console errors, failed requests, broken images.
 - Horizontal overflow at every viewport (page width > viewport is a failure; an intentionally scrollable table must be inside a scroll container).
+- Table cell anti-squish on 390px: no rendered `td`/`th` narrower than 65px on multi-column tables (prevents single-character vertical columns).
+- Anchor CTA contrast guard: `<a class="mf3-btn-primary">` (and consumer primary CTA links) must preserve inverse text color distinct from its fill (`color !== backgroundColor`, contrast ≥ 4.5:1) and never be overridden by generic `.mf3 a` link styles.
+- Inline prose/task-list flow: checklist/task items containing mixed text, `<strong>`, `<code>`, and badges must use `display: block` (never `display: flex`, which crushes inline runs into narrow columns).
 - Text contrast: body/labels ≥ 4.5:1, large text ≥ 3:1, placeholders included.
 - Functional text ≥ 11px; mobile inputs ≥ 16px (avoid iOS zoom).
 - Tap targets ≥ 40px for primary controls on touch.

@@ -1,6 +1,6 @@
 # V3 原生交互组件接入
 
-[组件展示页](ui-elements-showcase.html) 提供 Sky Air 3.3 Mac 海景版的交互入口。[试用台](studio.html)和[密度对照](density-comparison.html)是设计工具，执行追踪、容量分解与批量选择是可以嵌入产品的独立 Web 组件。当前状态为 preview，示例使用本地数据。
+[组件展示页](ui-elements-showcase.html) 提供 Sky Air 3.3 Mac 海景版的交互入口。[试用台](studio.html)和[密度对照](density-comparison.html)是设计工具，执行追踪、版本核对、容量分解与批量选择是可以嵌入产品的独立 Web 组件，同时提供长文防拥挤排版模式（EditorialProse）。当前状态为 preview，示例使用本地数据。
 
 ## 加载
 
@@ -75,3 +75,37 @@ list.addEventListener("mf-assets-change", event => updateCapacity(event.detail.i
 [配色与排版试用](studio.html) 可直接打开。调色仅作用于本页预览。恢复默认会重新读取共享主题。四组数字来自当前样例的文字和背景；浅色和深色试用各自保留本次打开期间的修改。
 
 从仓库根目录启动静态服务器后，打开 [tests/interactive-previews.html](../tests/interactive-previews.html) 运行组件目录、试用台、执行追踪和素材清单的桌面与手机检查。
+
+## 版本核对
+
+[打开示例](version-review.html) · [模式说明](version-review.md) · [浏览器测试](../tests/version-review.cjs)
+
+把必查项与宿主已核实的版本快照分开提供。每次切换对象或刷新时先设置加载状态，只展示最近一次请求的响应。
+
+```html
+<link rel="stylesheet" href="./v3/foundation.css">
+<link rel="stylesheet" href="./v3/patterns/version-review.css">
+<script defer src="./v3/patterns/version-review.js"></script>
+<section class="mf3">
+  <mf3-version-review id="review" role="region" aria-label="版本核对"></mf3-version-review>
+</section>
+<script>
+  const review = document.querySelector("#review");
+  review.data = {
+    required: [{id:"format", title:"格式检查"}, {id:"copy", title:"文案审核"}],
+    selectedId: "v3",
+    versions: [{
+      id:"v3", title:"第三版 · 使用手册", meta:"待校对", confirmed:false,
+      checks:[
+        {id:"format", previous:"pass", status:"pass", reason:"格式与模板一致。"},
+        {id:"copy", previous:"fail", status:"unknown", reason:"修订段落尚未复核。",
+          evidence:[{label:"位置", value:"第 3 页"}]}
+      ]
+    }]
+  };
+</script>
+```
+
+`required` 决定行顺序。版本 ID 在同一快照内唯一，每个检查 ID 只能出现一次。状态接受 `pass`、`fail` 和 `unknown`。未提供 `previous` 的单行显示无记录，所有行都未提供时隐藏原记录列。缺项与未知值按待核实显示。所有检查通过且宿主明确提供 `confirmed:true` 时，组件才显示本版检查全部通过。该属性不表示授权。
+
+多版本时，可读取 `review.selectedId`，或监听冒泡事件 `mf-version-change` 中的 `event.detail.id`。传入 `review.data = {state:"loading"}` 即可清掉先前内容。也可使用 `empty`、`unauthorized`、`unconfigured` 或 `error` 及可选的文本 `message`。输入应为可结构化克隆的普通数据，宿主负责校验来源、版本绑定和证据可见性。

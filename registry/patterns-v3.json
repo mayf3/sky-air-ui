@@ -18,81 +18,206 @@
       "name": "WorkbenchShell",
       "status": "preview",
       "purpose": "Topbar + rail + main + inspector frame for decision/operations workbenches",
-      "anatomy": ["topbar", "rail", "main", "inspector"],
-      "states": ["normal", "zero", "busy", "blocked", "error"],
-      "evidence": ["ASO A", "ASO C"]
+      "anatomy": [
+        "topbar",
+        "rail",
+        "main",
+        "inspector"
+      ],
+      "states": [
+        "normal",
+        "zero",
+        "busy",
+        "blocked",
+        "error"
+      ],
+      "evidence": [
+        "ASO A",
+        "ASO C"
+      ]
     },
     {
       "name": "LedgerList",
       "status": "preview",
       "purpose": "Editorial rows for work items; status by text + dot, one primary action in the inspector",
-      "anatomy": ["state band", "group head", "row (mark/title/meta/status/age)", "inspector"],
-      "states": ["normal", "zero", "busy"],
-      "evidence": ["ASO A"]
+      "anatomy": [
+        "state band",
+        "group head",
+        "row (mark/title/meta/status/age)",
+        "inspector"
+      ],
+      "states": [
+        "normal",
+        "zero",
+        "busy"
+      ],
+      "evidence": [
+        "ASO A"
+      ]
     },
     {
       "name": "InboxPane",
       "status": "preview",
       "purpose": "Two-pane single-focus triage with keyboard navigation",
-      "anatomy": ["search/filter", "grouped list", "reading pane", "sticky actions"],
-      "states": ["normal", "zero", "blocked"],
-      "evidence": ["ASO B"]
+      "anatomy": [
+        "search/filter",
+        "grouped list",
+        "reading pane",
+        "sticky actions"
+      ],
+      "states": [
+        "normal",
+        "zero",
+        "blocked"
+      ],
+      "evidence": [
+        "ASO B"
+      ]
     },
     {
       "name": "PairingStudio",
       "status": "preview",
       "purpose": "Local/remote lists with match evidence and confidence; binding separate from send authorization",
-      "anatomy": ["local pane", "evidence stage", "remote pane", "match queue"],
-      "states": ["proposed", "confirmed", "ambiguous", "frozen"],
-      "evidence": ["ASO C"]
+      "anatomy": [
+        "local pane",
+        "evidence stage",
+        "remote pane",
+        "match queue"
+      ],
+      "states": [
+        "proposed",
+        "confirmed",
+        "ambiguous",
+        "frozen"
+      ],
+      "evidence": [
+        "ASO C"
+      ]
     },
     {
       "name": "ObjectHeader",
       "status": "preview",
       "purpose": "Large object number/title/meta/stage for a content package",
-      "anatomy": ["number", "kicker/id", "title", "meta line", "stage tag"],
-      "states": ["blocked", "approved", "published"],
-      "evidence": ["CDW A"]
+      "anatomy": [
+        "number",
+        "kicker/id",
+        "title",
+        "meta line",
+        "stage tag"
+      ],
+      "states": [
+        "blocked",
+        "approved",
+        "published"
+      ],
+      "evidence": [
+        "CDW A"
+      ]
     },
     {
       "name": "PublishMatrix",
       "status": "preview",
       "purpose": "Per-platform rows with state, evidence, and row-local configuration actions",
-      "anatomy": ["platform/account", "state", "evidence", "action"],
-      "states": ["ready", "auth", "scan", "config", "manual", "unknown", "published", "failed"],
-      "evidence": ["CDW A"]
+      "anatomy": [
+        "platform/account",
+        "state",
+        "evidence",
+        "action"
+      ],
+      "states": [
+        "ready",
+        "auth",
+        "scan",
+        "config",
+        "manual",
+        "unknown",
+        "published",
+        "failed"
+      ],
+      "evidence": [
+        "CDW A"
+      ]
     },
     {
       "name": "PipelineLane",
       "status": "preview",
       "purpose": "Stage rail + platform swimlanes; click a cell for evidence",
-      "anatomy": ["stage rail", "lane table", "task table", "gate summary"],
-      "states": ["normal", "blocked", "unknown"],
-      "evidence": ["CDW B"]
+      "anatomy": [
+        "stage rail",
+        "lane table",
+        "task table",
+        "gate summary"
+      ],
+      "states": [
+        "normal",
+        "blocked",
+        "unknown"
+      ],
+      "evidence": [
+        "CDW B"
+      ]
     },
     {
       "name": "DecisionQueue",
       "status": "preview",
       "purpose": "Risk-ranked gate decisions with expandable why/impact/evidence/after; resolving reveals the next gate",
-      "anatomy": ["title/count", "decision rows", "expanded detail", "context card"],
-      "states": ["normal", "zero", "blocked"],
-      "evidence": ["CDW C"]
+      "anatomy": [
+        "title/count",
+        "decision rows",
+        "expanded detail",
+        "context card"
+      ],
+      "states": [
+        "normal",
+        "zero",
+        "blocked"
+      ],
+      "evidence": [
+        "CDW C"
+      ]
     },
     {
       "name": "StateBand",
       "status": "preview",
       "purpose": "One-line state summary replacing zero-value KPI walls",
-      "anatomy": ["counts", "risk", "last evidence", "budget"],
-      "states": ["normal", "zero", "busy", "blocked", "error"],
-      "evidence": ["ASO A", "CDW B"]
+      "anatomy": [
+        "counts",
+        "risk",
+        "last evidence",
+        "budget"
+      ],
+      "states": [
+        "normal",
+        "zero",
+        "busy",
+        "blocked",
+        "error"
+      ],
+      "evidence": [
+        "ASO A",
+        "CDW B"
+      ]
     },
     {
       "name": "InspectorPanel",
       "status": "preview",
       "purpose": "Decision surface: why now, context, evidence, consequence, one primary action",
-      "anatomy": ["tags/title/meta", "sections", "disclosure", "sticky actions"],
-      "states": ["empty", "normal", "confirmed", "blocked"],
-      "evidence": ["ASO A", "ASO C"]
+      "anatomy": [
+        "tags/title/meta",
+        "sections",
+        "disclosure",
+        "sticky actions"
+      ],
+      "states": [
+        "empty",
+        "normal",
+        "confirmed",
+        "blocked"
+      ],
+      "evidence": [
+        "ASO A",
+        "ASO C"
+      ]
     },
     {
       "name": "TraceInspector",
@@ -101,9 +226,51 @@
       "element": "mf3-trace-inspector",
       "script": "src/v3/patterns/trace-inspector.js",
       "stylesheet": "src/v3/patterns/trace-inspector.css",
-      "anatomy": ["record list", "step selector", "evidence panel"],
-      "states": ["normal", "empty", "failed", "blocked", "unknown"],
-      "evidence": ["docs/trace-inspector.html", "tests/interactive-previews.html"]
+      "anatomy": [
+        "record list",
+        "step selector",
+        "evidence panel"
+      ],
+      "states": [
+        "normal",
+        "empty",
+        "failed",
+        "blocked",
+        "unknown"
+      ],
+      "evidence": [
+        "docs/trace-inspector.html",
+        "tests/interactive-previews.html"
+      ]
+    },
+    {
+      "name": "VersionReview",
+      "status": "preview",
+      "purpose": "Compare a version's prior and current checks and inspect the evidence for each result",
+      "element": "mf3-version-review",
+      "script": "src/v3/patterns/version-review.js",
+      "stylesheet": "src/v3/patterns/version-review.css",
+      "anatomy": [
+        "version picker",
+        "outstanding checks",
+        "prior and current outcomes",
+        "evidence disclosure"
+      ],
+      "states": [
+        "normal",
+        "blocked",
+        "unknown",
+        "empty",
+        "loading",
+        "unauthorized",
+        "unconfigured",
+        "error"
+      ],
+      "evidence": [
+        "docs/version-review.html",
+        "docs/version-review.md",
+        "tests/version-review.cjs"
+      ]
     },
     {
       "name": "CapacityMeter",
@@ -112,9 +279,20 @@
       "element": "mf3-capacity-meter",
       "script": "src/v3/patterns/capacity-meter.js",
       "stylesheet": "src/v3/patterns/assets.css",
-      "anatomy": ["usage summary", "segmented bar", "interactive category key"],
-      "states": ["normal", "empty", "over capacity"],
-      "evidence": ["docs/asset-selection.html", "tests/interactive-previews.html"]
+      "anatomy": [
+        "usage summary",
+        "segmented bar",
+        "interactive category key"
+      ],
+      "states": [
+        "normal",
+        "empty",
+        "over capacity"
+      ],
+      "evidence": [
+        "docs/asset-selection.html",
+        "tests/interactive-previews.html"
+      ]
     },
     {
       "name": "AssetSelection",
@@ -123,9 +301,47 @@
       "element": "mf3-asset-selection",
       "script": "src/v3/patterns/asset-selection.js",
       "stylesheet": "src/v3/patterns/assets.css",
-      "anatomy": ["filter", "select all", "asset rows", "selection summary", "remove and undo"],
-      "states": ["empty", "partially selected", "all visible selected", "removed", "restored"],
-      "evidence": ["docs/asset-selection.html", "tests/interactive-previews.html"]
+      "anatomy": [
+        "filter",
+        "select all",
+        "asset rows",
+        "selection summary",
+        "remove and undo"
+      ],
+      "states": [
+        "empty",
+        "partially selected",
+        "all visible selected",
+        "removed",
+        "restored"
+      ],
+      "evidence": [
+        "docs/asset-selection.html",
+        "tests/interactive-previews.html"
+      ]
+    },
+    {
+      "name": "EditorialProse",
+      "status": "preview",
+      "purpose": "Shareable editorial/tutorial prose with block-flow task items, responsive anti-squish tables, anchor CTA specificity guard, and progressive disclosure accordions",
+      "stylesheet": "src/v3/patterns/editorial-prose.css",
+      "anatomy": [
+        "prose container",
+        "task-list block items",
+        "responsive table",
+        "anchor CTA guard",
+        "progressive disclosure"
+      ],
+      "states": [
+        "normal",
+        "collapsed",
+        "expanded",
+        "mobile-scroll"
+      ],
+      "evidence": [
+        "workbench/e2e/editorial-prose.spec.ts"
+      ],
+      "script": "src/v3/patterns/editorial-prose.js"
     }
   ],
   "notYetImplemented": [
