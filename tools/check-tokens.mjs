@@ -49,6 +49,20 @@ const body = css.replace(/\/\*[^]*?\*\//g, "");
 for (const match of body.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) colorLiterals.push(match[0]);
 for (const match of body.matchAll(/(?<![-\w])\brgba?\(/g)) colorLiterals.push(match[0]);
 
+// V3 Foundation integrity check: keep V3 scope isolated from V1 so missing
+// tokens cannot be masked across generations.
+const v3Path = "src/v3/foundation.css";
+const v3Css = readFileSync(path.join(ROOT, v3Path), "utf8");
+const v3Defined = new Set();
+for (const match of v3Css.matchAll(/(--mf-[\w-]+)\s*:/g)) v3Defined.add(match[1]);
+const v3Missing = [];
+let v3ConsumedCount = 0;
+for (const match of v3Css.matchAll(/var\((--mf-[\w-]+)/g)) {
+  const name = match[1];
+  v3ConsumedCount += 1;
+  if (!v3Defined.has(name) && !WHITELIST.has(name)) v3Missing.push(`${v3Path}: ${name}`);
+}
+
 let failed = false;
 if (missing.length > 0) {
   failed = true;
@@ -56,6 +70,13 @@ if (missing.length > 0) {
   for (const item of [...new Set(missing)]) console.error(`  ${item}`);
 } else {
   console.log(`✓ all consumed --mf-* tokens are defined (${consumedCount} references)`);
+}
+if (v3Missing.length > 0) {
+  failed = true;
+  console.error(`✗ missing V3 token definitions (${v3Missing.length}):`);
+  for (const item of [...new Set(v3Missing)]) console.error(`  ${item}`);
+} else {
+  console.log(`✓ all consumed V3 --mf-* tokens are defined (${v3ConsumedCount} references)`);
 }
 if (colorLiterals.length > 0) {
   failed = true;
