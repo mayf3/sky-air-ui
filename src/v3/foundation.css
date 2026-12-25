@@ -402,12 +402,16 @@
   font-size: var(--mf-text-meta);
   text-align: left;
   width: 100%;
-  transition: background var(--mf-duration-fast) var(--mf-ease), color var(--mf-duration-fast) var(--mf-ease);
+  transition: background var(--mf-duration-fast) var(--mf-ease), color var(--mf-duration-fast) var(--mf-ease), transform 90ms var(--mf-ease);
 }
 
 .mf3-nav-item:hover {
   background: var(--mf-surface-hover);
   color: var(--mf-text-primary);
+}
+
+.mf3-nav-item:active {
+  transform: scale(0.99);
 }
 
 .mf3-nav-item[aria-current="page"],
@@ -534,7 +538,8 @@
   overflow-wrap: anywhere;
   transition: background var(--mf-duration-fast) var(--mf-ease),
     border-color var(--mf-duration-fast) var(--mf-ease),
-    color var(--mf-duration-fast) var(--mf-ease);
+    color var(--mf-duration-fast) var(--mf-ease),
+    transform 90ms var(--mf-ease);
 }
 
 .mf3-btn:hover {
@@ -542,7 +547,7 @@
 }
 
 .mf3-btn:active {
-  transform: translateY(0.5px);
+  transform: scale(0.975);
 }
 
 .mf3-btn[disabled],
@@ -1178,6 +1183,49 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* ---------- Determinate progress (design 0.4.0) ---------- */
+
+.mf3-progress {
+  display: grid;
+  gap: var(--mf-space-1-5);
+}
+
+.mf3-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mf-space-2);
+  font-size: var(--mf-text-label);
+  color: var(--mf-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.mf3-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--mf-radius-pill);
+  background: var(--mf-surface-sunken);
+  overflow: hidden;
+}
+
+.mf3-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: var(--mf-accent);
+  transition: width 140ms var(--mf-ease);
+}
+
+.mf3-progress-fill.is-indeterminate {
+  width: 38%;
+  animation: mf3-progress-slide 1.2s var(--mf-ease) infinite;
+}
+
+@keyframes mf3-progress-slide {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(300%); }
 }
 
 /* ---------- Responsive ---------- */

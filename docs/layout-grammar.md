@@ -306,3 +306,18 @@ EP59                                   [状态: 待审批]
 12. 全站同一套三栏模板，不区分认知任务。
 
 以上任一项出现，视为 SOFT 失败；影响可读性/权限/状态语义的升级为 HARD。
+
+---
+
+## 15. 感知延迟、动效预算与防抖动（同步自 design 0.4.0）
+
+对应 `primitives/domains/design 0.4.0` 的顶层不变量与 `APPLICATION.md §6`，以下规则适用于所有消费 V3 Foundation 的工作台：
+
+1. **四档延迟反馈**：
+   - `< 100 ms`：即时按压微反馈（例如 `.mf3-btn:active { transform: scale(0.975); }`、`.mf3-nav-item:active { transform: scale(0.99); }`）。
+   - `0.1–1 s`：保持界面稳定，允许轻量状态提示，禁止闪烁 loading。
+   - `2–10 s`：使用确定性进度条（`.mf3-progress`）与分段百分比文案，禁止仅用无限转圈。
+   - `> 10 s`：必须提供可取消动作（Abort / 取消按钮），并保证取消后回到稳定可用状态。
+2. **明确过渡属性**：禁止 `transition: all`，只过渡具体属性（`background`、`border-color`、`color`、`transform`、`opacity`、`width`），并尊重 `prefers-reduced-motion: reduce`。
+3. **动态数字与防抖动**：进度百分比、计数、时长、时间戳统一使用 `font-variant-numeric: tabular-nums`（`.mf3-num` / `.mf3-mono`）；禁止 hover / active 时改变 `font-weight` 引起同行宽度抖动。
+4. **导航字阶单调递减**：侧栏层级应满足 `品牌标题 ≥ 主线导航 ≥ 子列表项 ≥ 分组标题 ≥ 副标题说明 ≥ 分区标签/徽章`，避免通配选择器（如 `.nav-item span`）覆盖子元素字号造成视觉倒挂。
