@@ -29,3 +29,7 @@ Required report:
 - build, unit, accessibility, and screenshot test results (mark not run);
 - desktop/mobile visual diff and known limitations;
 - whether consumer upgrade or production deployment occurred.
+
+## Development Governance (2.0.0-rc.12)
+
+Read `.agents/README.md` for the vendored development governance rules, Spec lifecycle, model-guided practice, and repository quality baseline (`REPOSITORY_QUALITY_V1`). Verify lock integrity with `python3 .agents/tools/verify_governance.py --target .`.
